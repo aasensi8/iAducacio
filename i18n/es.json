@@ -2165,5 +2165,19 @@
   "Google va canviar el nom de NotebookLM a": "Google cambió el nombre de NotebookLM a",
   "el juliol de 2026. El servei continua sent un quadern per treballar amb fonts.": "en julio de 2026. La herramienta permite trabajar con fuentes.",
   "— Obre un quadern nou. Hi pots incorporar materials compatibles de la classe com a fonts.": "— Abre un cuaderno nuevo. Puedes incorporar materiales compatibles de la clase como fuentes.",
-  "— Tria un quadern que ja tinguis creat i adjunta’l a la publicació.": "— Elige un cuaderno que ya hayas creado y adjúntalo a la publicación."
+  "— Tria un quadern que ja tinguis creat i adjunta’l a la publicació.": "— Elige un cuaderno que ya hayas creado y adjúntalo a la publicación.",
+  "Què veu l’alumnat?": "¿Qué ve el alumnado?",
+  "El quadern compartit apareix a la pantalla d’inici de Google Classroom, a «Eines d’aprenentatge per a classe». L’alumnat pot clicar «Obre» per accedir-hi.": "El cuaderno compartido aparece en la pantalla de inicio de Google Classroom, en «Herramientas de aprendizaje para la clase». El alumnado puede pulsar «Abrir» para acceder a él.",
+  "Pantalla d’inici de Classroom amb el quadern compartit i l’enllaç «Obre».": "Pantalla de inicio de Classroom con el cuaderno compartido y el enlace para abrirlo.",
+  "En obrir el quadern assignat, l’alumnat veu un avís que indica que el docent pot revisar les interaccions amb aquell quadern.": "Al abrir el cuaderno asignado, el alumnado ve un aviso que indica que el docente puede revisar las interacciones con ese cuaderno.",
+  "Avís que mostra Gemini Notebook quan el docent ha assignat el quadern.": "Aviso que muestra Gemini Notebook cuando el docente ha asignado el cuaderno.",
+  "Què pot fer a Studio?": "¿Qué puede hacer en Studio?",
+  "Al quadern compartit, l’alumnat pot fer preguntes al xat, consultar les fonts i obrir els materials de Studio que hagi creat el docent. Per generar contingut nou a Studio, cada alumne ha de treballar en una còpia privada del quadern.": "En el cuaderno compartido, el alumnado puede hacer preguntas en el chat, consultar las fuentes y abrir los materiales de Studio creados por el docente. Para generar contenido nuevo en Studio, cada estudiante debe trabajar en una copia privada del cuaderno.",
+  "Vista de Studio de l’alumnat quan el docent encara no hi ha creat cap material.": "Vista de Studio del alumnado cuando el docente todavía no ha creado materiales.",
+  "Ajuda de Classroom per a l’alumnat": "Ayuda de Classroom para estudiantes",
+  "Com es permet fer una còpia privada?": "¿Cómo se permite hacer una copia privada?",
+  "Al quadern original, obre «Comparteix», marca «Permet les còpies» i desa el canvi. Aleshores, l’alumnat amb accés pot obrir el quadern, clicar «Copia» i crear-ne una còpia privada.": "En el cuaderno original, abre «Compartir», marca «Permitir copias» y guarda el cambio. El alumnado con acceso podrá abrir el cuaderno, pulsar «Copiar» y crear una copia privada.",
+  "Opció «Permet les còpies» a la configuració de compartició de Gemini Notebook.": "Opción para permitir copias en la configuración de uso compartido de Gemini Notebook.",
+  "La còpia inclou les fonts i els materials de Studio del quadern original. L’historial de xat i les notes queden fora. Activa aquesta opció quan tinguis els drets per permetre que es dupliquin els materials.": "La copia incluye las fuentes y los materiales de Studio del cuaderno original. El historial de chat y las notas quedan fuera. Activa esta opción cuando tengas los derechos para permitir la duplicación de los materiales.",
+  "Ajuda de Gemini Notebook sobre les còpies privades": "Ayuda de Gemini Notebook sobre las copias privadas"
 }
