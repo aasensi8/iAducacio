@@ -2201,5 +2201,15 @@
   "Captura d’un informe individual amb informació d’ús, resum global i punts forts. Clica per ampliar-la.": "Screenshot of an individual report with usage information, an overall summary and strengths. Click to enlarge.",
   "Ajuda de Google sobre estadístiques i converses dels quaderns assignats": "Google Help on insights and conversations for assigned notebooks",
   "Possibilitats de Gemini a Google Classroom": "Gemini features in Google Classroom",
-  "Captura d’un informe individual amb informació d’ús, resum global i punts forts": "Screenshot of an individual report with usage information, an overall summary and strengths"
+  "Captura d’un informe individual amb informació d’ús, resum global i punts forts": "Screenshot of an individual report with usage information, an overall summary and strengths",
+  "1. Obre el menú de creació": "1. Open the Create menu",
+  "A Google Classroom, entra a la classe amb el compte educatiu. Ves a «Treball de classe», clica «Crea» i selecciona «Gemini Notebook». També el pots afegir des del menú d’adjunts d’una tasca o d’un material.": "In Google Classroom, open the class with your school account. Go to Classwork, click Create and select Gemini Notebook. You can also add it from the attachment menu of an assignment or class material.",
+  "Menú «Crea» de Google Classroom amb l’opció «Gemini Notebook».": "Google Classroom Create menu showing the Gemini Notebook option.",
+  "2. Crea el quadern i tria les fonts": "2. Create the notebook and choose its sources",
+  "Per començar de zero, marca «Crea». Si Classroom ofereix materials compatibles ja publicats a la classe, selecciona els que vulguis incorporar com a fonts. Clica «Crea un quadern». Si vols aprofitar un quadern que ja has preparat, tria «Selecciona’n d’existents».": "To start from scratch, select Create new. If Classroom lists eligible materials already posted in the class, select the ones you want to use as sources. Click Create notebook. If you have already prepared a notebook, choose Select existing instead.",
+  "3. Obre i prepara el quadern": "3. Open and prepare the notebook",
+  "El quadern nou s’obre en una altra pestanya. Si hi apareix el missatge de benvinguda, llegeix la informació del compte i prem «D’acord» per continuar.": "The new notebook opens in another tab. If you see a welcome message, read the account information and accept it to continue.",
+  "Finestra de benvinguda de Gemini Notebook amb el botó «D’acord».": "Gemini Notebook welcome dialog in Catalan with the button to continue.",
+  "A la pantalla general, posa un títol al quadern, revisa les fonts o afegeix-hi els documents que falten i prova una pregunta al xat. Quan estigui a punt, torna a Classroom per publicar-lo o assignar-lo a l’alumnat.": "On the main notebook screen, give it a title, check the sources or add any missing documents, then try a question in the chat. When the notebook is ready, return to Classroom to post or assign it to students.",
+  "Ajuda de Google per crear i assignar quaderns": "Google Help on creating and assigning notebooks"
 }
