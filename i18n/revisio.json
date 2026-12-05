@@ -366,5 +366,17 @@
   "també compta: citar una obra no dona un permís general per carregar-la o redistribuir-la. L’article 32 estableix condicions i límits per a la cita i la il·lustració educativa.": [
     "también cuenta: citar una obra no otorga un permiso general para cargarla o redistribuirla. El artículo 32 establece condiciones y límites para la cita y la ilustración educativa.",
     "also matters: citing a work does not grant general permission to upload or redistribute it. Article 32 sets conditions and limits for quotation and educational illustration."
+  ],
+  "Fine-tuning (ajust fi)": [
+    "Fine-tuning (ajuste fino)",
+    "Fine-tuning"
+  ],
+  "Fase d’entrenament addicional en què s’utilitzen dades específiques per adaptar un model d’IA ja entrenat a una tasca o a un àmbit concret.": [
+    "Fase de entrenamiento adicional en la que se utilizan datos específicos para adaptar un modelo de IA ya entrenado a una tarea o a un ámbito concreto.",
+    "A further training stage that uses specific data to adapt a pretrained AI model to a particular task or domain."
+  ],
+  "Un equip docent podria entrenar un model amb textos ficticis i comentaris basats en una rúbrica perquè proposi esborranys de retorn formatiu.": [
+    "Un equipo docente podría entrenar un modelo con textos ficticios y comentarios basados en una rúbrica para que proponga borradores de retroalimentación formativa.",
+    "A team of teachers could train a model on fictional writing paired with rubric-based comments so it can draft formative feedback."
   ]
 }
