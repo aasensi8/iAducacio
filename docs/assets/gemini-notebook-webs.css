@@ -31,7 +31,7 @@
   line-height: 1.08;
 }
 .gn-header > p { max-width: 66ch; margin: 0; color: #e6f4ff; }
-.gn-header .gn-caption, #article-content .gn-header .reading-time { color: #ffda80; }
+.gn .gn-header .gn-caption, #article-content .gn-header .reading-time { color: #ffda80; }
 .gn section { margin-top: clamp(34px, 6vw, 62px); }
 .gn section > p, .gn > p { max-width: 78ch; }
 .gn h2 { font-size: clamp(1.36rem, 3vw, 2rem); line-height: 1.2; margin: 0 0 .65rem; }
