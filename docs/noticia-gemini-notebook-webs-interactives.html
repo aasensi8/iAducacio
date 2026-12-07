@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini Notebook: generar webs interactives no és el mateix que editar-les · iAducació</title>
+  <meta name="description" content="Provem Gemini Notebook amb els estats de la matèria a 2n d’ESO. Cinc captures mostren què passa quan demanem canvis i com podem descarregar l’HTML.">
+  <link rel="canonical" href="https://aasensi8.github.io/iAducacio/noticia-gemini-notebook-webs-interactives.html">
+  <link rel="icon" href="assets/iaducacio.webp">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/preferences.css">
+  <link rel="stylesheet" href="assets/gemini-notebook-webs.css">
+  <script src="assets/preferences.js"></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Navegació d’iAducació">
+    <a class="site-brand" href="index.html"><img src="assets/iaducacio.webp" alt="">iAducació</a>
+    <div class="site-links"><a href="noticies.html">← Notícies i novetats</a></div>
+    <div class="site-controls"><button type="button" data-theme-toggle aria-label="Canvia el tema" aria-pressed="false">☾ Fosc</button></div>
+  </nav>
+  <main>
+    <article class="gn news-article">
+      <header class="gn-cover">
+        <div>
+          <p class="gn-meta">Prova docent · <time datetime="2026-12-07">7 de desembre de 2026</time></p>
+          <h1>Gemini Notebook: generar webs interactives no és el mateix que editar-les</h1>
+          <p>Vam demanar una web sobre els estats de la matèria per a 2n d’ESO. Quan vam voler retocar-la des del xat, Gemini Notebook en va crear una altra. Què implica això si volem portar el recurs a l’aula?</p>
+        </div>
+        <div class="gn-art" aria-hidden="true">
+          <div class="gn-window"><span>● ● ●</span><i></i><i></i><b></b><b></b><b></b></div>
+          <div class="gn-file">HTML</div>
+        </div>
+      </header>
+
+      <section>
+        <h2>De les fonts a una web interactiva</h2>
+        <p>Gemini Notebook permet generar un lloc interactiu a partir del context del quadern. El <a href="glossari.html#grounding"><em>grounding</em></a> fa que les fonts seleccionades serveixin de punt de partida. En una web de ciències, també cal revisar les animacions, els valors del simulador i el retorn de les activitats. El fet que el quadern tingui una font identificada no permet atribuir-hi automàticament cada decisió del material generat.</p>
+        <figure class="gn-visual">
+          <figcaption>Mapa conceptual del recurs didàctic</figcaption>
+          <div class="gn-map">
+            <div class="gn-node"><strong>Fonts del quadern</strong><span>Conceptes i explicacions</span></div>
+            <div class="gn-node gn-central"><strong>Web interactiva</strong><span>Text, simulació i activitats</span></div>
+            <div class="gn-node"><strong>Indicació docent</strong><span>Nivell, llengua i objectius</span></div>
+            <div class="gn-node gn-review"><strong>Revisió docent</strong><span>Rigor, funcionament i accessibilitat</span></div>
+          </div>
+        </figure>
+      </section>
+
+      <section>
+        <h2>La prova amb els estats de la matèria</h2>
+        <p>Amb un compte educatiu vam demanar una web en català per a 2n d’ESO. Havia d’incloure partícules animades, un control de temperatura, els canvis d’estat, una activitat de predicció, observació i justificació, cinc preguntes i un glossari. També vam demanar que fos adaptable a pantalles petites i accessible.</p>
+        <p>La primera versió va distribuir els continguts en sis apartats. Després de demanar-hi canvis al xat, vam obtenir una segona versió amb una portada i una navegació diferents. A l’Studio apareixien com a dos recursos independents.</p>
+        <div class="gn-gallery gn-pair"><figure><a href="assets/gemini-notebook-webs/captura-1.png"><img src="assets/gemini-notebook-webs/captura-1.png" width="1728" height="1022" alt="Portada de la primera web amb sis apartats numerats." loading="lazy"></a><figcaption><strong>Primera web generada.</strong> La portada destaca que la substància es manté quan canvia d’estat.</figcaption></figure><figure><a href="assets/gemini-notebook-webs/captura-2.png"><img src="assets/gemini-notebook-webs/captura-2.png" width="1822" height="1012" alt="Portada de la segona web amb una altra distribució de targetes i botons." loading="lazy"></a><figcaption><strong>Segona web generada.</strong> La portada i la navegació es reorganitzen després de demanar canvis.</figcaption></figure></div>
+      </section>
+
+      <section>
+        <h2>Què va passar quan vam demanar un canvi?</h2>
+        <p>En aquesta prova, la petició va crear un altre artefacte i la primera versió va continuar disponible. Tampoc no vam poder incorporar el lloc generat com a nova font del quadern. Si només volem corregir un enunciat o ajustar un botó, editar el codi de la primera versió permet acotar el canvi i revisar-ne l’efecte.</p>
+        <figure class="gn-visual">
+          <figcaption>Dues maneres de treballar a partir de la primera versió</figcaption>
+          <div class="gn-branches">
+            <div><h3>Regeneració observada</h3><ol class="gn-flow"><li>Web inicial</li><li>Petició al xat</li><li>Segon artefacte</li></ol></div>
+            <div><h3>Edició de l’HTML</h3><ol class="gn-flow"><li>Web inicial</li><li>Canvi al fitxer</li><li>Mateixa base revisada</li></ol></div>
+          </div>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Compartir, descarregar i recuperar les fonts</h2>
+        <p>El menú de l’Studio mostrava opcions per compartir, baixar el lloc i recuperar la indicació i les fonts. El menú de la vista del lloc permetia copiar l’enllaç, i una altra vista oferia la descàrrega. Segons Google, l’enllaç a l’artefacte requereix que el destinatari tingui accés al quadern complet. Per habilitar la compartició pública cal un compte de consumidor i ser propietari o editor del quadern.</p>
+        <div class="gn-gallery gn-menus"><figure><a href="assets/gemini-notebook-webs/captura-3.png"><img src="assets/gemini-notebook-webs/captura-3.png" width="574" height="426" alt="Menú de l’Studio amb les opcions Comparteix, Baixa i Mostra la indicació i les fonts." loading="lazy"></a><figcaption><strong>Menú de l’Studio.</strong> S’hi veuen les dues versions i les accions disponibles per a un artefacte.</figcaption></figure><figure><a href="assets/gemini-notebook-webs/captura-4.png"><img src="assets/gemini-notebook-webs/captura-4.png" width="440" height="396" alt="Menú amb les opcions Mostra la indicació i les fonts i Copia l’enllaç." loading="lazy"></a><figcaption><strong>Menú de la web.</strong> Permet recuperar la indicació i copiar l’enllaç.</figcaption></figure><figure><a href="assets/gemini-notebook-webs/captura-5.png"><img src="assets/gemini-notebook-webs/captura-5.png" width="324" height="238" alt="Menú amb l’opció Baixa ressaltada i l’opció Suprimeix a sota." loading="lazy"></a><figcaption><strong>Descàrrega.</strong> L’acció «Baixa» permet obtenir el fitxer.</figcaption></figure></div>
+        <figure class="gn-visual">
+          <figcaption>Què obtens amb cada acció?</figcaption>
+          <dl class="gn-actions">
+            <div><dt>Mostra la indicació i les fonts</dt><dd>Recuperes el context de la generació.</dd></div>
+            <div><dt>Copia l’enllaç</dt><dd>Obtens un accés al lloc subjecte als permisos del quadern.</dd></div>
+            <div><dt>Baixa</dt><dd>Obtens el fitxer que pots obrir i revisar fora del quadern.</dd></div>
+          </dl>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Què permet l’HTML descarregat?</h2>
+        <p>Vam descarregar l’HTML de la primera web i el vam poder obrir en una vista prèvia externa. Això permet conservar una còpia de partida i editar-la de manera controlada. Abans d’allotjar-la o compartir-la amb l’alumnat, convé provar si les interaccions i els recursos externs continuen funcionant en el seu entorn.</p>
+        <figure class="gn-visual"><figcaption>Flux de treball amb el fitxer descarregat</figcaption><ol class="gn-flow"><li>Desa l’HTML</li><li>Obre una còpia</li><li>Revisa i edita</li><li>Prova i publica</li></ol></figure>
+      </section>
+
+      <section>
+        <h2>Què cal comprovar amb un compte educatiu?</h2>
+        <p>Que un docent pugui generar o descarregar el recurs amb el seu compte no garanteix que l’alumnat el pugui obrir des dels seus comptes. Google reserva la funció de generació de llocs a persones de 18 anys o més. Abans de distribuir el material, cal comprovar els permisos del centre i provar el mateix accés que tindrà l’alumnat. Si el quadern conté materials d’ús intern, revisa també què quedaria exposat en compartir-lo.</p>
+      </section>
+
+      <section>
+        <h2>El prompt com a especificació del recurs</h2>
+        <p>Un bon punt de partida és descriure què ha de poder fer l’alumnat. En aquest cas, el control de temperatura havia de permetre observar canvis en el moviment de les partícules. L’activitat de predicció, observació i justificació havia de fer que l’alumnat expliqués què esperava, què havia observat i com ho interpretava. També es poden fixar criteris que es puguin provar, com ara l’accés als controls amb teclat o la lectura de les etiquetes al mòbil.</p>
+      </section>
+
+      <section>
+        <h2>La revisió docent abans de portar la web a l’aula</h2>
+        <p>En Física i Química, revisaria que el model de partícules sigui coherent amb cada estat, que es distingeixin evaporació i ebullició i que els valors de fusió i ebullició de l’aigua s’expliquin amb les condicions de pressió corresponents. També provaria el simulador, el retorn de les preguntes i la navegació amb teclat. Aquesta és la intervenció docent que descriu l’enfocament <a href="noticia-human-in-the-loop.html"><em>Human in the loop</em></a>.</p>
+        <figure class="gn-visual"><figcaption>Revisió del recurs abans de compartir-lo</figcaption><ol class="gn-flow"><li>Objectiu didàctic</li><li>Prototip</li><li>Contrast i prova</li><li>Decisió docent</li></ol></figure>
+      </section>
+
+      <section>
+        <h2>Balanç de la prova</h2>
+        <p>Gemini Notebook ens va permetre passar d’un quadern amb fonts a un prototip amb navegació i activitats. En demanar canvis vam obtenir un altre prototip. Per a un material que vulguem revisar i reutilitzar al llarg del curs, l’HTML descarregat ofereix una base que podem conservar, corregir i comprovar abans de publicar.</p>
+      </section>
+      <aside class="gn-sources" aria-labelledby="documentacio">
+        <h2 id="documentacio">Documentació i context</h2>
+        <ul>
+          <li><a href="https://support.google.com/gemininotebook/answer/18945748?hl=ca">Google · Generar llocs a Gemini Notebook</a></li>
+          <li><a href="https://support.google.com/gemininotebook/answer/17003757?hl=ca">Google · Com s’utilitzen les fonts a Gemini Notebook i Gemini Apps</a></li>
+          <li><a href="https://projectes.xtec.cat/ia/">XTEC · Intel·ligència artificial en educació</a></li>
+        </ul>
+      </aside>
+      <p class="gn-back"><a href="noticies.html">← Torna a Notícies i novetats</a></p>
+    </article>
+  </main>
+</body>
+</html>
