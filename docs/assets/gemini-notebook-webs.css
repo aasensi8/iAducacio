@@ -8,7 +8,7 @@
   margin: 0 auto;
   padding: clamp(14px, 3vw, 36px);
   color: var(--gn-ink);
-  line-height: 1.65;
+  font: 1.125rem/1.65 Arial, Helvetica, sans-serif;
 }
 .gn-cover {
   display: grid;
@@ -20,7 +20,7 @@
   color: #fff;
   background: radial-gradient(ellipse at 92% 10%, #226c9a, transparent 62%), linear-gradient(135deg, #102e46, #0d456b);
 }
-.gn-cover h1 { margin: .22em 0 .4em; font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.06; letter-spacing: -.035em; color: #fff; }
+.gn .gn-cover h1, #article-content .gn .gn-cover h1 { margin: .22em 0 .4em; font-size: clamp(1.85rem, 4.2vw, 3.125rem); line-height: 1.06; letter-spacing: -.035em; color: #fff; }
 .gn-cover p { margin: 0; max-width: 62ch; color: #e2f2ff; }
 .gn-cover .gn-meta { color: #ffda80; font-size: .92rem; font-weight: 750; }
 .gn-art { position: relative; min-height: 155px; perspective: 700px; }
@@ -72,12 +72,7 @@
 .gn-pair, .gn-branches { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .gn-menus, .gn-actions { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .gn-gallery figure { overflow: hidden; margin: 0; }
-.gn-gallery img { width: 100%; height: auto; display: block; }
-.gn-gallery a { display: block; background: #fff; }
-.gn-gallery a:focus-visible { outline-offset: -4px; }
 .gn-gallery figcaption { padding: 12px 14px; font-size: .94rem; }
-.gn-menus a { display: grid; place-items: center; aspect-ratio: 4 / 3; }
-.gn-menus img { width: 100%; height: 100%; object-fit: contain; }
 .gn-branches, .gn-actions { display: grid; gap: 10px; }
 .gn-branches h3 { margin: 0 0 6px; font-size: 1rem; }
 .gn-flow { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -93,8 +88,6 @@ html[data-theme="dark"] .gn a { color: #a7dcfb; }
 @media (max-width: 640px) {
   .gn-cover, .gn-pair, .gn-menus, .gn-branches, .gn-actions { grid-template-columns: minmax(0,1fr); }
   .gn-art { width: min(58%,185px); min-height: 120px; justify-self: end; }
-  .gn-menus a { aspect-ratio: auto; min-height: 0; }
-  .gn-menus img { max-height: 250px; height: auto; }
   .gn-map { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .gn-central, .gn-review { grid-column: 1/-1; }
   .gn-central { grid-row: 2; }
@@ -102,10 +95,31 @@ html[data-theme="dark"] .gn a { color: #a7dcfb; }
 }
 #article-content .gn.news-article { max-width: 860px; padding: 0; }
 #article-content .gn-cover { padding: clamp(18px, 4vw, 36px); }
-#article-content .gn-cover h1 { font-size: clamp(1.7rem, 4vw, 2.85rem); }
 #article-content .gn-cover .reading-time { color: #ffda80; margin-bottom: .5em; }
-#article-content .gn-menus img { height: 100%; }
 #article-content .gn-back { display: none; }
-@media (max-width: 640px) {
-  #article-content .gn-menus img { height: auto; }
+
+body:has(> main > .gn) { margin: 0; }
+.gn, #article-content .gn.news-article { max-width: 960px; box-sizing: border-box; }
+.gn .gn-gallery figure { margin: 0; }
+.gn .gn-gallery figcaption { color: var(--gn-muted); }
+.gn .gn-figure-note { font-size: .9rem; margin-bottom: 0; }
+.gn-mock {
+  margin: 12px 12px 0;
+  border: 1px solid var(--gn-line);
+  border-radius: 10px;
+  overflow: hidden;
+  color: var(--gn-ink);
+  background: var(--gn-paper);
+  font-size: .9rem;
+  line-height: 1.4;
 }
+.gn-mock-bar { margin: 0; padding: 8px 12px; color: #fff; background: #174965; font-weight: 750; }
+.gn-mock-body { padding: 12px; }
+.gn-mock-heading { margin: 0 0 10px; font-size: 1.05rem; line-height: 1.2; font-weight: 800; }
+.gn-mock-tiles, .gn-mock-items { margin: 0; padding: 0; list-style: none; }
+.gn-mock-tiles { display: flex; flex-wrap: wrap; gap: 5px; }
+.gn-mock-tiles li { padding: 4px 7px; border-radius: 5px; background: var(--gn-panel); border: 1px solid var(--gn-line); }
+.gn-mock-nav { margin: 9px 0 0; color: var(--gn-muted); font-size: .8rem; }
+.gn-mock-items { padding: 7px; }
+.gn-mock-items li { padding: 5px 8px; border-inline-start: 3px solid transparent; }
+.gn-mock-items .gn-mock-focus { border-inline-start-color: #b67a15; border-radius: 3px; background: var(--gn-panel); font-weight: 750; }
