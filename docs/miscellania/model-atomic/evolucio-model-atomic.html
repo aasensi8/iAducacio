@@ -1,0 +1,2683 @@
+<!DOCTYPE html>
+<html lang="ca" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evolució del Model Atòmic | Timeline Interactiu 3D</title>
+
+  <!-- Google Fonts: Outfit (Títols), Inter (Lectura), JetBrains Mono (Dades científiques) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            cosmic: {
+              950: '#04060e',
+              900: '#090d1c',
+              800: '#111830'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #04060e;
+      color: #f8fafc;
+    }
+
+    .selectable-text, .selectable-text * {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.4);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(0, 240, 255, 0.35);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 240, 255, 0.65);
+    }
+
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.82), rgba(9, 13, 28, 0.92));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .timeline-card {
+      background: linear-gradient(160deg, rgba(17, 24, 48, 0.82), rgba(7, 11, 24, 0.94));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease,
+                  background 0.35s ease;
+    }
+
+    .timeline-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: rgba(0, 240, 255, 0.65);
+      box-shadow: 0 18px 40px -10px rgba(0, 240, 255, 0.3), 0 0 25px rgba(139, 92, 246, 0.22);
+    }
+
+    .timeline-card.active-node {
+      transform: translateY(-10px) scale(1.03);
+      border-color: #00f0ff;
+      background: linear-gradient(160deg, rgba(22, 35, 68, 0.94), rgba(10, 16, 36, 0.97));
+      box-shadow: 0 22px 48px -8px rgba(0, 240, 255, 0.42), inset 0 0 24px rgba(0, 240, 255, 0.14);
+    }
+
+    .quantum-grid-overlay {
+      background-image:
+        radial-gradient(circle at 52% 35%, rgba(0, 240, 255, 0.11) 0%, transparent 55%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+      pointer-events: none;
+    }
+
+    .timeline-beam {
+      background: linear-gradient(90deg,
+        rgba(0, 240, 255, 0.12) 0%,
+        rgba(0, 240, 255, 0.78) 20%,
+        rgba(139, 92, 246, 0.85) 50%,
+        rgba(245, 158, 11, 0.85) 80%,
+        rgba(0, 240, 255, 0.22) 100%
+      );
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.55);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    .node-dot-active {
+      animation: pulseGlow 2.2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyan-400 selection:text-slate-950">
+
+  <!-- Canvas 3D Three.js a pantalla completa -->
+  <div id="canvas-container" class="fixed inset-0 z-0 cursor-grab active:cursor-grabbing"></div>
+
+  <!-- Graella HUD subtil -->
+  <div class="fixed inset-0 z-0 quantum-grid-overlay"></div>
+
+  <!-- Fallback WebGL -->
+  <div id="webgl-fallback" class="hidden fixed inset-0 z-10 flex items-center justify-center bg-cosmic-950/90 p-6 text-center">
+    <div class="glass-panel rounded-2xl p-6 max-w-md">
+      <p class="text-cyan-400 font-display text-lg font-bold mb-2">Mode Visual 2D Activat</p>
+      <p class="text-slate-300 text-sm">El teu navegador no ha pogut inicialitzar el motor 3D WebGL, però pots explorar tot el timeline interactiu amb normalitat.</p>
+    </div>
+  </div>
+
+  <!-- CAPA PRINCIPAL UI (Totalment responsiva a pantalles panoràmiques, quadrades i mòbils) -->
+  <div class="relative z-10 flex flex-col justify-between w-full h-full pointer-events-none overflow-hidden">
+
+    <!-- CAPÇALERA SUPERIOR -->
+    <header class="w-full px-4 sm:px-7 pt-3 sm:pt-4 pb-1 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 pointer-events-auto shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-2xl glass-panel flex items-center justify-center border border-cyan-400/40 shadow-lg shadow-cyan-500/10">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(30 12 12)" />
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-30 12 12)" />
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(90 12 12)" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="ui-badge" class="text-[10px] sm:text-xs font-mono uppercase tracking-widest px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 truncate">
+              FÍSICA QUÀNTICA &amp; PARTÍCULES
+            </span>
+            <span class="hidden sm:inline-block text-[11px] font-mono text-slate-400 whitespace-nowrap">400 aC — 2026</span>
+          </div>
+          <h1 id="ui-main-title" class="font-display text-base sm:text-xl lg:text-2xl xl:text-3xl font-extrabold tracking-tight text-white leading-tight">
+            Evolució del Model Atòmic
+          </h1>
+        </div>
+      </div>
+
+      <!-- Controls dreta: Indicació 3D + Selector d'idioma CAT / CAS / ENG -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-xl glass-panel text-xs text-slate-300">
+          <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
+          </svg>
+          <span id="ui-hint">Arrossega el fons per rotar el model 3D · Clica una fita per explorar</span>
+        </div>
+
+        <div role="group" aria-label="Selector d'idioma" class="glass-panel p-1 rounded-xl flex items-center gap-1 border border-slate-700/70">
+          <button data-lang="ca" class="lang-btn px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs sm:text-sm font-mono font-bold transition-all bg-cyan-400 text-slate-950 shadow-md shadow-cyan-400/30">
+            CAT
+          </button>
+          <button data-lang="es" class="lang-btn px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs sm:text-sm font-mono font-bold transition-all text-slate-300 hover:text-white hover:bg-white/10">
+            CAS
+          </button>
+          <button data-lang="en" class="lang-btn px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs sm:text-sm font-mono font-bold transition-all text-slate-300 hover:text-white hover:bg-white/10">
+            ENG
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ZONA CENTRAL RESPONSIVA: Targeta de títol + Àrea exclusiva del model 3D sense cap solapament -->
+    <main id="workspace-area" class="flex-1 min-h-0 w-full px-4 sm:px-7 py-1.5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 sm:gap-4 pointer-events-none">
+      <!-- Targeta informativa del model actiu -->
+      <div id="stage-hud" class="w-full md:w-[310px] lg:w-[375px] xl:w-[440px] shrink-0 flex flex-col items-start justify-center pointer-events-none transition-all duration-300">
+        <div class="px-4 py-3 sm:px-5 sm:py-4 rounded-2xl glass-panel border border-cyan-400/35 border-l-4 border-l-cyan-400 flex flex-col items-start w-full shadow-2xl">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-mono text-cyan-300">
+            <span id="hud-year" class="font-bold">~400 aC</span>
+            <span class="text-slate-500">•</span>
+            <span id="hud-scientist" class="text-violet-300">Demòcrit i Leucip</span>
+          </div>
+          <h2 id="hud-model-name" class="font-display text-lg sm:text-xl lg:text-2xl xl:text-[26px] font-extrabold text-white leading-snug mt-1 tracking-tight break-words w-full">
+            L’Àtom Indivisible i les Formes Geomètriques
+          </h2>
+          <div id="hud-formula" class="w-full text-[11px] sm:text-xs font-mono text-amber-300/95 mt-2.5 pt-2 border-t border-slate-700/70 leading-relaxed break-words">
+            Ἄτομος (Atomos) = Esferes, Ganxos i Poliedres + Buit
+          </div>
+        </div>
+      </div>
+
+      <!-- Caixa guia invisible que reserva l'espai exacte per al model 3D en qualsevol resolució/proporció -->
+      <div id="model-viewport-box" class="flex-1 min-h-[160px] sm:min-h-[210px] w-full h-full relative pointer-events-none"></div>
+    </main>
+
+    <!-- ZONA INFERIOR: TIMELINE HORITZONTAL INTERACTIU -->
+    <section class="w-full pb-3 sm:pb-4 pt-1 flex flex-col gap-1.5 sm:gap-2 pointer-events-auto shrink-0">
+      <div class="relative w-full flex items-center">
+        <button id="btn-prev-scroll" aria-label="Anterior" class="hidden sm:flex items-center justify-center w-10 h-10 rounded-full glass-panel border border-cyan-400/40 text-cyan-300 hover:bg-cyan-400 hover:text-slate-950 transition-all ml-4 z-20 shadow-lg shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <div id="timeline-track" class="w-full overflow-x-auto no-scrollbar py-2 px-4 sm:px-8 cursor-grab active:cursor-grabbing relative">
+          <div id="timeline-inner" class="relative flex items-stretch gap-4 sm:gap-5 w-max mx-auto px-[12vw] sm:px-[20vw]">
+            <div class="timeline-beam absolute left-0 right-0 top-[18px] h-[3px] rounded-full z-0 pointer-events-none"></div>
+          </div>
+        </div>
+
+        <button id="btn-next-scroll" aria-label="Següent" class="hidden sm:flex items-center justify-center w-10 h-10 rounded-full glass-panel border border-cyan-400/40 text-cyan-300 hover:bg-cyan-400 hover:text-slate-950 transition-all mr-4 z-20 shadow-lg shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="w-full max-w-4xl mx-auto px-5 flex items-center justify-between gap-3">
+        <span id="ui-era-start" class="text-[10px] sm:text-[11px] font-mono text-slate-400 whitespace-nowrap">Antiguitat (~400 aC)</span>
+        <div id="timeline-dots" class="flex-1 flex items-center justify-between gap-1.5 py-0.5"></div>
+        <span id="ui-era-end" class="text-[10px] sm:text-[11px] font-mono text-cyan-400 whitespace-nowrap">Actualitat (2026)</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL D'EXPLICACIÓ DETALLADA -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-cosmic-950/75 backdrop-blur-md transition-opacity duration-300 opacity-0">
+    <div class="glass-panel w-full max-w-6xl max-h-[92vh] rounded-3xl border border-cyan-400/35 overflow-hidden flex flex-col lg:flex-row shadow-2xl relative">
+
+      <button id="btn-close-modal" aria-label="Tancar" class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-slate-900/80 hover:bg-rose-500 text-slate-200 hover:text-white border border-slate-700 flex items-center justify-center transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Visor 3D Interactiu del Pop-up -->
+      <div id="modal-3d-viewport" class="w-full lg:w-[46%] min-h-[240px] sm:min-h-[300px] lg:min-h-[540px] relative bg-gradient-to-b from-cyan-950/20 via-transparent to-violet-950/30 border-b lg:border-b-0 lg:border-r border-slate-700/50 flex flex-col justify-between p-5 cursor-grab active:cursor-grabbing">
+        <div class="flex items-center justify-between z-10 pointer-events-none">
+          <span id="modal-particle-badge" class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-cyan-400/15 text-cyan-300 border border-cyan-400/40">
+            PARTÍCULA / MODEL
+          </span>
+        </div>
+
+        <div class="z-10 self-center px-3 py-1.5 rounded-full bg-slate-950/70 border border-slate-700/60 text-[11px] font-mono text-slate-300 flex items-center gap-2 pointer-events-none">
+          <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span id="modal-3d-hint">Arrossega per rotar 360° · Roda per fer zoom</span>
+        </div>
+      </div>
+
+      <!-- Explicació Científica -->
+      <div class="w-full lg:w-[54%] p-6 sm:p-8 flex flex-col justify-between overflow-y-auto custom-scroll selectable-text">
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5 mb-2 pr-10">
+            <span id="modal-year" class="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/40 font-mono text-sm font-bold">
+              ~400 aC
+            </span>
+            <span id="modal-scientist" class="text-sm sm:text-base font-medium text-violet-300">
+              Demòcrit i Leucip
+            </span>
+          </div>
+
+          <h2 id="modal-title" class="font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight mb-4">
+            L’Àtom Indivisible i les Formes Geomètriques
+          </h2>
+
+          <div class="p-3.5 rounded-2xl bg-slate-900/75 border border-cyan-500/25 mb-5 flex items-center justify-between gap-3">
+            <div>
+              <span id="modal-key-label" class="block text-[10px] font-mono uppercase tracking-wider text-cyan-400 mb-0.5">
+                CONCEPTE / FÓRMULA CLAU
+              </span>
+              <span id="modal-formula" class="font-mono text-sm sm:text-base text-slate-100 font-semibold">
+                Ἄτομος (Atomos) = Esferes, Ganxos i Poliedres + Buit
+              </span>
+            </div>
+          </div>
+
+          <div id="modal-description" class="space-y-3.5 text-slate-200 text-sm sm:text-base leading-relaxed"></div>
+
+          <div class="mt-6 p-4 rounded-2xl bg-violet-950/30 border border-violet-400/25">
+            <h3 id="modal-legacy-heading" class="font-display text-xs font-bold uppercase tracking-wider text-violet-300 mb-1.5">
+              Impacte científic i evolució següent
+            </h3>
+            <p id="modal-legacy" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between gap-3">
+          <button id="modal-prev-btn" class="px-4 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium flex items-center gap-2 transition-colors">
+            <span>←</span>
+            <span id="modal-prev-label">Anterior</span>
+          </button>
+
+          <span id="modal-counter" class="text-xs font-mono text-slate-400">1 / 12</span>
+
+          <button id="modal-next-btn" class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-2 transition-colors shadow-lg shadow-cyan-500/20">
+            <span id="modal-next-label">Següent</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APLICACIÓ JAVASCRIPT -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. TEXTOS DE LA INTERFÍCIE I ETIQUETES 3D (CAT / CAS / ENG)
+      // =========================================================================
+      const UI_STRINGS = {
+        ca: {
+          badge: 'FÍSICA QUÀNTICA & PARTÍCULES',
+          mainTitle: 'Evolució del Model Atòmic',
+          hint: 'Arrossega el fons per rotar el model 3D · Clica una fita per explorar',
+          eraStart: 'Antiguitat (~400 aC)',
+          eraEnd: 'Actualitat (2026)',
+          exploreCta: 'Explorar fita',
+          modal3dHint: 'Arrossega per rotar 360° · Roda per fer zoom',
+          modalKeyLabel: 'CONCEPTE / FÓRMULA CLAU',
+          modalLegacyHeading: 'Impacte científic i evolució següent',
+          prevBtn: 'Anterior',
+          nextBtn: 'Següent',
+          rutherfordSource: 'Font α (++)',
+          rutherfordFoil: 'Làmina d’Or (Au +)',
+          rutherfordScreen: 'Revelador ZnS',
+          quarkProton: 'Protó (uud) · +1',
+          quarkNeutron: 'Neutró (udd)',
+          higgsField: 'Camp de Higgs',
+          higgsBoson: 'Bosó de Higgs'
+        },
+        es: {
+          badge: 'FÍSICA CUÁNTICA Y PARTÍCULAS',
+          mainTitle: 'Evolución del Modelo Atómico',
+          hint: 'Arrastra el fondo para rotar el modelo 3D · Pulsa un hito para explorar',
+          eraStart: 'Antigüedad (~400 a. C.)',
+          eraEnd: 'Actualidad (2026)',
+          exploreCta: 'Explorar hito',
+          modal3dHint: 'Arrastra para rotar 360° · Rueda para hacer zoom',
+          modalKeyLabel: 'CONCEPTO / FÓRMULA CLAVE',
+          modalLegacyHeading: 'Impacto científico y siguiente evolución',
+          prevBtn: 'Anterior',
+          nextBtn: 'Siguiente',
+          rutherfordSource: 'Fuente α (++)',
+          rutherfordFoil: 'Lámina de Oro (Au +)',
+          rutherfordScreen: 'Revelador ZnS',
+          quarkProton: 'Protón (uud) · +1',
+          quarkNeutron: 'Neutrón (udd)',
+          higgsField: 'Campo de Higgs',
+          higgsBoson: 'Bosón de Higgs'
+        },
+        en: {
+          badge: 'QUANTUM & PARTICLE PHYSICS',
+          mainTitle: 'Evolution of the Atomic Model',
+          hint: 'Drag background to rotate 3D model · Click any milestone to explore',
+          eraStart: 'Antiquity (~400 BC)',
+          eraEnd: 'Present Day (2026)',
+          exploreCta: 'Explore milestone',
+          modal3dHint: 'Drag to rotate 360° · Scroll to zoom',
+          modalKeyLabel: 'KEY CONCEPT / FORMULA',
+          modalLegacyHeading: 'Scientific impact & next breakthrough',
+          prevBtn: 'Previous',
+          nextBtn: 'Next',
+          rutherfordSource: 'α Source (++)',
+          rutherfordFoil: 'Gold Foil (Au +)',
+          rutherfordScreen: 'ZnS Detector',
+          quarkProton: 'Proton (uud) · +1',
+          quarkNeutron: 'Neutron (udd)',
+          higgsField: 'Higgs Field',
+          higgsBoson: 'Higgs Boson'
+        }
+      };
+
+      // =========================================================================
+      // 2. DADES HISTÒRIQUES COMPLETES DEL TIMELINE (12 FITES CIENTÍFIQUES)
+      // =========================================================================
+      const TIMELINE_DATA = [
+        {
+          id: 'democritus',
+          year: { ca: '~400 aC', es: '~400 a. C.', en: '~400 BC' },
+          scientist: { ca: 'Demòcrit i Leucip', es: 'Demócrito y Leucipo', en: 'Democritus & Leucippus' },
+          badge: { ca: 'FILOSOFIA ATOMISTA', es: 'FILOSOFÍA ATOMISTA', en: 'ATOMIST PHILOSOPHY' },
+          title: {
+            ca: 'L’Àtom Indivisible i les Formes Geomètriques',
+            es: 'El Átomo Indivisible y las Formas Geométricas',
+            en: 'The Indivisible Atom & Geometric Shapes'
+          },
+          shortDesc: {
+            ca: 'Partícules eternes de formes variades (esferes, ganxos, poliedres) movent-se en el buit.',
+            es: 'Partículas eternas de formas variadas (esferas, ganchos, poliedros) moviéndose en el vacío.',
+            en: 'Eternal particles of varied shapes (spheres, hooks, polyhedra) moving through the void.'
+          },
+          formula: {
+            ca: 'Ἄτομος (Atomos) = Esferes, Ganxos i Poliedres + Buit',
+            es: 'Ἄτομος (Atomos) = Esferas, Ganchos y Poliedros + Vacío',
+            en: 'Ἄτομος (Atomos) = Spheres, Hooks & Polyhedra + Void'
+          },
+          description: {
+            ca: [
+              'Al segle V aC, Leucip i el seu deixeble Demòcrit d’Abdera van proposar que tota la matèria està constituïda per partícules diminutes, eternes, sòlides i indivisibles anomenades «àtoms» (del grec ἄτομος, que significa «indivisible»), separades per un espai buit infinit.',
+              'A diferència de les esferes uniformes modernes, Demòcrit defensava que els àtoms tenien infinites formes geomètriques i mides: els àtoms dels líquids eren llisos i esfèrics perquè llisquessin fàcilment; els del foc o els sabors àcids eren poliedres punxeguts; i els dels sòlids tenien ganxos, pues i cavitats per entrellaçar-se mecànicament entre si.',
+              'Tot i no disposar de comprovació experimental, aquesta intuïció filosòfica va establir el principi de conservació de la matèria i va explicar els canvis d’estat per la reorganització d’aquestes peces.'
+            ],
+            es: [
+              'En el siglo V a. C., Leucipo y su discípulo Demócrito de Abdera propusieron que toda la materia está formada por partículas diminutas, eternas, sólidas e indivisibles llamadas «átomos» (del griego ἄτομος, «indivisible»), separadas por un espacio vacío infinito.',
+              'A diferencia de las esferas uniformes modernas, Demócrito sostenía que los átomos poseían infinitas formas geométricas y tamaños: los de los líquidos eran lisos y esféricos para fluir fácilmente; los del fuego o sabores ácidos eran poliedros puntiagudos; y los de los sólidos tenían ganchos, púas y cavidades para entrelazarse mecánicamente.',
+              'Aunque carecía de comprobación experimental, esta intuición filosófica sentó las bases de la conservación de la materia y explicó los cambios físicos por el reordenamiento de estas piezas.'
+            ],
+            en: [
+              'In the 5th century BC, Leucippus and his pupil Democritus of Abdera proposed that all matter consists of tiny, eternal, solid, indivisible particles called "atoms" (from the Greek ἄτομος, meaning "uncuttable"), moving through an infinite void.',
+              'Unlike modern uniform spheres, Democritus argued that atoms came in infinite geometric shapes and sizes: liquid atoms were smooth and spherical so they could flow easily; fire or sour atoms were sharp polyhedra; and solid atoms had hooks, barbs, and sockets to interlock mechanically.',
+              'Although purely philosophical without experimental verification, this insight laid the conceptual groundwork for conservation of matter and explained physical change through atomic rearrangement.'
+            ]
+          },
+          legacy: {
+            ca: 'Després de més de dos mil·lennis dominats per la teoria aristotèlica dels quatre elements, John Dalton va rescatar i transformar aquest concepte en una teoria química quantitativa.',
+            es: 'Tras más de dos milenios dominados por la teoría aristotélica de los cuatro elementos, John Dalton rescató y transformó este concepto en una teoría química cuantitativa.',
+            en: 'After over two millennia dominated by Aristotle’s four-element theory, John Dalton revived and transformed this concept into a quantitative chemical theory.'
+          }
+        },
+        {
+          id: 'dalton',
+          year: { ca: '1803', es: '1803', en: '1803' },
+          scientist: { ca: 'John Dalton', es: 'John Dalton', en: 'John Dalton' },
+          badge: { ca: 'TEORIA ATÒMICA MODERNA', es: 'TEORÍA ATÓMICA MODERNA', en: 'MODERN ATOMIC THEORY' },
+          title: {
+            ca: 'Model de l’Esfera Sòlida Indivisible',
+            es: 'Modelo de la Esfera Sólida Indivisible',
+            en: 'Solid Indivisible Sphere Model'
+          },
+          shortDesc: {
+            ca: 'Primera formulació científica basada en les lleis ponderals de la química.',
+            es: 'Primera formulación científica basada en las leyes ponderales de la química.',
+            en: 'First scientific formulation grounded in the quantitative laws of chemistry.'
+          },
+          formula: {
+            ca: 'm_total = ∑ n_i · m_àtom(i) · Proporcions Definides',
+            es: 'm_total = ∑ n_i · m_átomo(i) · Proporciones Definidas',
+            en: 'm_total = ∑ n_i · m_atom(i) · Definite Proportions'
+          },
+          description: {
+            ca: [
+              'El químic anglès John Dalton va convertir l’atomisme en una teoria científica rigorosa a partir de les lleis de conservació de la massa (Lavoisier) i de les proporcions definides (Proust), formulant també la llei de les proporcions múltiples.',
+              'Dalton va postular que cada element químic està format per àtoms idèntics en massa i propietats, representables com a esferes sòlides, compactes, indivisibles i sense estructura interna ni càrrega elèctrica coneguda.',
+              'Les reaccions químiques no creen ni destrueixen àtoms, sinó que simplement els reordenen per formar compostos en relacions de nombres enters senzills.'
+            ],
+            es: [
+              'El químico inglés John Dalton convirtió el atomismo en una teoría científica rigurosa a partir de las leyes de conservación de la masa (Lavoisier) y de las proporciones definidas (Proust), formulando además la ley de las proporciones múltiples.',
+              'Dalton postuló que cada elemento químico está compuesto por átomos idénticos en masa y propiedades, representables como esferas sólidas, compactas, indivisibles y sin estructura interna ni carga eléctrica conocida.',
+              'Las reacciones químicas no crean ni destruyen átomos, sino que simplemente los reordenan para formar compuestos en relaciones de números enteros sencillos.'
+            ],
+            en: [
+              'English chemist John Dalton turned atomism into a rigorous scientific theory grounded in the laws of conservation of mass (Lavoisier) and definite proportions (Proust), also formulating the law of multiple proportions.',
+              'Dalton postulated that each chemical element consists of atoms identical in mass and properties, modeled as solid, compact, indivisible spheres with no internal structure or known electric charge.',
+              'Chemical reactions neither create nor destroy atoms; they simply rearrange them to form compounds in simple whole-number ratios.'
+            ]
+          },
+          legacy: {
+            ca: 'Va permetre elaborar les primeres taules de pesos atòmics i fonamentar la química moderna, fins que els experiments amb tubs de descàrrega van demostrar que l’àtom contenia partícules més petites.',
+            es: 'Permitió elaborar las primeras tablas de pesos atómicos y fundamentar la química moderna, hasta que los experimentos con tubos de descarga demostraron que el átomo contenía partículas más pequeñas.',
+            en: 'It enabled the first tables of atomic weights and grounded modern chemistry, until gas-discharge tube experiments revealed smaller subatomic particles inside the atom.'
+          }
+        },
+        {
+          id: 'thomson',
+          year: { ca: '1897', es: '1897', en: '1897' },
+          scientist: { ca: 'J. J. Thomson', es: 'J. J. Thomson', en: 'J. J. Thomson' },
+          badge: { ca: 'DESCOBRIMENT DE L’ELECTRÓ', es: 'DESCUBRIMIENTO DEL ELECTRÓN', en: 'DISCOVERY OF THE ELECTRON' },
+          title: {
+            ca: 'L’Electró i el Model del «Pastís de Panses»',
+            es: 'El Electrón y el Modelo del «Pudin de Pasas»',
+            en: 'The Electron & Plum Pudding Model'
+          },
+          shortDesc: {
+            ca: 'Primer descobriment d’una partícula subatòmica (e⁻): l’àtom deixa de ser indivisible.',
+            es: 'Primer descubrimiento de una partícula subatómica (e⁻): el átomo deja de ser indivisible.',
+            en: 'First discovery of a subatomic particle (e⁻): the atom is no longer indivisible.'
+          },
+          formula: {
+            ca: 'q / m = −1,7588 × 10¹¹ C/kg  |  Q_àtom = (+Q) + ∑(−e) = 0',
+            es: 'q / m = −1,7588 × 10¹¹ C/kg  |  Q_átomo = (+Q) + ∑(−e) = 0',
+            en: 'q / m = −1.7588 × 10¹¹ C/kg  |  Q_atom = (+Q) + ∑(−e) = 0'
+          },
+          description: {
+            ca: [
+              'Estudiant la desviació dels raigs catòdics en camps elèctrics i magnètics, Joseph John Thomson va descobrir el 1897 una partícula amb càrrega elèctrica negativa (−) gairebé dues mil vegades més lleugera que l’àtom d’hidrogen: l’electró.',
+              'Com que la matèria en conjunt és elèctricament neutra i encara no s’havia descobert el nucli ni el protó, Thomson va proposar el 1904 que l’àtom era una esfera uniforme i difusa de càrrega positiva (+) dins la qual estaven incrustats els electrons negatius (−) com les panses en un pastís.',
+              'Aquest model va introduir per primera vegada l’estructura interna de l’àtom i la naturalesa elèctrica de la matèria.'
+            ],
+            es: [
+              'Estudiando la desviación de los rayos catódicos en campos eléctricos y magnéticos, Joseph John Thomson descubrió en 1897 una partícula con carga eléctrica negativa (−) casi dos mil veces más ligera que el átomo de hidrógeno: el electrón.',
+              'Dado que la materia en conjunto es eléctricamente neutra y aún no se habían descubierto ni el núcleo ni el protón, Thomson propuso en 1904 que el átomo era una esfera uniforme y difusa de carga positiva (+) en cuyo interior estaban incrustados los electrones negativos (−) como pasas en un pudin.',
+              'Este modelo introdujo por primera vez la estructura interna del átomo y la naturaleza eléctrica de la materia.'
+            ],
+            en: [
+              'By measuring the deflection of cathode rays in electric and magnetic fields in 1897, Joseph John Thomson discovered a negatively charged (−) particle nearly two thousand times lighter than a hydrogen atom: the electron.',
+              'Because bulk matter is electrically neutral and neither the nucleus nor the proton had yet been discovered, Thomson proposed in 1904 that the atom was a uniform, diffuse sphere of positive charge (+) with negative electrons (−) embedded inside like plums in a pudding.',
+              'This model introduced internal atomic structure and the electrical nature of matter for the very first time.'
+            ]
+          },
+          legacy: {
+            ca: 'Va obrir la porta a l’electrònica i la física subatòmica, però la distribució uniforme de la càrrega positiva seria refutada pocs anys després per l’experiment de la làmina d’or.',
+            es: 'Abrió la puerta a la electrónica y la física subatómica, pero la distribución uniforme de la carga positiva sería refutada pocos años después por el experimento de la lámina de oro.',
+            en: 'It opened the door to electronics and subatomic physics, though its uniform positive charge distribution would soon be overturned by the gold foil experiment.'
+          }
+        },
+        {
+          id: 'rutherford_exp',
+          year: { ca: '1909', es: '1909', en: '1909' },
+          scientist: { ca: 'E. Rutherford, H. Geiger i E. Marsden', es: 'E. Rutherford, H. Geiger y E. Marsden', en: 'E. Rutherford, H. Geiger & E. Marsden' },
+          badge: { ca: 'EXPERIMENT CLAU', es: 'EXPERIMENTO CLAVE', en: 'LANDMARK EXPERIMENT' },
+          title: {
+            ca: 'Experiment de la Làmina d’Or',
+            es: 'Experimento de la Lámina de Oro',
+            en: 'The Gold Foil Experiment'
+          },
+          shortDesc: {
+            ca: 'Un feix de partícules alfa (++) travessa una làmina d’or i revela rebots inesperats al detector ZnS.',
+            es: 'Un haz de partículas alfa (++) atraviesa una lámina de oro y revela rebotes inesperados en el detector ZnS.',
+            en: 'A beam of alpha particles (++) passes through gold foil, revealing unexpected rebounds on the ZnS detector.'
+          },
+          formula: {
+            ca: 'α (He²⁺, ++)  →  Làmina d’Or (Au +)  →  Pantalla ZnS',
+            es: 'α (He²⁺, ++)  →  Lámina de Oro (Au +)  →  Pantalla ZnS',
+            en: 'α (He²⁺, ++)  →  Gold Foil (Au +)  →  ZnS Screen'
+          },
+          description: {
+            ca: [
+              'Sota la direcció d’Ernest Rutherford, Hans Geiger i Ernest Marsden van bombardejar una làmina d’or extremadament prima (de pocs centenars d’àtoms de gruix) amb un feix col·limat de partícules alfa (nuclis d’heli amb càrrega positiva ++) emeses per una font radioactiva dins d’un bloc de plom.',
+              'Per observar els impactes, van envoltar la làmina amb una pantalla semicircular recoberta de sulfur de zinc (ZnS) que emetia un petit centelleig lluminós cada cop que una partícula alfa hi xocava.',
+              'Més del 99 % de les partícules alfa van travessar la làmina en línia recta sense desviar-se, unes poques van patir desviacions angulars apreciables i aproximadament 1 de cada 8.000 va rebotar cap enrere. Rutherford ho va comparar amb disparar un projectil d’artilleria contra un paper de seda i veure’l rebotar.'
+            ],
+            es: [
+              'Bajo la dirección de Ernest Rutherford, Hans Geiger y Ernest Marsden bombardearon una lámina de oro extremadamente delgada (de pocos cientos de átomos de grosor) con un haz colimado de partículas alfa (núcleos de helio con carga positiva ++) emitidas por una fuente radiactiva dentro de un bloque de plomo.',
+              'Para observar los impactos, rodearon la lámina con una pantalla semicircular recubierta de sulfuro de zinc (ZnS) que emitía un diminuto destello luminoso cada vez que chocaba una partícula alfa.',
+              'Más del 99 % de las partículas alfa atravesaron la lámina en línea recta sin desviarse, unas pocas sufrieron desviaciones angulares notables y aproximadamente 1 de cada 8.000 rebotó hacia atrás. Rutherford lo comparó con disparar un proyectil de artillería contra un papel de seda y verlo rebotar.'
+            ],
+            en: [
+              'Under Ernest Rutherford’s direction, Hans Geiger and Ernest Marsden bombarded an ultra-thin gold foil (only a few hundred atoms thick) with a collimated beam of positively charged alpha particles (++) emitted from a radioactive source inside a lead shield.',
+              'To detect the scattered particles, they surrounded the foil with a semicircular zinc sulfide (ZnS) fluorescent screen that produced a tiny flash of light upon each impact.',
+              'Over 99% of the alpha particles passed straight through undeflected, a small fraction deflected at large angles, and roughly 1 in 8,000 bounced straight back—which Rutherford famously compared to firing a 15-inch shell at tissue paper and having it come back at you.'
+            ]
+          },
+          legacy: {
+            ca: 'Va demostrar de manera irrefutable que la càrrega positiva i gairebé tota la massa de l’àtom no estan repartides uniformement, sinó concentrades en un nucli diminut.',
+            es: 'Demostró de manera irrefutable que la carga positiva y casi toda la masa del átomo no están repartidas uniformemente, sino concentradas en un núcleo diminuto.',
+            en: 'It proved beyond doubt that positive charge and nearly all atomic mass are not spread uniformly, but concentrated in a tiny central nucleus.'
+          }
+        },
+        {
+          id: 'rutherford',
+          year: { ca: '1911', es: '1911', en: '1911' },
+          scientist: { ca: 'Ernest Rutherford', es: 'Ernest Rutherford', en: 'Ernest Rutherford' },
+          badge: { ca: 'DESCOBRIMENT DEL NUCLI', es: 'DESCUBRIMIENTO DEL NÚCLEO', en: 'DISCOVERY OF THE NUCLEUS' },
+          title: {
+            ca: 'El Nucli Atòmic i l’Àtom Buit',
+            es: 'El Núcleo Atómico y el Átomo Vacío',
+            en: 'The Atomic Nucleus & Empty Atom'
+          },
+          shortDesc: {
+            ca: 'Nucli diminut, massiu i positiu (+) envoltat d’electrons (−) girant en un gran espai buit.',
+            es: 'Núcleo diminuto, masivo y positivo (+) rodeado de electrones (−) girando en un gran espacio vacío.',
+            en: 'Tiny, massive positive (+) nucleus surrounded by negative (−) electrons orbiting through vast empty space.'
+          },
+          formula: {
+            ca: 'r_nucli ≈ 10⁻¹⁵ m  ·  r_àtom ≈ 10⁻¹⁰ m  (100.000× més gran)',
+            es: 'r_núcleo ≈ 10⁻¹⁵ m  ·  r_átomo ≈ 10⁻¹⁰ m  (100.000× mayor)',
+            en: 'r_nucleus ≈ 10⁻¹⁵ m  ·  r_atom ≈ 10⁻¹⁰ m  (100,000× larger)'
+          },
+          description: {
+            ca: [
+              'A partir de l’anàlisi matemàtica de la dispersió de partícules alfa, Ernest Rutherford va formular el 1911 el model nuclear de l’àtom.',
+              'Va establir que gairebé tota la massa i tota la càrrega positiva (+) de l’àtom es concentren en una regió central minúscula anomenada nucli atòmic, d’un radi cent mil vegades inferior al de l’àtom sencer.',
+              'Els electrons negatius (−) giren al voltant d’aquest nucli positiu descrivint òrbites a gran distància, de manera que la major part del volum de l’àtom és espai buit.'
+            ],
+            es: [
+              'A partir del análisis matemático de la dispersión de partículas alfa, Ernest Rutherford formuló en 1911 el modelo nuclear del átomo.',
+              'Estableció que casi toda la masa y toda la carga positiva (+) del átomo se concentran en una región central minúscula llamada núcleo atómico, cuyo radio es cien mil veces menor que el del átomo completo.',
+              'Los electrones negativos (−) giran alrededor de este núcleo positivo describiendo órbitas a gran distancia, de modo que la mayor parte del volumen del átomo es espacio vacío.'
+            ],
+            en: [
+              'Based on his mathematical analysis of alpha-particle scattering, Ernest Rutherford formulated the nuclear model of the atom in 1911.',
+              'He established that almost all atomic mass and all positive charge (+) are concentrated in a minuscule central region called the atomic nucleus, roughly 100,000 times smaller in radius than the whole atom.',
+              'Negatively charged electrons (−) orbit around this positive nucleus at a vast distance, meaning most of an atom’s volume is empty space.'
+            ]
+          },
+          legacy: {
+            ca: 'Tot i ser un salt gegantí, segons l’electromagnetisme clàssic un electró accelerat hauria d’emetre radiació contínuament i caure en espiral sobre el nucli. Niels Bohr resoldria aquesta paradoxa.',
+            es: 'Aunque fue un salto gigantesco, según el electromagnetismo clásico un electrón acelerado debería emitir radiación continuamente y caer en espiral sobre el núcleo. Niels Bohr resolvería esta paradoja.',
+            en: 'Despite being a monumental breakthrough, classical electromagnetism predicted that an accelerating electron would radiate energy and spiral into the nucleus—a paradox Niels Bohr soon resolved.'
+          }
+        },
+        {
+          id: 'bohr',
+          year: { ca: '1913', es: '1913', en: '1913' },
+          scientist: { ca: 'Niels Bohr', es: 'Niels Bohr', en: 'Niels Bohr' },
+          badge: { ca: 'QUANTITZACIÓ ORBITAL', es: 'CUANTIZACIÓN ORBITAL', en: 'ORBITAL QUANTIZATION' },
+          title: {
+            ca: 'Òrbites Quantitzades i Salts Quàntics',
+            es: 'Órbitas Cuantizadas y Saltos Cuánticos',
+            en: 'Quantized Orbits & Quantum Leaps'
+          },
+          shortDesc: {
+            ca: 'Els electrons (−) només ocupen nivells d’energia discrets i emeten fotons en saltar.',
+            es: 'Los electrones (−) solo ocupan niveles de energía discretos y emiten fotones al saltar.',
+            en: 'Electrons (−) occupy only discrete energy shells and emit photons when jumping between them.'
+          },
+          formula: {
+            ca: 'L = n · ℏ   |   ΔE = E_i − E_f = h · ν',
+            es: 'L = n · ℏ   |   ΔE = E_i − E_f = h · ν',
+            en: 'L = n · ℏ   |   ΔE = E_i − E_f = h · ν'
+          },
+          description: {
+            ca: [
+              'El físic danès Niels Bohr va aplicar les idees quàntiques de Max Planck i Albert Einstein a l’àtom de Rutherford per explicar l’estabilitat de la matèria i les línies discretes dels espectres d’emissió de l’hidrogen.',
+              'Va postular que els electrons negatius (−) només poden girar entorn del nucli positiu (+) en certes òrbites circulars estables o nivells energètics quantitzats (n = 1, 2, 3...) sense perdre energia.',
+              'Un electró només absorbeix o emet energia quan realitza un «salt quàntic» d’una òrbita a una altra, alliberant un fotó amb una freqüència exacta.'
+            ],
+            es: [
+              'El físico danés Niels Bohr aplicó las ideas cuánticas de Max Planck y Albert Einstein al átomo de Rutherford para explicar la estabilidad de la materia y las líneas discretas de los espectros de emisión del hidrógeno.',
+              'Postuló que los electrones negativos (−) solo pueden girar en torno al núcleo positivo (+) en ciertas órbitas circulares estables o niveles energéticos cuantizados (n = 1, 2, 3...) sin perder energía.',
+              'Un electrón únicamente absorbe o emite energía cuando realiza un «salto cuántico» de una órbita a otra, liberando un fotón con una frecuencia exacta.'
+            ],
+            en: [
+              'Danish physicist Niels Bohr applied the quantum ideas of Max Planck and Albert Einstein to Rutherford’s atom to explain atomic stability and the discrete spectral lines of hydrogen.',
+              'He postulated that negative electrons (−) can only revolve around the positive nucleus (+) in specific stable circular orbits or quantized energy levels (n = 1, 2, 3...) without radiating energy.',
+              'An electron absorbs or emits energy only when making a "quantum leap" between orbits, releasing a photon of exact frequency.'
+            ]
+          },
+          legacy: {
+            ca: 'Va explicar amb precisió l’espectre de l’hidrogen i l’estructura de capes de la taula periòdica, tot i que per a àtoms multielectrònics caldria la mecànica quàntica ondulatòria.',
+            es: 'Explicó con precisión el espectro del hidrógeno y la estructura de capas de la tabla periódica, aunque para átomos multielectrónicos sería necesaria la mecánica cuántica ondulatoria.',
+            en: 'It accurately explained hydrogen’s spectrum and periodic shell structure, though multi-electron atoms required full wave quantum mechanics.'
+          }
+        },
+        {
+          id: 'proton',
+          year: { ca: '1919', es: '1919', en: '1919' },
+          scientist: { ca: 'Ernest Rutherford', es: 'Ernest Rutherford', en: 'Ernest Rutherford' },
+          badge: { ca: 'DESCOBRIMENT DEL PROTÓ', es: 'DESCUBRIMIENTO DEL PROTÓN', en: 'DISCOVERY OF THE PROTON' },
+          title: {
+            ca: 'El Protó: La Càrrega Positiva Fonamental',
+            es: 'El Protón: La Carga Positiva Fundamental',
+            en: 'The Proton: Fundamental Positive Charge'
+          },
+          shortDesc: {
+            ca: 'Identificació del nucli d’hidrogen (+) com a constituent bàsic de tots els nuclis atòmics.',
+            es: 'Identificación del núcleo de hidrógeno (+) como constituyente básico de todos los núcleos atómicos.',
+            en: 'Identification of the hydrogen nucleus (+) as a fundamental building block of all atomic nuclei.'
+          },
+          formula: {
+            ca: '¹⁴N + α  →  ¹⁷O + p⁺   (q_p = +1,602 × 10⁻¹⁹ C)',
+            es: '¹⁴N + α  →  ¹⁷O + p⁺   (q_p = +1,602 × 10⁻¹⁹ C)',
+            en: '¹⁴N + α  →  ¹⁷O + p⁺   (q_p = +1.602 × 10⁻¹⁹ C)'
+          },
+          description: {
+            ca: [
+              'Entre 1917 i 1919, Ernest Rutherford va bombardejar gas nitrogen amb partícules alfa i va observar que s’emetien nuclis d’hidrogen: havia aconseguit la primera transmutació nuclear artificial.',
+              'Va concloure que el nucli d’hidrogen era una partícula elemental present dins dels nuclis de tots els elements químics i el 1920 la va batejar com a «protó» (del grec πρῶτος, «primer»).',
+              'El protó posseeix una càrrega elèctrica positiva (+1) exactament oposada a la de l’electró (−1), però una massa 1.836 vegades superior.'
+            ],
+            es: [
+              'Entre 1917 y 1919, Ernest Rutherford bombardeó gas nitrógeno con partículas alfa y observó que se emitían núcleos de hidrógeno: había logrado la primera transmutación nuclear artificial.',
+              'Concluyó que el núcleo de hidrógeno era una partícula elemental presente en los núcleos de todos los elementos químicos y en 1920 la bautizó como «protón» (del griego πρῶτος, «primero»).',
+              'El protón posee una carga eléctrica positiva (+1) exactamente opuesta a la del electrón (−1), pero una masa 1.836 veces superior.'
+            ],
+            en: [
+              'Between 1917 and 1919, Ernest Rutherford bombarded nitrogen gas with alpha particles and observed hydrogen nuclei being ejected—achieving the first artificial nuclear transmutation.',
+              'He concluded that the hydrogen nucleus was a fundamental constituent inside the nuclei of all chemical elements, naming it the "proton" in 1920 (from the Greek πρῶτος, "first").',
+              'The proton carries a positive electric charge (+1) equal in magnitude to the electron’s (−1), yet is 1,836 times more massive.'
+            ]
+          },
+          legacy: {
+            ca: 'El nombre de protons (Z) va definir definitivament la identitat de cada element a la taula periòdica, tot i que faltava explicar per què els nuclis pesaven més que la suma dels seus protons.',
+            es: 'El número de protones (Z) definió definitivamente la identidad de cada elemento en la tabla periódica, aunque faltaba explicar por qué los núcleos pesaban más que la suma de sus protones.',
+            en: 'The number of protons (Z) definitively established each element’s atomic number, though a neutral mass discrepancy inside nuclei remained unexplained.'
+          }
+        },
+        {
+          id: 'quantum_cloud',
+          year: { ca: '1926', es: '1926', en: '1926' },
+          scientist: { ca: 'E. Schrödinger, W. Heisenberg i L. de Broglie', es: 'E. Schrödinger, W. Heisenberg y L. de Broglie', en: 'E. Schrödinger, W. Heisenberg & L. de Broglie' },
+          badge: { ca: 'MECÀNICA QUÀNTICA', es: 'MECÁNICA CUÁNTICA', en: 'QUANTUM MECHANICS' },
+          title: {
+            ca: 'Model Mecanoquàntic i Núvol d’Orbitals',
+            es: 'Modelo Mecanocuántico y Nube de Orbitales',
+            en: 'Quantum Mechanical & Orbital Cloud Model'
+          },
+          shortDesc: {
+            ca: 'Substitució de les òrbites definides per funcions d’ona ψ i regions de densitat de probabilitat.',
+            es: 'Sustitución de las órbitas definidas por funciones de onda ψ y regiones de densidad de probabilidad.',
+            en: 'Replaces fixed orbits with wavefunctions ψ and regions of electron probability density.'
+          },
+          formula: {
+            ca: 'iℏ ∂ψ/∂t = Ĥψ   ·   Δx · Δp ≥ ℏ / 2',
+            es: 'iℏ ∂ψ/∂t = Ĥψ   ·   Δx · Δp ≥ ℏ / 2',
+            en: 'iℏ ∂ψ/∂t = Ĥψ   ·   Δx · Δp ≥ ℏ / 2'
+          },
+          description: {
+            ca: [
+              'Arran de la dualitat ona-partícula de Louis de Broglie (1924) i el principi d’incertesa de Werner Heisenberg (1927), Erwin Schrödinger va formular el 1926 l’equació d’ona quàntica.',
+              'En aquest model, les trajectòries circulars desapareixen: l’electró negatiu (−) es comporta com una ona estacionària descrita per la funció d’ona ψ, i el quadrat del seu mòdul (|ψ|²) indica la probabilitat de trobar-lo en una regió de l’espai entorn del nucli positiu (+).',
+              'Aquestes regions tridimensionals de probabilitat s’anomenen orbitals atòmics (s, p, d, f) i presenten geometries esfèriques, lobulars i complexes.'
+            ],
+            es: [
+              'A raíz de la dualidad onda-partícula de Louis de Broglie (1924) y el principio de incertidumbre de Werner Heisenberg (1927), Erwin Schrödinger formuló en 1926 la ecuación de onda cuántica.',
+              'En este modelo, las trayectorias circulares desaparecen: el electrón negativo (−) se comporta como una onda estacionaria descrita por la función de onda ψ, y el cuadrado de su módulo (|ψ|²) indica la probabilidad de hallarlo en una región del espacio en torno al núcleo positivo (+).',
+              'Estas regiones tridimensionales de probabilidad se denominan orbitales atómicos (s, p, d, f) y presentan geometrías esféricas, lobulares y complejas.'
+            ],
+            en: [
+              'Building on Louis de Broglie’s wave-particle duality (1924) and Werner Heisenberg’s uncertainty principle (1927), Erwin Schrödinger formulated the quantum wave equation in 1926.',
+              'Fixed circular paths vanish: the negative electron (−) behaves as a standing wave described by a wavefunction ψ, whose squared amplitude (|ψ|²) gives the probability density of finding the electron around the positive nucleus (+).',
+              'These three-dimensional probability regions are called atomic orbitals (s, p, d, f), exhibiting spherical, dumbbell, and complex geometries.'
+            ]
+          },
+          legacy: {
+            ca: 'És el fonament matemàtic de tota la química quàntica, els enllaços moleculars, els semiconductors i la nanotecnologia moderna.',
+            es: 'Es el fundamento matemático de toda la química cuántica, los enlaces moleculares, los semiconductores y la nanotecnología moderna.',
+            en: 'It forms the mathematical bedrock of quantum chemistry, chemical bonding, semiconductors, and modern nanotechnology.'
+          }
+        },
+        {
+          id: 'neutron',
+          year: { ca: '1932', es: '1932', en: '1932' },
+          scientist: { ca: 'James Chadwick', es: 'James Chadwick', en: 'James Chadwick' },
+          badge: { ca: 'DESCOBRIMENT DEL NEUTRÓ', es: 'DESCUBRIMIENTO DEL NEUTRÓN', en: 'DISCOVERY OF THE NEUTRON' },
+          title: {
+            ca: 'El Neutró i l’Estabilitat del Nucli',
+            es: 'El Neutrón y la Estabilidad del Núcleo',
+            en: 'The Neutron & Nuclear Stability'
+          },
+          shortDesc: {
+            ca: 'Partícula sense càrrega elèctrica (n) amb massa similar al protó (+) que cohesiona el nucli.',
+            es: 'Partícula sin carga eléctrica (n) con masa similar al protón (+) que cohesiona el núcleo.',
+            en: 'Electrically uncharged particle (n) with mass similar to the proton (+) that stabilizes the nucleus.'
+          },
+          formula: {
+            ca: '⁹Be + α  →  ¹²C + n   (m_n ≈ 1,6749 × 10⁻²⁷ kg)',
+            es: '⁹Be + α  →  ¹²C + n   (m_n ≈ 1,6749 × 10⁻²⁷ kg)',
+            en: '⁹Be + α  →  ¹²C + n   (m_n ≈ 1.6749 × 10⁻²⁷ kg)'
+          },
+          description: {
+            ca: [
+              'Durant anys es va observar que la massa atòmica dels elements era aproximadament el doble que la massa dels seus protons (+). El 1932, el físic britànic James Chadwick va bombardejar beril·li amb partícules alfa i va identificar una radiació neutra molt penetrant.',
+              'Va demostrar que estava formada per partícules sense càrrega elèctrica (n) i amb una massa gairebé idèntica a la del protó: els neutrons.',
+              'Els neutrons actuen com a mediadors de la interacció nuclear forta dins del nucli, compensant la repulsió electrostàtica entre els protons (+) i explicant l’existència dels isòtops.'
+            ],
+            es: [
+              'Durante años se observó que la masa atómica de los elementos era aproximadamente el doble que la masa de sus protones (+). En 1932, el físico británico James Chadwick bombardeó berilio con partículas alfa e identificó una radiación neutra muy penetrante.',
+              'Demostró que estaba compuesta por partículas sin carga eléctrica (n) y con una masa casi idéntica a la del protón: los neutrones.',
+              'Los neutrones actúan como mediadores de la interacción nuclear fuerte dentro del núcleo, compensando la repulsión electrostática entre los protones (+) y explicando la existencia de los isótopos.'
+            ],
+            en: [
+              'For years, atomic masses were known to be roughly double the mass of their protons (+) alone. In 1932, British physicist James Chadwick bombarded beryllium with alpha particles and identified a highly penetrating neutral radiation.',
+              'He proved it consisted of uncharged particles (n) with a mass nearly equal to the proton: neutrons.',
+              'Neutrons mediate the strong nuclear force inside the nucleus, counteracting electrostatic repulsion between protons (+) and explaining the existence of isotopes.'
+            ]
+          },
+          legacy: {
+            ca: 'Va completar la tríada clàssica de l’àtom (electró, protó, neutró) i va permetre comprendre la fissió nuclear i els processos de nucleosíntesi estel·lar.',
+            es: 'Completó la tríada clásica del átomo (electrón, protón, neutrón) y permitió comprender la fisión nuclear y los procesos de nucleosíntesis estelar.',
+            en: 'It completed the classic atomic triad (electron, proton, neutron) and unlocked nuclear fission and stellar nucleosynthesis.'
+          }
+        },
+        {
+          id: 'neutrino',
+          year: { ca: '1930–1956', es: '1930–1956', en: '1930–1956' },
+          scientist: { ca: 'W. Pauli, C. Cowan i F. Reines', es: 'W. Pauli, C. Cowan y F. Reines', en: 'W. Pauli, C. Cowan & F. Reines' },
+          badge: { ca: 'PARTÍCULES FANTASMA', es: 'PARTÍCULAS FANTASMA', en: 'GHOST PARTICLES' },
+          title: {
+            ca: 'El Neutrí i la Desintegració Beta',
+            es: 'El Neutrino y la Desintegración Beta',
+            en: 'The Neutrino & Beta Decay'
+          },
+          shortDesc: {
+            ca: 'Ona quàntica ultralleugera i sense càrrega elèctrica que travessa la matèria gairebé sense interaccionar.',
+            es: 'Onda cuántica ultraligera y sin carga eléctrica que atraviesa la materia casi sin interactuar.',
+            en: 'Ultra-light uncharged quantum wave passing through ordinary matter almost without interacting.'
+          },
+          formula: {
+            ca: 'n  →  p⁺ + e⁻ + ν̄_e   (Conservació d’energia i espín)',
+            es: 'n  →  p⁺ + e⁻ + ν̄_e   (Conservación de energía y espín)',
+            en: 'n  →  p⁺ + e⁻ + ν̄_e   (Energy & spin conservation)'
+          },
+          description: {
+            ca: [
+              'En estudiar la desintegració radioactiva beta (on un neutró es transforma en un protó i emet un electró), semblava que es perdia energia i moment angular. Per salvar les lleis de conservació, Wolfgang Pauli va postular el 1930 l’existència d’una partícula invisible, sense càrrega elèctrica i de massa gairebé nul·la.',
+              'Enrico Fermi la va anomenar «neutrí» («petit neutre» en italià). Com que només interacciona mitjançant la força nuclear feble i la gravetat, milers de milions de neutrins procedents del Sol travessen cada centímetre quadrat del nostre cos cada segon com una ona fantasma.',
+              'No va ser fins al 1956 que Clyde Cowan i Frederick Reines van aconseguir detectar antineutrins procedents d’un reactor nuclear mitjançant tancs gegants d’aigua i clorur de cadmi.'
+            ],
+            es: [
+              'Al estudiar la desintegración radiactiva beta (donde un neutrón se transforma en un protón y emite un electrón), parecía perderse energía y momento angular. Para salvar las leyes de conservación, Wolfgang Pauli postuló en 1930 la existencia de una partícula invisible, sin carga eléctrica y de masa casi nula.',
+              'Enrico Fermi la bautizó como «neutrino» («pequeño neutro» en italiano). Al interactuar únicamente mediante la fuerza nuclear débil y la gravedad, miles de millones de neutrinos procedentes del Sol atraviesan cada centímetro cuadrado de nuestro cuerpo cada segundo como una onda fantasma.',
+              'No fue hasta 1956 cuando Clyde Cowan y Frederick Reines lograron detectar antineutrinos procedentes de un reactor nuclear mediante tanques gigantes de agua y cloruro de cadmio.'
+            ],
+            en: [
+              'In radioactive beta decay (where a neutron turns into a proton and emits an electron), energy and angular momentum appeared to vanish. To preserve conservation laws, Wolfgang Pauli postulated in 1930 an invisible, uncharged particle with near-zero mass.',
+              'Enrico Fermi named it the "neutrino" ("little neutral one" in Italian). Interacting only via the weak nuclear force and gravity, billions of solar neutrinos pass through every square centimeter of our bodies each second like a phantom wave.',
+              'Only in 1956 did Clyde Cowan and Frederick Reines experimentally detect reactor antineutrinos using giant tanks of water and cadmium chloride.'
+            ]
+          },
+          legacy: {
+            ca: 'El descobriment posterior de l’oscil·lació de sabors dels neutrins va demostrar que tenen una massa diminuta però no nul·la, obrint física més enllà del Model Estàndard.',
+            es: 'El descubrimiento posterior de la oscilación de sabores de los neutrinos demostró que poseen una masa diminuta pero no nula, abriendo física más allá del Modelo Estándar.',
+            en: 'The subsequent discovery of neutrino flavor oscillation proved they possess a tiny non-zero mass, pointing to physics beyond the Standard Model.'
+          }
+        },
+        {
+          id: 'quarks',
+          year: { ca: '1964', es: '1964', en: '1964' },
+          scientist: { ca: 'Murray Gell-Mann i George Zweig', es: 'Murray Gell-Mann y George Zweig', en: 'Murray Gell-Mann & George Zweig' },
+          badge: { ca: 'ESTRUCTURA SUBNUCLEAR', es: 'ESTRUCTURA SUBNUCLEAR', en: 'SUBNUCLEAR STRUCTURE' },
+          title: {
+            ca: 'Els Quarks: Constituents de Protons i Neutrons',
+            es: 'Los Quarks: Constituyentes de Protones y Neutrones',
+            en: 'Quarks: Building Blocks of Protons & Neutrons'
+          },
+          shortDesc: {
+            ca: 'Protons (uud, +1) i neutrons (udd) formats per 3 quarks units per gluons; existeixen 6 sabors.',
+            es: 'Protones (uud, +1) y neutrones (udd) formados por 3 quarks unidos por gluones; existen 6 sabores.',
+            en: 'Protons (uud, +1) and neutrons (udd) made of 3 quarks bound by gluons; 6 quark flavors exist.'
+          },
+          formula: {
+            ca: 'Protó = uud (+⅔ +⅔ −⅓ = +1)  ·  Neutró = udd (+⅔ −⅓ −⅓ = 0)',
+            es: 'Protón = uud (+⅔ +⅔ −⅓ = +1)  ·  Neutrón = udd (+⅔ −⅓ −⅓ = 0)',
+            en: 'Proton = uud (+⅔ +⅔ −⅓ = +1)  ·  Neutron = udd (+⅔ −⅓ −⅓ = 0)'
+          },
+          description: {
+            ca: [
+              'Els protons i els neutrons no són partícules elementals indivisibles: el 1964, Murray Gell-Mann i George Zweig van proposar independentment que estan formats per partícules encara més fonamentals anomenades quarks, confirmades experimentalment a l’accelerador SLAC el 1968.',
+              'Existeixen 6 tipus (o sabors) de quarks organitzats en tres generacions: Up (u, càrrega +⅔) i Down (d, càrrega −⅓) formen la matèria ordinària; Charm (c, +⅔) i Strange (s, −⅓) formen la segona generació; i Top (t, +⅔) i Bottom (b, −⅓) són els més massius i inestables.',
+              'Un protó es forma combinant dos quarks Up i un Down (uud), sumant una càrrega total de +⅔ + ⅔ − ⅓ = +1. Un neutró es forma combinant un quark Up i dos Down (udd), sumant +⅔ − ⅓ − ⅓ = 0 (càrrega neta nul·la). Els quarks romanen confinats mitjançant l’intercanvi de gluons de la força nuclear forta.'
+            ],
+            es: [
+              'Los protones y los neutrones no son partículas elementales indivisibles: en 1964, Murray Gell-Mann y George Zweig propusieron independientemente que están formados por partículas aún más fundamentales llamadas quarks, confirmadas experimentalmente en el acelerador SLAC en 1968.',
+              'Existen 6 tipos (o sabores) de quarks organizados en tres generaciones: Up (u, carga +⅔) y Down (d, carga −⅓) constituyen la materia ordinaria; Charm (c, +⅔) y Strange (s, −⅓) forman la segunda generación; y Top (t, +⅔) y Bottom (b, −⅓) son los más masivos e inestables.',
+              'Un protón se forma combinando dos quarks Up y uno Down (uud), sumando una carga total de +⅔ + ⅔ − ⅓ = +1. Un neutrón se forma combinando un quark Up y dos Down (udd), sumando +⅔ − ⅓ − ⅓ = 0 (carga neta nula). Los quarks permanecen confinados mediante el intercambio de gluones de la fuerza nuclear fuerte.'
+            ],
+            en: [
+              'Protons and neutrons are not indivisible elementary particles: in 1964, Murray Gell-Mann and George Zweig independently proposed that they are composed of deeper constituents called quarks, confirmed experimentally at SLAC in 1968.',
+              'There are 6 types (flavors) of quarks grouped into three generations: Up (u, charge +⅔) and Down (d, charge −⅓) make up ordinary matter; Charm (c, +⅔) and Strange (s, −⅓) form the second generation; and Top (t, +⅔) and Bottom (b, −⅓) are the heaviest and most unstable.',
+              'A proton is built from two Up quarks and one Down quark (uud), giving a total charge of +⅔ + ⅔ − ⅓ = +1. A neutron is built from one Up and two Down quarks (udd), giving +⅔ − ⅓ − ⅓ = 0 (zero net charge). Quarks remain permanently confined by gluons of the strong force.'
+            ]
+          },
+          legacy: {
+            ca: 'Va donar lloc a la Cromodinàmica Quàntica (QCD) i va ordenar centenars de partícules subatòmiques dins del Model Estàndard de la física de partícules.',
+            es: 'Dio lugar a la Cromodinámica Cuántica (QCD) y ordenó cientos de partículas subatómicas dentro del Modelo Estándar de la física de partículas.',
+            en: 'It gave birth to Quantum Chromodynamics (QCD) and organized hundreds of subatomic hadrons into the Standard Model of particle physics.'
+          }
+        },
+        {
+          id: 'higgs',
+          year: { ca: '2012–Avui', es: '2012–Hoy', en: '2012–Today' },
+          scientist: { ca: 'P. Higgs, F. Englert i Col·laboració CERN', es: 'P. Higgs, F. Englert y Colaboración CERN', en: 'P. Higgs, F. Englert & CERN Collaboration' },
+          badge: { ca: 'MODEL ESTÀNDARD ACTUAL', es: 'MODELO ESTÁNDAR ACTUAL', en: 'CURRENT STANDARD MODEL' },
+          title: {
+            ca: 'El Camp i el Bosó de Higgs (Física Actual)',
+            es: 'El Campo y el Bosón de Higgs (Física Actual)',
+            en: 'The Higgs Field & Higgs Boson (Modern Physics)'
+          },
+          shortDesc: {
+            ca: 'Malla quàntica que omple tot l’univers: les partícules adquireixen massa en interaccionar amb el camp.',
+            es: 'Malla cuántica que llena todo el universo: las partículas adquieren masa al interactuar con el campo.',
+            en: 'Quantum field permeating all space: particles acquire mass by interacting with the field.'
+          },
+          formula: {
+            ca: 'm_H ≈ 125,1 GeV/c²   ·   L_SM = L_gauge + L_fermions + L_Higgs',
+            es: 'm_H ≈ 125,1 GeV/c²   ·   L_SM = L_gauge + L_fermions + L_Higgs',
+            en: 'm_H ≈ 125.1 GeV/c²   ·   L_SM = L_gauge + L_fermions + L_Higgs'
+          },
+          description: {
+            ca: [
+              'En la física actual, les partícules elementals no són boles sòlides, sinó excitacions locals de camps quàntics que omplen tot l’espai. El 1964, Peter Higgs, François Englert i Robert Brout van proposar el mecanisme pel qual les partícules adquireixen massa en interaccionar amb un camp invisible omnipresent: el Camp de Higgs.',
+              'Com més fortament interacciona una partícula amb aquesta malla quàntica (com el quark Top o els bosons W i Z), més «resistència» ofereix a accelerar-se i més massa té; en canvi, el fotó no hi interacciona i viatja a la velocitat de la llum sense massa.',
+              'El 4 de juliol de 2012, els experiments ATLAS i CMS del Gran Col·lisionador d’Hadrons (LHC) del CERN van confirmar el descobriment del Bosó de Higgs —una ona o excitació pròpia d’aquest camp— completant el Model Estàndard.'
+            ],
+            es: [
+              'En la física actual, las partículas elementales no son bolas sólidas, sino excitaciones locales de campos cuánticos que llenan todo el espacio. En 1964, Peter Higgs, François Englert y Robert Brout propusieron el mecanismo por el cual las partículas adquieren masa al interactuar con un campo invisible omnipresente: el Campo de Higgs.',
+              'Cuanto más fuertemente interactúa una partícula con esta malla cuántica (como el quark Top o los bosones W y Z), mayor «resistencia» presenta al acelerarse y mayor masa posee; en cambio, el fotón no interactúa y viaja a la velocidad de la luz sin masa.',
+              'El 4 de julio de 2012, los experimentos ATLAS y CMS del Gran Colisionador de Hadrones (LHC) del CERN confirmaron el descubrimiento del Bosón de Higgs —una onda o excitación propia de este campo— completando el Modelo Estándar.'
+            ],
+            en: [
+              'In modern physics, elementary particles are not tiny solid balls, but localized excitations of quantum fields permeating all space. In 1964, Peter Higgs, François Englert, and Robert Brout proposed the mechanism by which particles acquire mass by interacting with an omnipresent invisible field: the Higgs Field.',
+              'The more strongly a particle interacts with this quantum mesh (such as the Top quark or W/Z bosons), the greater its resistance to acceleration and the larger its mass; photons do not interact with it at all and travel massless at the speed of light.',
+              'On July 4, 2012, the ATLAS and CMS experiments at CERN’s Large Hadron Collider (LHC) confirmed the discovery of the Higgs Boson—a localized ripple of this field—completing the Standard Model.'
+            ]
+          },
+          legacy: {
+            ca: 'Avui (2026), la recerca internacional explora les propietats precises del bosó de Higgs, la matèria fosca, la gravetat quàntica i la computació quàntica basada en estats atòmics individuals.',
+            es: 'Hoy (2026), la investigación internacional explora las propiedades precisas del bosón de Higgs, la materia oscura, la gravedad cuántica y la computación cuántica basada en estados atómicos individuales.',
+            en: 'Today (2026), international research probes the precision couplings of the Higgs boson, dark matter, quantum gravity, and quantum computing built on individual atomic states.'
+          }
+        }
+      ];
+
+      // =========================================================================
+      // 3. GENERADOR DE TEXTURES PROCEDURALS I SÍMBOLS INTEGRATS A LES ESFERES
+      // =========================================================================
+      const textureCache = {};
+
+      function getProceduralTexture(type) {
+        if (textureCache[type]) return textureCache[type];
+
+        const size = 512;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        if (type === 'stone_bump') {
+          ctx.fillStyle = '#808080';
+          ctx.fillRect(0, 0, size, size);
+          for (let i = 0; i < 6500; i++) {
+            const x = Math.random() * size;
+            const y = Math.random() * size;
+            const r = Math.random() * 5 + 1;
+            const shade = Math.floor(Math.random() * 110 + 70);
+            ctx.fillStyle = 'rgba(' + shade + ',' + shade + ',' + shade + ',0.32)';
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (type === 'brushed_metal') {
+          const grad = ctx.createLinearGradient(0, 0, size, size);
+          grad.addColorStop(0, '#c89b3c');
+          grad.addColorStop(0.5, '#f6d365');
+          grad.addColorStop(1, '#b6862c');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, size, size);
+          for (let y = 0; y < size; y += 2) {
+            ctx.fillStyle = y % 4 === 0 ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+            ctx.fillRect(0, y, size, 1);
+          }
+        } else if (type === 'plasma') {
+          const rad = ctx.createRadialGradient(size / 2, size / 2, 10, size / 2, size / 2, size / 2);
+          rad.addColorStop(0, '#ffffff');
+          rad.addColorStop(0.28, '#38bdf8');
+          rad.addColorStop(0.68, '#0284c7');
+          rad.addColorStop(1, '#1e1b4b');
+          ctx.fillStyle = rad;
+          ctx.fillRect(0, 0, size, size);
+          for (let i = 0; i < 40; i++) {
+            ctx.strokeStyle = 'rgba(224, 242, 254, 0.22)';
+            ctx.lineWidth = Math.random() * 2.5 + 0.5;
+            ctx.beginPath();
+            ctx.arc(
+              size / 2 + (Math.random() - 0.5) * 90,
+              size / 2 + (Math.random() - 0.5) * 90,
+              Math.random() * 140 + 25,
+              0,
+              Math.PI * 2
+            );
+            ctx.stroke();
+          }
+        }
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        textureCache[type] = tex;
+        return tex;
+      }
+
+      /**
+       * Crea una textura UV amb un símbol (+, -, n, u +⅔, d -⅓) dibuixat directament
+       * sobre la superfície de la pròpia esfera perquè giri amb ella sense afegir boles externes.
+       */
+      function createChargedSphereTexture(symbol, bgHex1, bgHex2, textHex, fontSize) {
+        const key = 'sphere_' + symbol + '_' + bgHex1 + '_' + bgHex2;
+        if (textureCache[key]) return textureCache[key];
+
+        const w = 512;
+        const h = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, bgHex1);
+        grad.addColorStop(0.5, bgHex2);
+        grad.addColorStop(1, bgHex1);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.fillRect(0, h * 0.25, w, h * 0.5);
+
+        const positionsX = [w * 0.25, w * 0.75];
+        ctx.font = '800 ' + (fontSize || 92) + 'px "JetBrains Mono", "Inter", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        positionsX.forEach(function (px) {
+          ctx.lineWidth = 10;
+          ctx.strokeStyle = 'rgba(4, 6, 14, 0.72)';
+          ctx.strokeText(symbol, px, h * 0.52);
+
+          ctx.fillStyle = textHex || '#ffffff';
+          ctx.fillText(symbol, px, h * 0.52);
+        });
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.ClampToEdgeWrapping;
+        textureCache[key] = tex;
+        return tex;
+      }
+
+      /**
+       * Crea una etiqueta flotant nítida per a esquemes científics (Rutherford, Quarks, Higgs)
+       */
+      function createLabelSprite(text, accentColor, widthScale, heightScale) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 104;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = 'rgba(7, 11, 24, 0.88)';
+        ctx.strokeStyle = accentColor || '#38bdf8';
+        ctx.lineWidth = 4;
+
+        const r = 20;
+        const x = 8, y = 8, w = 496, h = 88;
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 31px "JetBrains Mono", "Inter", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, 256, 54);
+
+        const tex = new THREE.CanvasTexture(canvas);
+        const spriteMat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+        const sprite = new THREE.Sprite(spriteMat);
+        sprite.scale.set(widthScale || 1.55, heightScale || 0.32, 1);
+        return sprite;
+      }
+
+      // =========================================================================
+      // 4. CONSTRUCCIÓ DELS 12 MODELS 3D (AMB RIGOR HISTÒRIC I CÀRREGUES INTEGRADES)
+      // =========================================================================
+      function buildAtomicModel3D(modelId, lang) {
+        const strings = UI_STRINGS[lang] || UI_STRINGS.ca;
+        const group = new THREE.Group();
+        const animatedItems = [];
+        let allowManualRotation = true;
+
+        switch (modelId) {
+          case 'democritus': {
+            // Demòcrit (~400 aC): Àtoms indivisibles de formes geomètriques variades
+            const stoneBump = getProceduralTexture('stone_bump');
+            const matClay = new THREE.MeshStandardMaterial({
+              color: 0xd97706,
+              emissive: 0x78350f,
+              emissiveIntensity: 0.25,
+              roughness: 0.72,
+              metalness: 0.12,
+              bumpMap: stoneBump,
+              bumpScale: 0.04
+            });
+            const matBronze = new THREE.MeshStandardMaterial({
+              color: 0xf59e0b,
+              emissive: 0x92400e,
+              emissiveIntensity: 0.22,
+              roughness: 0.55,
+              metalness: 0.35,
+              bumpMap: stoneBump,
+              bumpScale: 0.03
+            });
+            const matSlate = new THREE.MeshStandardMaterial({
+              color: 0x94a3b8,
+              emissive: 0x334155,
+              emissiveIntensity: 0.28,
+              roughness: 0.65,
+              metalness: 0.25,
+              bumpMap: stoneBump,
+              bumpScale: 0.035
+            });
+
+            // 1) Àtoms amb ganxos i pues entrellaçats (sòlids)
+            const hookedAtomA = new THREE.Group();
+            const bodyA = new THREE.Mesh(new THREE.DodecahedronGeometry(0.62, 0), matClay);
+            hookedAtomA.add(bodyA);
+            for (let i = 0; i < 6; i++) {
+              const angle = (i / 6) * Math.PI * 2;
+              const hook = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.42, 6), matBronze);
+              hook.position.set(Math.cos(angle) * 0.68, Math.sin(angle) * 0.68, 0);
+              hook.rotation.z = angle - Math.PI / 2;
+              hookedAtomA.add(hook);
+            }
+            hookedAtomA.position.set(-0.68, 0.25, 0.15);
+            group.add(hookedAtomA);
+            animatedItems.push({ type: 'spin', mesh: hookedAtomA, rx: 0.003, ry: 0.005 });
+
+            const hookedAtomB = new THREE.Group();
+            const bodyB = new THREE.Mesh(new THREE.OctahedronGeometry(0.56, 0), matBronze);
+            hookedAtomB.add(bodyB);
+            for (let i = 0; i < 4; i++) {
+              const angle = (i / 4) * Math.PI * 2 + 0.4;
+              const prong = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 0.45, 8), matClay);
+              prong.position.set(Math.cos(angle) * 0.62, 0, Math.sin(angle) * 0.62);
+              prong.rotation.z = Math.PI / 2;
+              prong.rotation.y = -angle;
+              hookedAtomB.add(prong);
+            }
+            hookedAtomB.position.set(0.32, 0.15, -0.1);
+            group.add(hookedAtomB);
+            animatedItems.push({ type: 'spin', mesh: hookedAtomB, rx: -0.004, ry: 0.004 });
+
+            // 2) Àtom tetraèdric punxegut (foc / àcid)
+            const sharpTetra = new THREE.Mesh(new THREE.TetrahedronGeometry(0.54, 0), matClay);
+            sharpTetra.position.set(-0.15, -0.82, 0.48);
+            group.add(sharpTetra);
+            animatedItems.push({ type: 'spin', mesh: sharpTetra, rx: 0.006, ry: -0.005 });
+
+            // 3) Àtoms esfèrics llisos (líquids)
+            const smoothSphere1 = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 32), matSlate);
+            smoothSphere1.position.set(0.95, -0.62, 0.45);
+            group.add(smoothSphere1);
+
+            const smoothSphere2 = new THREE.Mesh(new THREE.SphereGeometry(0.34, 32, 32), matSlate);
+            smoothSphere2.position.set(1.18, 0.68, -0.35);
+            group.add(smoothSphere2);
+
+            // 4) Bloc angular (sòlid dens)
+            const angularCube = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.62, 0.62), matBronze);
+            angularCube.position.set(-1.12, -0.68, -0.45);
+            angularCube.rotation.set(0.5, 0.7, 0.2);
+            group.add(angularCube);
+            animatedItems.push({ type: 'spin', mesh: angularCube, rx: 0.004, ry: 0.004 });
+            break;
+          }
+
+          case 'dalton': {
+            // Dalton (1803): Esfera sòlida indivisible SENSE cap anell exterior
+            const metalTex = getProceduralTexture('brushed_metal');
+            const stoneBump = getProceduralTexture('stone_bump');
+            const sphere = new THREE.Mesh(
+              new THREE.SphereGeometry(1.42, 64, 64),
+              new THREE.MeshStandardMaterial({
+                map: metalTex,
+                bumpMap: stoneBump,
+                bumpScale: 0.014,
+                emissive: 0x78350f,
+                emissiveIntensity: 0.22,
+                roughness: 0.30,
+                metalness: 0.65
+              })
+            );
+            group.add(sphere);
+            animatedItems.push({ type: 'spin', mesh: sphere, rx: 0.002, ry: 0.006 });
+            break;
+          }
+
+          case 'thomson': {
+            // Thomson (1897): Esfera difusa positiva (+) amb electrons negatius (−) incrustats a dins
+            // Sense protons ni partícules vermelles internes (encara no descoberts!)
+            const positivePuddingTex = createChargedSphereTexture('+', '#b45309', '#f59e0b', '#fef3c7', 110);
+            const puddingMesh = new THREE.Mesh(
+              new THREE.SphereGeometry(1.52, 56, 56),
+              new THREE.MeshStandardMaterial({
+                map: positivePuddingTex,
+                color: 0xf59e0b,
+                emissive: 0xd97706,
+                emissiveIntensity: 0.32,
+                roughness: 0.35,
+                transparent: true,
+                opacity: 0.36
+              })
+            );
+            group.add(puddingMesh);
+
+            const equatorRing = new THREE.Mesh(
+              new THREE.TorusGeometry(1.52, 0.014, 12, 72),
+              new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.45 })
+            );
+            equatorRing.rotation.x = Math.PI / 2;
+            group.add(equatorRing);
+
+            const electronTex = createChargedSphereTexture('−', '#0284c7', '#22d3ee', '#ffffff', 135);
+            const electronMat = new THREE.MeshStandardMaterial({
+              map: electronTex,
+              emissive: 0x06b6d4,
+              emissiveIntensity: 0.65,
+              roughness: 0.2
+            });
+
+            const eCoords = [
+              [0.72, 0.56, 0.54],
+              [-0.76, 0.48, 0.46],
+              [0.52, -0.74, 0.44],
+              [-0.64, -0.58, -0.54],
+              [0.14, 0.14, -0.98],
+              [-0.18, 0.88, -0.44],
+              [0.88, -0.14, -0.46],
+              [-0.86, -0.16, 0.44]
+            ];
+
+            eCoords.forEach(function (c, i) {
+              const eMesh = new THREE.Mesh(new THREE.SphereGeometry(0.24, 32, 32), electronMat);
+              eMesh.position.set(c[0], c[1], c[2]);
+              group.add(eMesh);
+              animatedItems.push({
+                type: 'vibrate',
+                mesh: eMesh,
+                base: new THREE.Vector3(c[0], c[1], c[2]),
+                phase: i * 0.9
+              });
+            });
+            break;
+          }
+
+          case 'rutherford_exp': {
+            // Experiment de Rutherford (1909): Vista 3/4 ampla on es distingeix clarament la superfície
+            // de la làmina d'or, la xarxa de nuclis (+), la font compacta α (++) i el revelador ZnS.
+            allowManualRotation = false;
+
+            const labScene = new THREE.Group();
+            labScene.rotation.set(0.28, -0.56, 0);
+
+            // 1) Font compacta emissora de partícules alfa (esquerra)
+            const emitterGroup = new THREE.Group();
+            emitterGroup.position.set(-1.92, 0, 0);
+
+            const leadBox = new THREE.Mesh(
+              new THREE.BoxGeometry(0.42, 0.38, 0.38),
+              new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.82, roughness: 0.28 })
+            );
+            emitterGroup.add(leadBox);
+
+            const emitterGlowRing = new THREE.Mesh(
+              new THREE.TorusGeometry(0.11, 0.022, 12, 24),
+              new THREE.MeshBasicMaterial({ color: 0xf43f5e })
+            );
+            emitterGlowRing.rotation.y = Math.PI / 2;
+            emitterGlowRing.position.set(0.215, 0, 0);
+            emitterGroup.add(emitterGlowRing);
+
+            const nozzle = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.055, 0.075, 0.22, 18),
+              new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.88, roughness: 0.22 })
+            );
+            nozzle.rotation.z = -Math.PI / 2;
+            nozzle.position.set(0.31, 0, 0);
+            emitterGroup.add(nozzle);
+
+            labScene.add(emitterGroup);
+
+            const sourceLabel = createLabelSprite(strings.rutherfordSource, '#f43f5e', 1.24, 0.26);
+            sourceLabel.position.set(-1.92, 0.56, 0);
+            labScene.add(sourceLabel);
+
+            // Feix col·limat inicial des de la font fins a la làmina d'or
+            const beamConeGeo = new THREE.CylinderGeometry(0.06, 0.028, 1.48, 20, 1, true);
+            beamConeGeo.rotateZ(-Math.PI / 2);
+            const beamCone = new THREE.Mesh(
+              beamConeGeo,
+              new THREE.MeshBasicMaterial({
+                color: 0xf43f5e,
+                transparent: true,
+                opacity: 0.16,
+                side: THREE.DoubleSide
+              })
+            );
+            beamCone.position.set(-0.78, 0, 0);
+            labScene.add(beamCone);
+
+            // 2) Làmina d'Or (Au +) amb superfície ampla visible, bastidor metàl·lic i xarxa de nuclis
+            const foilGroup = new THREE.Group();
+            foilGroup.position.set(0, 0, 0);
+            foilGroup.rotation.y = -0.36;
+
+            const frameMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.82, roughness: 0.28 });
+            const barTop = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.08, 1.56), frameMat);
+            barTop.position.set(0, 0.74, 0);
+            const barBot = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.08, 1.56), frameMat);
+            barBot.position.set(0, -0.74, 0);
+            const barFront = new THREE.Mesh(new THREE.BoxGeometry(0.065, 1.56, 0.08), frameMat);
+            barFront.position.set(0, 0, 0.74);
+            const barBack = new THREE.Mesh(new THREE.BoxGeometry(0.065, 1.56, 0.08), frameMat);
+            barBack.position.set(0, 0, -0.74);
+            foilGroup.add(barTop, barBot, barFront, barBack);
+
+            const goldRimMat = new THREE.MeshStandardMaterial({
+              color: 0xfbbf24,
+              emissive: 0xb45309,
+              emissiveIntensity: 0.4,
+              metalness: 0.9,
+              roughness: 0.2
+            });
+            const innerRimTop = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.03, 1.42), goldRimMat);
+            innerRimTop.position.set(0, 0.69, 0);
+            const innerRimBot = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.03, 1.42), goldRimMat);
+            innerRimBot.position.set(0, -0.69, 0);
+            foilGroup.add(innerRimTop, innerRimBot);
+
+            const goldTex = getProceduralTexture('brushed_metal');
+            const goldFoil = new THREE.Mesh(
+              new THREE.PlaneGeometry(1.38, 1.38),
+              new THREE.MeshStandardMaterial({
+                map: goldTex,
+                color: 0xfcd34d,
+                emissive: 0xd97706,
+                emissiveIntensity: 0.46,
+                metalness: 0.85,
+                roughness: 0.18,
+                transparent: true,
+                opacity: 0.52,
+                side: THREE.DoubleSide
+              })
+            );
+            goldFoil.rotation.y = Math.PI / 2;
+            foilGroup.add(goldFoil);
+
+            const goldNucleusTex = createChargedSphereTexture('+', '#b45309', '#fef08a', '#0f172a', 120);
+            const goldNucMat = new THREE.MeshStandardMaterial({
+              map: goldNucleusTex,
+              emissive: 0xf59e0b,
+              emissiveIntensity: 0.65,
+              roughness: 0.2
+            });
+
+            const gridCoords = [-0.42, 0, 0.42];
+            for (let gy = 0; gy < gridCoords.length; gy++) {
+              for (let gz = 0; gz < gridCoords.length; gz++) {
+                const isCenter = gy === 1 && gz === 1;
+                const gn = new THREE.Mesh(
+                  new THREE.SphereGeometry(isCenter ? 0.088 : 0.068, 22, 22),
+                  goldNucMat
+                );
+                gn.position.set(0, gridCoords[gy], gridCoords[gz]);
+                foilGroup.add(gn);
+              }
+            }
+
+            labScene.add(foilGroup);
+
+            const foilLabel = createLabelSprite(strings.rutherfordFoil, '#fbbf24', 1.56, 0.28);
+            foilLabel.position.set(0, 1.12, 0);
+            labScene.add(foilLabel);
+
+            // 3) Revelador fluorescent semicircular ZnS envoltant la làmina
+            const detectorArc = new THREE.Mesh(
+              new THREE.CylinderGeometry(1.62, 1.62, 0.92, 56, 1, true, -Math.PI * 0.78, Math.PI * 1.56),
+              new THREE.MeshStandardMaterial({
+                color: 0x06b6d4,
+                emissive: 0x0891b2,
+                emissiveIntensity: 0.34,
+                transparent: true,
+                opacity: 0.28,
+                side: THREE.DoubleSide
+              })
+            );
+            detectorArc.rotation.y = Math.PI / 2;
+            labScene.add(detectorArc);
+
+            const detectorTopRim = new THREE.Mesh(
+              new THREE.TorusGeometry(1.62, 0.022, 10, 72, Math.PI * 1.56),
+              new THREE.MeshBasicMaterial({ color: 0x22d3ee })
+            );
+            detectorTopRim.rotation.x = Math.PI / 2;
+            detectorTopRim.rotation.z = -Math.PI * 0.78;
+            detectorTopRim.position.y = 0.46;
+            labScene.add(detectorTopRim);
+
+            const detectorBotRim = detectorTopRim.clone();
+            detectorBotRim.position.y = -0.46;
+            labScene.add(detectorBotRim);
+
+            const screenLabel = createLabelSprite(strings.rutherfordScreen, '#22d3ee', 1.46, 0.28);
+            screenLabel.position.set(1.48, -0.84, 0.52);
+            labScene.add(screenLabel);
+
+            // 4) Línies guia de trajectòria
+            const pathSpecs = [
+              { pts: [[-1.50, 0.04, -0.18], [0, 0.04, -0.18], [1.60, 0.04, -0.18]], color: 0xf43f5e, opacity: 0.48 },
+              { pts: [[-1.50, -0.05, 0.20], [0, -0.05, 0.20], [1.60, -0.05, 0.20]], color: 0xf43f5e, opacity: 0.48 },
+              { pts: [[-1.50, 0.16, 0.14], [0, 0.16, 0.14], [1.54, 0.36, 0.34]], color: 0xfb7185, opacity: 0.52 },
+              { pts: [[-1.50, -0.14, -0.14], [0, -0.14, -0.14], [1.38, -0.36, -0.78]], color: 0xfb7185, opacity: 0.52 },
+              { pts: [[-1.50, 0, 0], [-0.11, 0, 0], [-1.16, 0.32, 1.06]], color: 0xfde047, opacity: 0.72 }
+            ];
+
+            pathSpecs.forEach(function (spec) {
+              const vectors = spec.pts.map(function (p) { return new THREE.Vector3(p[0], p[1], p[2]); });
+              const lineGeo = new THREE.BufferGeometry().setFromPoints(vectors);
+              const lineMat = new THREE.LineBasicMaterial({
+                color: spec.color,
+                transparent: true,
+                opacity: spec.opacity
+              });
+              labScene.add(new THREE.Line(lineGeo, lineMat));
+            });
+
+            // 5) Partícules alfa (++) animades i centelleigs d'impacte al detector ZnS
+            const alphaTex = createChargedSphereTexture('++', '#e11d48', '#fb7185', '#ffffff', 95);
+            const alphaMat = new THREE.MeshStandardMaterial({
+              map: alphaTex,
+              emissive: 0xf43f5e,
+              emissiveIntensity: 0.75
+            });
+
+            const trajectories = [
+              { p0: [-1.50, 0.04, -0.18], p1: [0, 0.04, -0.18], p2: [1.60, 0.04, -0.18], offset: 0.0, speed: 0.56 },
+              { p0: [-1.50, -0.05, 0.20], p1: [0, -0.05, 0.20], p2: [1.60, -0.05, 0.20], offset: 0.22, speed: 0.56 },
+              { p0: [-1.50, 0.16, 0.14], p1: [0, 0.16, 0.14], p2: [1.54, 0.36, 0.34], offset: 0.44, speed: 0.54 },
+              { p0: [-1.50, -0.14, -0.14], p1: [0, -0.14, -0.14], p2: [1.38, -0.36, -0.78], offset: 0.66, speed: 0.52 },
+              { p0: [-1.50, 0, 0], p1: [-0.11, 0, 0], p2: [-1.16, 0.32, 1.06], offset: 0.84, speed: 0.48 }
+            ];
+
+            trajectories.forEach(function (traj) {
+              const pMesh = new THREE.Mesh(new THREE.SphereGeometry(0.095, 22, 22), alphaMat);
+              labScene.add(pMesh);
+
+              const flashMesh = new THREE.Mesh(
+                new THREE.SphereGeometry(0.14, 16, 16),
+                new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0 })
+              );
+              flashMesh.position.set(traj.p2[0], traj.p2[1], traj.p2[2]);
+              labScene.add(flashMesh);
+
+              animatedItems.push({
+                type: 'rutherfordLab',
+                mesh: pMesh,
+                flash: flashMesh,
+                p0: new THREE.Vector3(traj.p0[0], traj.p0[1], traj.p0[2]),
+                p1: new THREE.Vector3(traj.p1[0], traj.p1[1], traj.p1[2]),
+                p2: new THREE.Vector3(traj.p2[0], traj.p2[1], traj.p2[2]),
+                offset: traj.offset,
+                speed: traj.speed
+              });
+            });
+
+            group.add(labScene);
+            break;
+          }
+
+          case 'rutherford': {
+            // Rutherford (1911): Nucli central positiu (+) amb electrons negatius (−) orbitant
+            const nucTex = createChargedSphereTexture('+', '#be123c', '#fb7185', '#ffffff', 120);
+            const nuc = new THREE.Mesh(
+              new THREE.SphereGeometry(0.36, 36, 36),
+              new THREE.MeshStandardMaterial({
+                map: nucTex,
+                emissive: 0xf43f5e,
+                emissiveIntensity: 0.72,
+                roughness: 0.2
+              })
+            );
+            group.add(nuc);
+
+            const electronTex = createChargedSphereTexture('−', '#0284c7', '#22d3ee', '#ffffff', 135);
+            const electronMat = new THREE.MeshStandardMaterial({
+              map: electronTex,
+              emissive: 0x06b6d4,
+              emissiveIntensity: 0.72
+            });
+
+            const tilts = [
+              [0.35, 0.2, 0.1],
+              [-0.45, 0.6, 0.8],
+              [0.9, -0.3, -0.5]
+            ];
+
+            tilts.forEach(function (rot, idx) {
+              const orbitHolder = new THREE.Group();
+              orbitHolder.rotation.set(rot[0], rot[1], rot[2]);
+
+              const ring = new THREE.Mesh(
+                new THREE.TorusGeometry(1.52, 0.012, 12, 84),
+                new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.42 })
+              );
+              orbitHolder.add(ring);
+
+              const electron = new THREE.Mesh(new THREE.SphereGeometry(0.16, 26, 26), electronMat);
+              orbitHolder.add(electron);
+
+              group.add(orbitHolder);
+              animatedItems.push({
+                type: 'orbit',
+                mesh: electron,
+                radius: 1.52,
+                speed: 1.6 + idx * 0.35,
+                phase: idx * 2.1
+              });
+            });
+            break;
+          }
+
+          case 'bohr': {
+            // Bohr (1913): Nucli positiu (+), nivells concèntrics quantitzats (n=1,2,3) i electrons (−)
+            const nucTex = createChargedSphereTexture('+', '#b45309', '#fbbf24', '#0f172a', 120);
+            const nuc = new THREE.Mesh(
+              new THREE.SphereGeometry(0.34, 36, 36),
+              new THREE.MeshStandardMaterial({
+                map: nucTex,
+                emissive: 0xf59e0b,
+                emissiveIntensity: 0.72,
+                roughness: 0.2
+              })
+            );
+            group.add(nuc);
+
+            const electronTex = createChargedSphereTexture('−', '#0284c7', '#22d3ee', '#ffffff', 135);
+            const electronMat = new THREE.MeshStandardMaterial({
+              map: electronTex,
+              emissive: 0x06b6d4,
+              emissiveIntensity: 0.72
+            });
+
+            const shells = [0.78, 1.18, 1.58];
+            shells.forEach(function (r, idx) {
+              const ring = new THREE.Mesh(
+                new THREE.TorusGeometry(r, 0.014, 16, 96),
+                new THREE.MeshBasicMaterial({
+                  color: idx === 2 ? 0xa855f7 : 0x00f0ff,
+                  transparent: true,
+                  opacity: 0.56
+                })
+              );
+              ring.rotation.x = Math.PI * 0.36;
+              group.add(ring);
+
+              const eMesh = new THREE.Mesh(new THREE.SphereGeometry(0.15, 24, 24), electronMat);
+              group.add(eMesh);
+              animatedItems.push({
+                type: 'orbitInclined',
+                mesh: eMesh,
+                radius: r,
+                tiltX: Math.PI * 0.36,
+                speed: 2.0 - idx * 0.42,
+                phase: idx * 1.7
+              });
+            });
+
+            const photon = new THREE.Mesh(
+              new THREE.SphereGeometry(0.085, 16, 16),
+              new THREE.MeshBasicMaterial({ color: 0xfef08a })
+            );
+            group.add(photon);
+            animatedItems.push({ type: 'photonJump', mesh: photon });
+            break;
+          }
+
+          case 'proton': {
+            // Protó (1919): Esfera radiant amb càrrega positiva (+) integrada a la seva textura
+            const protonTex = createChargedSphereTexture('+', '#be123c', '#f43f5e', '#ffffff', 145);
+            const protonSphere = new THREE.Mesh(
+              new THREE.SphereGeometry(1.18, 56, 56),
+              new THREE.MeshStandardMaterial({
+                map: protonTex,
+                emissive: 0xe11d48,
+                emissiveIntensity: 0.58,
+                roughness: 0.22,
+                metalness: 0.25
+              })
+            );
+            group.add(protonSphere);
+            animatedItems.push({ type: 'spin', mesh: protonSphere, rx: 0.002, ry: 0.006 });
+
+            const fieldRing1 = new THREE.Mesh(
+              new THREE.TorusGeometry(1.52, 0.015, 12, 84),
+              new THREE.MeshBasicMaterial({ color: 0xfb7185, transparent: true, opacity: 0.48 })
+            );
+            fieldRing1.rotation.set(0.5, 0.3, 0);
+            group.add(fieldRing1);
+
+            const fieldRing2 = new THREE.Mesh(
+              new THREE.TorusGeometry(1.52, 0.015, 12, 84),
+              new THREE.MeshBasicMaterial({ color: 0xfda4af, transparent: true, opacity: 0.38 })
+            );
+            fieldRing2.rotation.set(-0.6, 0.8, 0.4);
+            group.add(fieldRing2);
+
+            animatedItems.push({ type: 'spin', mesh: fieldRing1, rx: 0.004, ry: -0.006 });
+            animatedItems.push({ type: 'spin', mesh: fieldRing2, rx: -0.005, ry: 0.004 });
+            break;
+          }
+
+          case 'quantum_cloud': {
+            // Model Mecanoquàntic (1926): Nucli positiu (+) i núvol d'orbitals de probabilitat |ψ|²
+            const nucTex = createChargedSphereTexture('+', '#be123c', '#fb7185', '#ffffff', 110);
+            const nuc = new THREE.Mesh(
+              new THREE.SphereGeometry(0.24, 30, 30),
+              new THREE.MeshStandardMaterial({
+                map: nucTex,
+                emissive: 0xf43f5e,
+                emissiveIntensity: 0.72
+              })
+            );
+            group.add(nuc);
+
+            const lobeMat = new THREE.MeshStandardMaterial({
+              color: 0x38bdf8,
+              emissive: 0x0284c7,
+              emissiveIntensity: 0.35,
+              transparent: true,
+              opacity: 0.24,
+              roughness: 0.2
+            });
+
+            const lobePositions = [
+              [0.72, 0, 0], [-0.72, 0, 0],
+              [0, 0.72, 0], [0, -0.72, 0],
+              [0, 0, 0.72], [0, 0, -0.72]
+            ];
+            lobePositions.forEach(function (pos) {
+              const lobe = new THREE.Mesh(new THREE.SphereGeometry(0.46, 28, 28), lobeMat);
+              lobe.position.set(pos[0], pos[1], pos[2]);
+              group.add(lobe);
+            });
+
+            const cloudCount = 520;
+            const positions = new Float32Array(cloudCount * 3);
+            const colors = new Float32Array(cloudCount * 3);
+            const cCyan = new THREE.Color(0x00f0ff);
+            const cViolet = new THREE.Color(0xa855f7);
+
+            for (let i = 0; i < cloudCount; i++) {
+              const r = Math.pow(Math.random(), 0.65) * 1.58;
+              const theta = Math.random() * Math.PI * 2;
+              const phi = Math.acos(2 * Math.random() - 1);
+              positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+              positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+              positions[i * 3 + 2] = r * Math.cos(phi);
+
+              const mixColor = cCyan.clone().lerp(cViolet, r / 1.58);
+              colors[i * 3] = mixColor.r;
+              colors[i * 3 + 1] = mixColor.g;
+              colors[i * 3 + 2] = mixColor.b;
+            }
+
+            const pGeo = new THREE.BufferGeometry();
+            pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const pMat = new THREE.PointsMaterial({
+              size: 0.055,
+              vertexColors: true,
+              transparent: true,
+              opacity: 0.88
+            });
+            const cloudPoints = new THREE.Points(pGeo, pMat);
+            group.add(cloudPoints);
+            animatedItems.push({ type: 'spin', mesh: cloudPoints, rx: 0.002, ry: 0.004 });
+            break;
+          }
+
+          case 'neutron': {
+            // Neutró (1932): Esfera verda amb la lletra «n» integrada dins la seva textura
+            // sense el símbol «0» de càrrega neutra, acompanyada de protons (+) al nucli
+            const neutronTex = createChargedSphereTexture('n', '#047857', '#10b981', '#ffffff', 135);
+            const protonTex = createChargedSphereTexture('+', '#be123c', '#f43f5e', '#ffffff', 120);
+
+            const matNeutron = new THREE.MeshStandardMaterial({
+              map: neutronTex,
+              emissive: 0x059669,
+              emissiveIntensity: 0.45,
+              roughness: 0.28,
+              metalness: 0.25
+            });
+            const matProton = new THREE.MeshStandardMaterial({
+              map: protonTex,
+              emissive: 0xe11d48,
+              emissiveIntensity: 0.48,
+              roughness: 0.28,
+              metalness: 0.25
+            });
+
+            // Neutró principal destacat al davant amb la «n» ben visible
+            const mainNeutron = new THREE.Mesh(new THREE.SphereGeometry(0.68, 44, 44), matNeutron);
+            mainNeutron.position.set(0.32, 0.14, 0.44);
+            group.add(mainNeutron);
+
+            const cluster = [
+              { pos: [-0.52, 0.36, 0.18], type: 'p', r: 0.46 },
+              { pos: [-0.36, -0.46, 0.34], type: 'n', r: 0.46 },
+              { pos: [0.46, -0.48, -0.18], type: 'p', r: 0.46 },
+              { pos: [-0.08, 0.62, -0.36], type: 'n', r: 0.44 },
+              { pos: [-0.58, -0.06, -0.44], type: 'p', r: 0.44 },
+              { pos: [0.56, 0.48, -0.38], type: 'p', r: 0.42 }
+            ];
+
+            cluster.forEach(function (item) {
+              const s = new THREE.Mesh(
+                new THREE.SphereGeometry(item.r, 34, 34),
+                item.type === 'p' ? matProton : matNeutron
+              );
+              s.position.set(item.pos[0], item.pos[1], item.pos[2]);
+              group.add(s);
+            });
+
+            animatedItems.push({ type: 'spin', mesh: group, rx: 0.002, ry: 0.004 });
+            break;
+          }
+
+          case 'neutrino': {
+            // Neutrí (1930-1956): Recuperada la representació original amb l'ona quàntica
+            // helicoidal travessant la xarxa cúbica de matèria sense cap esfera central
+            const latticeGroup = new THREE.Group();
+            const nodeMat = new THREE.MeshBasicMaterial({
+              color: 0x38bdf8,
+              transparent: true,
+              opacity: 0.35
+            });
+
+            for (let x = -1; x <= 1; x++) {
+              for (let y = -1; y <= 1; y++) {
+                for (let z = -1; z <= 1; z++) {
+                  const dot = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 12), nodeMat);
+                  dot.position.set(x * 0.9, y * 0.9, z * 0.9);
+                  latticeGroup.add(dot);
+                }
+              }
+            }
+            group.add(latticeGroup);
+
+            const curvePts = [];
+            for (let i = 0; i <= 90; i++) {
+              const t = (i / 90) * Math.PI * 5;
+              const x = (i / 90) * 3.4 - 1.7;
+              const y = Math.sin(t) * 0.35;
+              const z = Math.cos(t) * 0.35;
+              curvePts.push(new THREE.Vector3(x, y, z));
+            }
+            const waveCurve = new THREE.CatmullRomCurve3(curvePts);
+            const waveGeo = new THREE.TubeGeometry(waveCurve, 120, 0.055, 16, false);
+            const waveMat = new THREE.MeshStandardMaterial({
+              color: 0x22d3ee,
+              emissive: 0x06b6d4,
+              emissiveIntensity: 0.85,
+              transparent: true,
+              opacity: 0.92
+            });
+            const waveMesh = new THREE.Mesh(waveGeo, waveMat);
+            group.add(waveMesh);
+
+            animatedItems.push({ type: 'spin', mesh: waveMesh, rx: 0.035, ry: 0 });
+            animatedItems.push({ type: 'spin', mesh: latticeGroup, rx: 0.002, ry: 0.004 });
+            break;
+          }
+
+          case 'quarks': {
+            // Quarks (1964): Protó (uud, +1) a l'esquerra i Neutró (udd) a la dreta
+            // amb càrregues fraccionàries integrades dins de cada quark i gluons d'enllaç
+            const upTex = createChargedSphereTexture('u +⅔', '#be123c', '#f43f5e', '#ffffff', 82);
+            const downTex = createChargedSphereTexture('d −⅓', '#1d4ed8', '#38bdf8', '#ffffff', 82);
+
+            const matUp = new THREE.MeshStandardMaterial({
+              map: upTex,
+              emissive: 0xe11d48,
+              emissiveIntensity: 0.55,
+              roughness: 0.22
+            });
+            const matDown = new THREE.MeshStandardMaterial({
+              map: downTex,
+              emissive: 0x0284c7,
+              emissiveIntensity: 0.55,
+              roughness: 0.22
+            });
+
+            function buildHadronCluster(offsetX, quarkList, labelText, accentHex) {
+              const hadronGroup = new THREE.Group();
+              hadronGroup.position.set(offsetX, 0.06, 0);
+
+              const shell = new THREE.Mesh(
+                new THREE.SphereGeometry(0.95, 36, 36),
+                new THREE.MeshStandardMaterial({
+                  color: accentHex,
+                  emissive: accentHex,
+                  emissiveIntensity: 0.16,
+                  transparent: true,
+                  opacity: 0.18,
+                  roughness: 0.2
+                })
+              );
+              hadronGroup.add(shell);
+
+              const ring = new THREE.Mesh(
+                new THREE.TorusGeometry(0.95, 0.012, 10, 64),
+                new THREE.MeshBasicMaterial({ color: accentHex, transparent: true, opacity: 0.45 })
+              );
+              hadronGroup.add(ring);
+
+              const qMeshes = quarkList.map(function (q) {
+                const m = new THREE.Mesh(
+                  new THREE.SphereGeometry(0.32, 32, 32),
+                  q.flavor === 'u' ? matUp : matDown
+                );
+                m.position.set(q.pos[0], q.pos[1], q.pos[2]);
+                hadronGroup.add(m);
+                return m;
+              });
+
+              const gluonMat = new THREE.MeshStandardMaterial({
+                color: 0xfbbf24,
+                emissive: 0xf59e0b,
+                emissiveIntensity: 0.85
+              });
+
+              for (let i = 0; i < 3; i++) {
+                const a = qMeshes[i].position;
+                const b = qMeshes[(i + 1) % 3].position;
+                const mid = a.clone().add(b).multiplyScalar(0.5);
+                const dist = a.distanceTo(b);
+                const bond = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, dist, 12), gluonMat);
+                bond.position.copy(mid);
+                bond.quaternion.setFromUnitVectors(
+                  new THREE.Vector3(0, 1, 0),
+                  b.clone().sub(a).normalize()
+                );
+                hadronGroup.add(bond);
+              }
+
+              const badge = createLabelSprite(labelText, accentHex, 1.48, 0.28);
+              badge.position.set(0, -1.26, 0);
+              hadronGroup.add(badge);
+
+              return hadronGroup;
+            }
+
+            const protonHadron = buildHadronCluster(
+              -1.15,
+              [
+                { flavor: 'u', pos: [0, 0.44, 0.12] },
+                { flavor: 'u', pos: [-0.42, -0.30, 0.15] },
+                { flavor: 'd', pos: [0.42, -0.30, -0.15] }
+              ],
+              strings.quarkProton,
+              '#fb7185'
+            );
+
+            const neutronHadron = buildHadronCluster(
+              1.15,
+              [
+                { flavor: 'u', pos: [0, 0.44, 0.12] },
+                { flavor: 'd', pos: [-0.42, -0.30, 0.15] },
+                { flavor: 'd', pos: [0.42, -0.30, -0.15] }
+              ],
+              strings.quarkNeutron,
+              '#34d399'
+            );
+
+            group.add(protonHadron);
+            group.add(neutronHadron);
+            break;
+          }
+
+          case 'higgs': {
+            // Camp i Bosó de Higgs (2012-Avui): Malla quàntica 3D ondulant (Camp de Higgs)
+            // + excitació daurada central amb anells d'ona concèntrics (Bosó de Higgs)
+            // + interacció amb una partícula que adquireix massa.
+            const higgsScene = new THREE.Group();
+            higgsScene.rotation.set(0.32, -0.38, 0);
+
+            // 1) Malla quàntica del Camp de Higgs
+            const fieldGeo = new THREE.PlaneGeometry(3.4, 2.5, 28, 22);
+            fieldGeo.rotateX(-Math.PI / 2);
+            const posAttr = fieldGeo.attributes.position;
+            const baseHeights = new Float32Array(posAttr.count);
+            for (let i = 0; i < posAttr.count; i++) {
+              const vx = posAttr.getX(i);
+              const vz = posAttr.getZ(i);
+              const dist = Math.sqrt(vx * vx + vz * vz);
+              const h = Math.cos(dist * 2.8) * 0.14 * Math.exp(-dist * 0.45) - 0.34;
+              posAttr.setY(i, h);
+              baseHeights[i] = h;
+            }
+            fieldGeo.computeVertexNormals();
+
+            const fieldWire = new THREE.Mesh(
+              fieldGeo,
+              new THREE.MeshBasicMaterial({
+                color: 0x38bdf8,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.36
+              })
+            );
+            higgsScene.add(fieldWire);
+
+            const fieldSurface = new THREE.Mesh(
+              fieldGeo,
+              new THREE.MeshStandardMaterial({
+                color: 0x1e1b4b,
+                emissive: 0x0284c7,
+                emissiveIntensity: 0.25,
+                transparent: true,
+                opacity: 0.38,
+                side: THREE.DoubleSide
+              })
+            );
+            higgsScene.add(fieldSurface);
+
+            // 2) Excitació del Bosó de Higgs al centre del camp
+            const bosonCore = new THREE.Mesh(
+              new THREE.SphereGeometry(0.46, 44, 44),
+              new THREE.MeshStandardMaterial({
+                color: 0xfef08a,
+                emissive: 0xf59e0b,
+                emissiveIntensity: 0.92,
+                roughness: 0.15,
+                metalness: 0.4
+              })
+            );
+            bosonCore.position.set(0, 0.12, 0);
+            higgsScene.add(bosonCore);
+
+            const bosonHalo = new THREE.Mesh(
+              new THREE.SphereGeometry(0.68, 32, 32),
+              new THREE.MeshBasicMaterial({
+                color: 0xfbbf24,
+                transparent: true,
+                opacity: 0.22
+              })
+            );
+            bosonHalo.position.set(0, 0.12, 0);
+            higgsScene.add(bosonHalo);
+
+            const rippleRings = [];
+            [0.85, 1.25, 1.65].forEach(function (radius) {
+              const ring = new THREE.Mesh(
+                new THREE.TorusGeometry(radius, 0.016, 12, 72),
+                new THREE.MeshBasicMaterial({
+                  color: 0xfbbf24,
+                  transparent: true,
+                  opacity: 0.55
+                })
+              );
+              ring.rotation.x = Math.PI / 2;
+              ring.position.y = -0.26;
+              higgsScene.add(ring);
+              rippleRings.push(ring);
+            });
+
+            // 3) Partícula interaccionant amb el Camp de Higgs
+            const fermion = new THREE.Mesh(
+              new THREE.SphereGeometry(0.20, 26, 26),
+              new THREE.MeshStandardMaterial({
+                color: 0xa855f7,
+                emissive: 0x9333ea,
+                emissiveIntensity: 0.78
+              })
+            );
+            higgsScene.add(fermion);
+
+            const bosonLabel = createLabelSprite(strings.higgsBoson, '#fbbf24', 1.38, 0.28);
+            bosonLabel.position.set(0, 1.02, 0);
+            higgsScene.add(bosonLabel);
+
+            const fieldLabel = createLabelSprite(strings.higgsField, '#38bdf8', 1.38, 0.28);
+            fieldLabel.position.set(1.25, -0.78, 0.55);
+            higgsScene.add(fieldLabel);
+
+            animatedItems.push({
+              type: 'higgsFieldAnim',
+              core: bosonCore,
+              halo: bosonHalo,
+              rings: rippleRings,
+              fermion: fermion,
+              fieldGeo: fieldGeo,
+              baseHeights: baseHeights
+            });
+
+            group.add(higgsScene);
+            break;
+          }
+
+          default: {
+            const fallbackSphere = new THREE.Mesh(
+              new THREE.SphereGeometry(1.1, 32, 32),
+              new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x0284c7, emissiveIntensity: 0.4 })
+            );
+            group.add(fallbackSphere);
+          }
+        }
+
+        return {
+          group: group,
+          animatedItems: animatedItems,
+          allowManualRotation: allowManualRotation
+        };
+      }
+
+      // =========================================================================
+      // 5. BUCLE D'ANIMACIÓ PER A CADA MODEL 3D
+      // =========================================================================
+      function updateAnimatedItems(animatedItems, time) {
+        for (let i = 0; i < animatedItems.length; i++) {
+          const item = animatedItems[i];
+          if (item.type === 'spin') {
+            item.mesh.rotation.x += item.rx;
+            item.mesh.rotation.y += item.ry;
+          } else if (item.type === 'vibrate') {
+            item.mesh.position.x = item.base.x + Math.sin(time * 2.5 + item.phase) * 0.05;
+            item.mesh.position.y = item.base.y + Math.cos(time * 2.2 + item.phase) * 0.05;
+          } else if (item.type === 'orbit') {
+            const angle = time * item.speed + item.phase;
+            item.mesh.position.set(Math.cos(angle) * item.radius, Math.sin(angle) * item.radius, 0);
+          } else if (item.type === 'orbitInclined') {
+            const angle = time * item.speed + item.phase;
+            const x = Math.cos(angle) * item.radius;
+            const yFlat = Math.sin(angle) * item.radius;
+            item.mesh.position.set(
+              x,
+              yFlat * Math.cos(item.tiltX),
+              yFlat * Math.sin(item.tiltX)
+            );
+          } else if (item.type === 'photonJump') {
+            const cycle = (time * 0.85) % 1;
+            const dist = 0.78 + cycle * 1.35;
+            item.mesh.position.set(dist * 0.82, dist * 0.48, 0);
+            item.mesh.scale.setScalar(1 - cycle * 0.65);
+          } else if (item.type === 'rutherfordLab') {
+            const cycle = (time * item.speed + item.offset) % 1;
+            if (cycle < 0.48) {
+              const t = cycle / 0.48;
+              item.mesh.position.lerpVectors(item.p0, item.p1, t);
+            } else {
+              const t = (cycle - 0.48) / 0.52;
+              item.mesh.position.lerpVectors(item.p1, item.p2, t);
+            }
+            if (cycle > 0.90) {
+              const f = 1 - (cycle - 0.90) / 0.10;
+              item.flash.material.opacity = f * 0.95;
+              item.flash.scale.setScalar(0.8 + (1 - f) * 1.4);
+            } else {
+              item.flash.material.opacity = 0;
+            }
+          } else if (item.type === 'higgsFieldAnim') {
+            const pulse = 1 + Math.sin(time * 3.2) * 0.07;
+            item.core.scale.setScalar(pulse);
+            item.halo.scale.setScalar(1 + Math.cos(time * 2.6) * 0.11);
+
+            for (let r = 0; r < item.rings.length; r++) {
+              const wavePhase = ((time * 0.55 + r * 0.33) % 1);
+              item.rings[r].scale.setScalar(0.55 + wavePhase * 1.15);
+              item.rings[r].material.opacity = (1 - wavePhase) * 0.65;
+            }
+
+            const fAngle = time * 1.35;
+            item.fermion.position.set(
+              Math.cos(fAngle) * 1.25,
+              -0.12 + Math.sin(fAngle * 2) * 0.08,
+              Math.sin(fAngle) * 0.85
+            );
+
+            const posAttr = item.fieldGeo.attributes.position;
+            for (let v = 0; v < posAttr.count; v++) {
+              const vx = posAttr.getX(v);
+              const vz = posAttr.getZ(v);
+              const dist = Math.sqrt(vx * vx + vz * vz);
+              const ripple = Math.sin(dist * 3.5 - time * 3.2) * 0.055 * Math.exp(-dist * 0.35);
+              posAttr.setY(v, item.baseHeights[v] + ripple);
+            }
+            posAttr.needsUpdate = true;
+          }
+        }
+      }
+
+      // =========================================================================
+      // 6. CONTROLADOR DE VISOR 3D (ESCENA PRINCIPAL I VISOR DEL POP-UP)
+      // =========================================================================
+      class Viewport3DController {
+        constructor(container, options) {
+          this.container = container;
+          this.options = Object.assign({
+            cameraZ: 4.5,
+            enableZoom: false,
+            autoRotate: true,
+            alignToBoxId: null
+          }, options);
+
+          this.scene = null;
+          this.camera = null;
+          this.renderer = null;
+          this.modelHolder = new THREE.Group();
+          this.animatedItems = [];
+          this.allowManualRotation = true;
+
+          this.isDragging = false;
+          this.prevMouse = { x: 0, y: 0 };
+          this.targetRotX = 0.12;
+          this.targetRotY = 0.35;
+          this.targetZoom = this.options.cameraZ;
+          this.isInitialized = false;
+        }
+
+        init() {
+          try {
+            if (typeof THREE === 'undefined') throw new Error('Three.js not loaded');
+
+            const width = this.container.clientWidth || window.innerWidth;
+            const height = this.container.clientHeight || window.innerHeight;
+
+            this.scene = new THREE.Scene();
+            this.camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+            this.camera.position.set(0, 0, this.targetZoom);
+
+            this.renderer = new THREE.WebGLRenderer({
+              antialias: true,
+              alpha: true,
+              preserveDrawingBuffer: true,
+              powerPreference: 'high-performance'
+            });
+            this.renderer.setSize(width, height);
+            this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            this.container.appendChild(this.renderer.domElement);
+
+            const ambient = new THREE.AmbientLight(0xffffff, 0.85);
+            this.scene.add(ambient);
+
+            const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x1e1b4b, 0.72);
+            this.scene.add(hemiLight);
+
+            const keyLight = new THREE.PointLight(0x00f0ff, 1.35, 30);
+            keyLight.position.set(5, 5, 6);
+            this.scene.add(keyLight);
+
+            const rimLight = new THREE.PointLight(0xa855f7, 1.25, 30);
+            rimLight.position.set(-5, -3, -4);
+            this.scene.add(rimLight);
+
+            const warmLight = new THREE.PointLight(0xf59e0b, 1.0, 25);
+            warmLight.position.set(0, 6, 3);
+            this.scene.add(warmLight);
+
+            this.scene.add(this.modelHolder);
+            this.bindEvents();
+            this.isInitialized = true;
+            this.onResize();
+            return true;
+          } catch (err) {
+            console.warn('WebGL fallback triggered:', err);
+            return false;
+          }
+        }
+
+        setModel(modelId, lang) {
+          if (!this.isInitialized) return;
+          while (this.modelHolder.children.length > 0) {
+            this.modelHolder.remove(this.modelHolder.children[0]);
+          }
+          const built = buildAtomicModel3D(modelId, lang);
+          this.modelHolder.add(built.group);
+          this.animatedItems = built.animatedItems;
+          this.allowManualRotation = built.allowManualRotation;
+
+          if (!this.allowManualRotation) {
+            this.targetRotX = 0;
+            this.targetRotY = 0;
+            this.modelHolder.rotation.set(0, 0, 0);
+          } else {
+            this.targetRotX = 0.12;
+            this.targetRotY = 0.35;
+          }
+
+          this.onResize();
+        }
+
+        bindEvents() {
+          const dom = this.renderer.domElement;
+
+          const onPointerDown = (x, y) => {
+            if (!this.allowManualRotation) return;
+            this.isDragging = true;
+            this.prevMouse = { x: x, y: y };
+          };
+
+          const onPointerMove = (x, y) => {
+            if (!this.isDragging || !this.allowManualRotation) return;
+            const dx = x - this.prevMouse.x;
+            const dy = y - this.prevMouse.y;
+            this.targetRotY += dx * 0.008;
+            this.targetRotX += dy * 0.008;
+            this.targetRotX = Math.max(-1.25, Math.min(1.25, this.targetRotX));
+            this.prevMouse = { x: x, y: y };
+          };
+
+          const onPointerUp = () => {
+            this.isDragging = false;
+          };
+
+          dom.addEventListener('mousedown', (e) => onPointerDown(e.clientX, e.clientY));
+          window.addEventListener('mousemove', (e) => onPointerMove(e.clientX, e.clientY));
+          window.addEventListener('mouseup', onPointerUp);
+
+          dom.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 1) {
+              onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          }, { passive: true });
+
+          dom.addEventListener('touchmove', (e) => {
+            if (e.touches.length === 1) {
+              onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          }, { passive: true });
+
+          dom.addEventListener('touchend', onPointerUp);
+
+          if (this.options.enableZoom) {
+            dom.addEventListener('wheel', (e) => {
+              e.preventDefault();
+              this.targetZoom += e.deltaY * 0.004;
+              this.targetZoom = Math.max(2.6, Math.min(7.2, this.targetZoom));
+            }, { passive: false });
+          }
+        }
+
+        onResize() {
+          if (!this.isInitialized) return;
+          const width = this.container.clientWidth || window.innerWidth;
+          const height = this.container.clientHeight || window.innerHeight;
+          this.camera.aspect = width / height;
+
+          // Si el visor principal té una caixa guia (#model-viewport-box), centrem i escalem el model
+          // exactament dins d'aquest espai lliure perquè mai el tapi el títol ni el timeline.
+          if (this.options.alignToBoxId) {
+            const boxEl = document.getElementById(this.options.alignToBoxId);
+            if (boxEl) {
+              const rect = boxEl.getBoundingClientRect();
+              const boxCenterX = rect.left + rect.width * 0.5;
+              const boxCenterY = rect.top + rect.height * 0.5;
+
+              const offsetX = width * 0.5 - boxCenterX;
+              const offsetY = height * 0.5 - boxCenterY;
+
+              this.camera.setViewOffset(width, height, offsetX, offsetY, width, height);
+
+              const minDim = Math.min(rect.width, rect.height);
+              const baseScale = Math.max(0.56, Math.min(1.06, minDim / 340));
+              this.modelHolder.scale.setScalar(baseScale);
+            }
+          } else {
+            this.camera.clearViewOffset();
+          }
+
+          this.camera.updateProjectionMatrix();
+          this.renderer.setSize(width, height);
+        }
+
+        renderFrame(time) {
+          if (!this.isInitialized) return;
+
+          if (this.options.autoRotate && !this.isDragging && this.allowManualRotation) {
+            this.targetRotY += 0.003;
+          }
+
+          if (this.allowManualRotation) {
+            this.modelHolder.rotation.y += (this.targetRotY - this.modelHolder.rotation.y) * 0.08;
+            this.modelHolder.rotation.x += (this.targetRotX - this.modelHolder.rotation.x) * 0.08;
+          }
+          this.camera.position.z += (this.targetZoom - this.camera.position.z) * 0.1;
+
+          updateAnimatedItems(this.animatedItems, time);
+          this.renderer.render(this.scene, this.camera);
+        }
+      }
+
+      // =========================================================================
+      // 7. CONTROLADOR PRINCIPAL DE LA INTERFÍCIE I TIMELINE
+      // =========================================================================
+      class TimelineApp {
+        constructor() {
+          this.currentLang = 'ca';
+          this.activeIndex = 0;
+          this.isModalOpen = false;
+
+          this.bgViewport = new Viewport3DController(
+            document.getElementById('canvas-container'),
+            {
+              cameraZ: 4.5,
+              enableZoom: false,
+              autoRotate: true,
+              alignToBoxId: 'model-viewport-box'
+            }
+          );
+
+          this.modalViewport = new Viewport3DController(
+            document.getElementById('modal-3d-viewport'),
+            {
+              cameraZ: 4.1,
+              enableZoom: true,
+              autoRotate: true
+            }
+          );
+        }
+
+        init() {
+          const bgOk = this.bgViewport.init();
+          if (!bgOk) {
+            document.getElementById('webgl-fallback').classList.remove('hidden');
+          }
+
+          this.renderTimelineCards();
+          this.selectMilestone(0, false);
+          this.bindEvents();
+
+          requestAnimationFrame(() => {
+            this.bgViewport.onResize();
+          });
+
+          const animateLoop = (now) => {
+            const timeSec = now * 0.001;
+            this.bgViewport.renderFrame(timeSec);
+            if (this.isModalOpen && this.modalViewport.isInitialized) {
+              this.modalViewport.renderFrame(timeSec);
+            }
+            requestAnimationFrame(animateLoop);
+          };
+          requestAnimationFrame(animateLoop);
+        }
+
+        renderTimelineCards() {
+          const inner = document.getElementById('timeline-inner');
+          const dotsContainer = document.getElementById('timeline-dots');
+          const strings = UI_STRINGS[this.currentLang];
+
+          const existingCards = inner.querySelectorAll('.timeline-node-wrapper');
+          existingCards.forEach((el) => el.remove());
+          dotsContainer.innerHTML = '';
+
+          TIMELINE_DATA.forEach((item, index) => {
+            const isSelected = index === this.activeIndex;
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'timeline-node-wrapper relative z-10 flex flex-col items-center w-[225px] sm:w-[258px] shrink-0 pt-2';
+
+            const dotBtn = document.createElement('button');
+            dotBtn.type = 'button';
+            dotBtn.setAttribute('aria-label', item.title[this.currentLang]);
+            dotBtn.className = 'w-4 h-4 rounded-full border-2 transition-all mb-2.5 ' +
+              (isSelected
+                ? 'bg-cyan-400 border-white node-dot-active shadow-lg shadow-cyan-400/70'
+                : 'bg-slate-900 border-cyan-400/70 hover:bg-cyan-300');
+            dotBtn.addEventListener('click', () => {
+              this.selectMilestone(index, true);
+              this.openModal(index);
+            });
+            wrapper.appendChild(dotBtn);
+
+            const card = document.createElement('article');
+            card.dataset.index = index;
+            card.className = 'timeline-card w-full flex-1 rounded-2xl p-3.5 sm:p-4 cursor-pointer flex flex-col justify-between ' +
+              (isSelected ? 'active-node' : '');
+
+            card.innerHTML =
+              '<div>' +
+                '<div class="flex items-center justify-between gap-2 mb-1.5">' +
+                  '<span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">' +
+                    item.year[this.currentLang] +
+                  '</span>' +
+                  '<span class="text-[10px] font-mono text-slate-400 truncate max-w-[125px]">' +
+                    item.badge[this.currentLang] +
+                  '</span>' +
+                '</div>' +
+                '<h3 class="font-display text-sm sm:text-[15px] font-bold text-white leading-snug line-clamp-2 mb-1">' +
+                  item.title[this.currentLang] +
+                '</h3>' +
+                '<p class="text-[11px] font-medium text-violet-300/90 mb-1.5 truncate">' +
+                  item.scientist[this.currentLang] +
+                '</p>' +
+                '<p class="text-xs text-slate-300/85 line-clamp-2 leading-relaxed">' +
+                  item.shortDesc[this.currentLang] +
+                '</p>' +
+              '</div>' +
+              '<div class="mt-2.5 pt-2 border-t border-slate-700/50 flex items-center justify-between text-[11px] font-mono text-cyan-300">' +
+                '<span>' + strings.exploreCta + '</span>' +
+                '<span class="w-5 h-5 rounded-full bg-cyan-400/15 flex items-center justify-center text-cyan-300">+</span>' +
+              '</div>';
+
+            card.addEventListener('click', () => {
+              this.selectMilestone(index, true);
+              this.openModal(index);
+            });
+
+            wrapper.appendChild(card);
+            inner.appendChild(wrapper);
+
+            const pill = document.createElement('button');
+            pill.type = 'button';
+            pill.title = item.year[this.currentLang] + ' — ' + item.title[this.currentLang];
+            pill.className = 'h-1.5 flex-1 rounded-full transition-all ' +
+              (isSelected ? 'bg-cyan-400 scale-y-125 shadow-sm shadow-cyan-400' : 'bg-slate-700/70 hover:bg-slate-500');
+            pill.addEventListener('click', () => {
+              this.selectMilestone(index, true);
+            });
+            dotsContainer.appendChild(pill);
+          });
+        }
+
+        selectMilestone(index, shouldScroll) {
+          this.activeIndex = index;
+          const item = TIMELINE_DATA[index];
+
+          this.bgViewport.setModel(item.id, this.currentLang);
+          this.updateHUD();
+          this.updateActiveCardUI();
+
+          if (shouldScroll) {
+            const track = document.getElementById('timeline-track');
+            const cardEl = track.querySelector('.timeline-card[data-index="' + index + '"]');
+            if (cardEl) {
+              const targetLeft = cardEl.parentElement.offsetLeft - (track.clientWidth / 2) + (cardEl.parentElement.offsetWidth / 2);
+              track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+            }
+          }
+        }
+
+        updateHUD() {
+          const item = TIMELINE_DATA[this.activeIndex];
+          document.getElementById('hud-year').textContent = item.year[this.currentLang];
+          document.getElementById('hud-scientist').textContent = item.scientist[this.currentLang];
+          document.getElementById('hud-model-name').textContent = item.title[this.currentLang];
+          document.getElementById('hud-formula').textContent = item.formula[this.currentLang];
+        }
+
+        updateActiveCardUI() {
+          const cards = document.querySelectorAll('.timeline-card');
+          cards.forEach((card) => {
+            const idx = Number(card.dataset.index);
+            const dot = card.parentElement.querySelector('button');
+            if (idx === this.activeIndex) {
+              card.classList.add('active-node');
+              if (dot) {
+                dot.className = 'w-4 h-4 rounded-full border-2 transition-all mb-2.5 bg-cyan-400 border-white node-dot-active shadow-lg shadow-cyan-400/70';
+              }
+            } else {
+              card.classList.remove('active-node');
+              if (dot) {
+                dot.className = 'w-4 h-4 rounded-full border-2 transition-all mb-2.5 bg-slate-900 border-cyan-400/70 hover:bg-cyan-300';
+              }
+            }
+          });
+
+          const pills = document.getElementById('timeline-dots').children;
+          for (let i = 0; i < pills.length; i++) {
+            pills[i].className = 'h-1.5 flex-1 rounded-full transition-all ' +
+              (i === this.activeIndex ? 'bg-cyan-400 scale-y-125 shadow-sm shadow-cyan-400' : 'bg-slate-700/70 hover:bg-slate-500');
+          }
+        }
+
+        openModal(index) {
+          this.activeIndex = index;
+          const modal = document.getElementById('detail-modal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+
+          if (!this.modalViewport.isInitialized) {
+            this.modalViewport.init();
+          }
+
+          this.updateModalContent();
+
+          requestAnimationFrame(() => {
+            modal.classList.remove('opacity-0');
+            modal.classList.add('opacity-100');
+            this.modalViewport.onResize();
+          });
+
+          this.isModalOpen = true;
+        }
+
+        closeModal() {
+          const modal = document.getElementById('detail-modal');
+          modal.classList.remove('opacity-100');
+          modal.classList.add('opacity-0');
+          setTimeout(() => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            this.isModalOpen = false;
+          }, 260);
+        }
+
+        updateModalContent() {
+          const item = TIMELINE_DATA[this.activeIndex];
+          const strings = UI_STRINGS[this.currentLang];
+
+          document.getElementById('modal-particle-badge').textContent = item.badge[this.currentLang];
+          document.getElementById('modal-3d-hint').textContent = strings.modal3dHint;
+          document.getElementById('modal-year').textContent = item.year[this.currentLang];
+          document.getElementById('modal-scientist').textContent = item.scientist[this.currentLang];
+          document.getElementById('modal-title').textContent = item.title[this.currentLang];
+          document.getElementById('modal-key-label').textContent = strings.modalKeyLabel;
+          document.getElementById('modal-formula').textContent = item.formula[this.currentLang];
+          document.getElementById('modal-legacy-heading').textContent = strings.modalLegacyHeading;
+          document.getElementById('modal-legacy').textContent = item.legacy[this.currentLang];
+          document.getElementById('modal-prev-label').textContent = strings.prevBtn;
+          document.getElementById('modal-next-label').textContent = strings.nextBtn;
+          document.getElementById('modal-counter').textContent = (this.activeIndex + 1) + ' / ' + TIMELINE_DATA.length;
+
+          const descEl = document.getElementById('modal-description');
+          descEl.innerHTML = '';
+          item.description[this.currentLang].forEach((paragraph) => {
+            const p = document.createElement('p');
+            p.textContent = paragraph;
+            descEl.appendChild(p);
+          });
+
+          this.modalViewport.setModel(item.id, this.currentLang);
+          this.bgViewport.setModel(item.id, this.currentLang);
+          this.updateHUD();
+          this.updateActiveCardUI();
+        }
+
+        setLanguage(lang) {
+          if (!UI_STRINGS[lang]) return;
+          this.currentLang = lang;
+          const strings = UI_STRINGS[lang];
+
+          document.documentElement.lang = lang;
+          document.getElementById('ui-badge').textContent = strings.badge;
+          document.getElementById('ui-main-title').textContent = strings.mainTitle;
+          document.getElementById('ui-hint').textContent = strings.hint;
+          document.getElementById('ui-era-start').textContent = strings.eraStart;
+          document.getElementById('ui-era-end').textContent = strings.eraEnd;
+
+          document.querySelectorAll('.lang-btn').forEach((btn) => {
+            if (btn.dataset.lang === lang) {
+              btn.className = 'lang-btn px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs sm:text-sm font-mono font-bold transition-all bg-cyan-400 text-slate-950 shadow-md shadow-cyan-400/30';
+            } else {
+              btn.className = 'lang-btn px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs sm:text-sm font-mono font-bold transition-all text-slate-300 hover:text-white hover:bg-white/10';
+            }
+          });
+
+          this.renderTimelineCards();
+          this.bgViewport.setModel(TIMELINE_DATA[this.activeIndex].id, this.currentLang);
+          this.updateHUD();
+
+          if (this.isModalOpen) {
+            this.updateModalContent();
+          }
+        }
+
+        bindEvents() {
+          document.querySelectorAll('.lang-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              this.setLanguage(btn.dataset.lang);
+            });
+          });
+
+          const track = document.getElementById('timeline-track');
+          document.getElementById('btn-prev-scroll').addEventListener('click', () => {
+            const nextIdx = Math.max(0, this.activeIndex - 1);
+            this.selectMilestone(nextIdx, true);
+          });
+          document.getElementById('btn-next-scroll').addEventListener('click', () => {
+            const nextIdx = Math.min(TIMELINE_DATA.length - 1, this.activeIndex + 1);
+            this.selectMilestone(nextIdx, true);
+          });
+
+          let isDown = false;
+          let startX = 0;
+          let scrollLeftStart = 0;
+
+          track.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - track.offsetLeft;
+            scrollLeftStart = track.scrollLeft;
+          });
+          track.addEventListener('mouseleave', () => { isDown = false; });
+          track.addEventListener('mouseup', () => { isDown = false; });
+          track.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - track.offsetLeft;
+            const walk = (x - startX) * 1.4;
+            track.scrollLeft = scrollLeftStart - walk;
+          });
+
+          track.addEventListener('wheel', (e) => {
+            if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+              e.preventDefault();
+              track.scrollLeft += e.deltaY;
+            }
+          }, { passive: false });
+
+          document.getElementById('btn-close-modal').addEventListener('click', () => this.closeModal());
+          document.getElementById('detail-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'detail-modal') {
+              this.closeModal();
+            }
+          });
+
+          document.getElementById('modal-prev-btn').addEventListener('click', () => {
+            const prevIdx = (this.activeIndex - 1 + TIMELINE_DATA.length) % TIMELINE_DATA.length;
+            this.selectMilestone(prevIdx, true);
+            this.updateModalContent();
+          });
+
+          document.getElementById('modal-next-btn').addEventListener('click', () => {
+            const nextIdx = (this.activeIndex + 1) % TIMELINE_DATA.length;
+            this.selectMilestone(nextIdx, true);
+            this.updateModalContent();
+          });
+
+          window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && this.isModalOpen) {
+              this.closeModal();
+            } else if (e.key === 'ArrowRight') {
+              const nextIdx = Math.min(TIMELINE_DATA.length - 1, this.activeIndex + 1);
+              this.selectMilestone(nextIdx, true);
+              if (this.isModalOpen) this.updateModalContent();
+            } else if (e.key === 'ArrowLeft') {
+              const prevIdx = Math.max(0, this.activeIndex - 1);
+              this.selectMilestone(prevIdx, true);
+              if (this.isModalOpen) this.updateModalContent();
+            }
+          });
+
+          window.addEventListener('resize', () => {
+            this.bgViewport.onResize();
+            if (this.isModalOpen) {
+              this.modalViewport.onResize();
+            }
+          });
+        }
+      }
+
+      window.addEventListener('load', function () {
+        const app = new TimelineApp();
+        app.init();
+      });
+    })();
+  </script>
+</body>
+</html>
