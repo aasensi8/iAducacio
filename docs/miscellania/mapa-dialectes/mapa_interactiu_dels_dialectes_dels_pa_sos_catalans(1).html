@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa Interactiu dels Dialectes dels Països Catalans · 2n ESO</title>
+  <!-- Carreguem Tailwind CSS per a un disseny responsiu, modern i net -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Carreguem D3.js i TopoJSON per projectar cartografia geogràfica real -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://unpkg.com/topojson-client@3"></script>
+  <!-- Tipografia Inter per a una llegibilitat òptima -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* Estils interactius per a les regions del mapa SVG */
+    .dialect-region {
+      cursor: pointer;
+      transition: filter 0.22s ease, opacity 0.25s ease, stroke-width 0.2s ease;
+    }
+
+    .dialect-region:hover {
+      filter: brightness(1.07) drop-shadow(0 5px 10px rgba(15, 23, 42, 0.22));
+      stroke: #0f172a;
+      stroke-width: 2.2px;
+    }
+
+    .dialect-region.active {
+      filter: brightness(1.05) drop-shadow(0 8px 16px rgba(15, 23, 42, 0.3));
+      stroke: #0f172a;
+      stroke-width: 2.8px;
+      animation: pulseRegion 2.6s infinite ease-in-out;
+    }
+
+    .dialect-region.dimmed {
+      opacity: 0.22;
+      filter: grayscale(0.45);
+    }
+
+    @keyframes pulseRegion {
+      0%, 100% { filter: brightness(1.04) drop-shadow(0 6px 12px rgba(15, 23, 42, 0.25)); }
+      50% { filter: brightness(1.13) drop-shadow(0 10px 18px rgba(15, 23, 42, 0.36)); }
+    }
+
+    /* Etiquetes de ciutats i subdialectes al mapa */
+    .city-marker, .subdialect-layer {
+      transition: opacity 0.25s ease;
+    }
+
+    .city-node {
+      cursor: pointer;
+      transition: transform 0.18s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .city-node:hover {
+      transform: scale(1.22);
+    }
+
+    .subdialect-pin {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .subdialect-pin:hover {
+      transform: scale(1.15);
+    }
+
+    /* Cursor d'arrossegament per al mapa amb zoom */
+    #map-viewport {
+      cursor: grab;
+      touch-action: none;
+    }
+    #map-viewport:active {
+      cursor: grabbing;
+    }
+
+    /* Animació suau d'aparició per a les targetes d'informació */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-card {
+      animation: fadeSlideUp 0.3s ease-out forwards;
+    }
+
+    /* Personalització subtil de la barra de desplaçament */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ===================================================================== -->
+  <!-- CAPÇALERA INSTITUCIONAL / EDUCATIVA (2n d'ESO)                        -->
+  <!-- ===================================================================== -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 via-orange-500 to-rose-600 flex items-center justify-center text-white font-extrabold text-lg shadow-sm shrink-0">
+          🗺️
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+              Llengua Catalana · 2n d'ESO
+            </span>
+            <span class="text-xs text-slate-500 hidden sm:inline">Diversitat lingüística i domini català</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight mt-0.5">
+            Els Dialectes dels Països Catalans
+          </h1>
+        </div>
+      </div>
+
+      <!-- Navegació principal entre vistes de l'activitat -->
+      <nav class="flex items-center bg-slate-100 p-1 rounded-xl self-start md:self-auto w-full md:w-auto overflow-x-auto" aria-label="Seccions de l'aplicació">
+        <button id="tab-btn-mapa" onclick="switchView('mapa')" class="tab-btn flex-1 md:flex-initial px-3.5 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm whitespace-nowrap">
+          📍 Mapa Interactiu
+        </button>
+        <button id="tab-btn-taula" onclick="switchView('taula')" class="tab-btn flex-1 md:flex-initial px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap">
+          📊 Quadre Resum
+        </button>
+        <button id="tab-btn-joc" onclick="switchView('joc')" class="tab-btn flex-1 md:flex-initial px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap">
+          🕵️ Detectius dels Dialectes
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTINGUT PRINCIPAL                                                   -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VISTA 1: MAPA INTERACTIU + FITXA EXPLICATIVA DEL DIALECTE           -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-mapa" class="space-y-5">
+
+      <!-- Barra de filtres per Bloc Dialectal i opcions de visualització -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Filtra per bloc:</span>
+          <button onclick="filterBloc('tots')" id="filter-tots" class="bloc-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white shadow-sm transition-all">
+            Tots els dialectes (6)
+          </button>
+          <button onclick="filterBloc('oriental')" id="filter-oriental" class="bloc-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-orange-50 text-orange-800 border border-orange-200 hover:bg-orange-100 transition-all">
+            ☀️ Bloc Oriental (4)
+          </button>
+          <button onclick="filterBloc('occidental')" id="filter-occidental" class="bloc-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 transition-all">
+            🌊 Bloc Occidental (2)
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+          <button onclick="toggleComarques()" id="btn-toggle-comarques" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-all flex items-center gap-1.5">
+            <span>🗺️</span> <span id="comarques-btn-text">Comarques</span>
+          </button>
+          <button onclick="toggleCities()" id="btn-toggle-cities" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all flex items-center gap-1.5">
+            <span>🏙️</span> <span id="cities-btn-text">Ciutats</span>
+          </button>
+          <button onclick="toggleSubdialects()" id="btn-toggle-subdialects" class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-all flex items-center gap-1.5">
+            <span>📌</span> <span id="subdialects-btn-text">Subdialectes</span>
+          </button>
+          <button onclick="toggleIsogloss()" id="btn-toggle-isogloss" class="px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition-all flex items-center gap-1.5">
+            <span>✂️</span> <span id="isogloss-btn-text">Frontera Oriental/Occidental</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Targeta informativa del Bloc seleccionat (apareix quan es filtra per Oriental o Occidental) -->
+      <div id="bloc-banner" class="hidden rounded-2xl p-4 border shadow-sm transition-all"></div>
+
+      <!-- Graella principal: Mapa a l'esquerra (7 cols) + Explicació del dialecte a la dreta (5 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- COLUMNA ESQUERRA: MAPA INTERACTIU SVG CARTOGRÀFIC -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <!-- Subcapçalera del mapa -->
+          <div class="px-4 sm:px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+            <p class="text-xs sm:text-sm font-medium text-slate-600">
+              👆 <strong>Fes clic sobre qualsevol regió</strong> o fes zoom per explorar el territori.
+            </p>
+            <span id="zoom-indicator" class="text-xs font-bold px-2 py-0.5 rounded-md bg-slate-200/70 text-slate-600">100%</span>
+          </div>
+
+          <!-- Contenidor relatiu del mapa SVG, controls de zoom i tooltip flotant -->
+          <div id="map-viewport" class="relative w-full bg-gradient-to-b from-sky-200/80 via-sky-100 to-cyan-100/90 select-none overflow-hidden">
+            <!-- Indicador de càrrega cartogràfica -->
+            <div id="map-loading-badge" class="absolute inset-0 z-30 flex items-center justify-center bg-sky-100/85 backdrop-blur-sm text-slate-800 text-xs sm:text-sm font-semibold">
+              <div class="bg-white px-4 py-2.5 rounded-2xl shadow-md border border-slate-200 flex items-center gap-2.5">
+                <span class="w-4 h-4 rounded-full border-2 border-indigo-600 border-t-transparent animate-spin"></span>
+                <span>Carregant cartografia geogràfica real...</span>
+              </div>
+            </div>
+
+            <!-- Controls flotants de Zoom i Enquadrament -->
+            <div class="absolute top-3 left-3 z-20 flex flex-col gap-1.5 bg-white/95 backdrop-blur-sm p-1.5 rounded-2xl shadow-md border border-slate-200">
+              <button type="button" onclick="zoomMap(0.28)" title="Apropa" aria-label="Apropa el mapa" class="w-8 h-8 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 text-slate-800 font-bold text-base flex items-center justify-center transition-colors">
+                +
+              </button>
+              <button type="button" onclick="zoomMap(-0.28)" title="Allunya" aria-label="Allunya el mapa" class="w-8 h-8 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 text-slate-800 font-bold text-base flex items-center justify-center transition-colors">
+                −
+              </button>
+              <button type="button" onclick="resetMapTransform()" title="Restableix vista" aria-label="Restableix vista del mapa" class="w-8 h-8 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center transition-colors">
+                ⟲
+              </button>
+            </div>
+
+            <!-- Llegenda cartogràfica compacta a la cantonada inferior esquerra -->
+            <div class="absolute bottom-3 left-3 z-20 hidden sm:flex flex-col gap-1 bg-white/95 backdrop-blur-sm px-3 py-2 rounded-xl shadow-sm border border-slate-200/90 text-[10px] text-slate-600 pointer-events-none">
+              <div class="font-bold text-slate-800 uppercase tracking-wider">Cartografia</div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-0.5 border-t-2 border-slate-800 inline-block"></span> Fronteres d'estat</div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-0.5 border-t-[1.5px] border-slate-700 inline-block"></span> Províncies i CCAA</div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-0.5 border-t border-slate-600 inline-block"></span> Límits comarcals</div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-0.5 border-t-2 border-dashed border-amber-400 inline-block"></span> Línia Oriental / Occidental</div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-200 border border-amber-400 inline-block"></span> Domini occità / castellà</div>
+              <div class="flex items-center gap-1.5 mt-0.5 text-slate-500 font-semibold">100 km <span class="inline-block w-14 h-1 border-b border-l border-r border-slate-500"></span></div>
+            </div>
+
+            <!-- Tooltip flotant en passar el ratolí -->
+            <div id="map-tooltip" class="hidden pointer-events-none absolute z-30 bg-slate-900/95 text-white px-3.5 py-2.5 rounded-xl shadow-xl text-xs max-w-[240px] backdrop-blur-sm border border-slate-700">
+              <div id="tooltip-title" class="font-bold text-sm"></div>
+              <div id="tooltip-bloc" class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold mt-0.5"></div>
+              <div id="tooltip-hint" class="text-slate-300 mt-1 leading-snug"></div>
+            </div>
+
+            <!-- Mapa SVG renderitzat dinàmicament amb D3.js i dades cartogràfiques reals -->
+            <svg id="catalan-countries-map" viewBox="0 0 880 820" class="w-full h-auto block max-h-[750px]" role="img" aria-label="Mapa geogràfic interactiu dels dialectes dels Països Catalans">
+              <defs>
+                <!-- Batimetria marina realista del Mediterrani occidental -->
+                <radialGradient id="mediterraneanSea" cx="55%" cy="50%" r="75%">
+                  <stop offset="0%" stop-color="#bae6fd" />
+                  <stop offset="55%" stop-color="#e0f2fe" />
+                  <stop offset="100%" stop-color="#f0f9ff" />
+                </radialGradient>
+
+                <!-- Ombra realista de relleu costaner -->
+                <filter id="landShadow" x="-6%" y="-6%" width="112%" height="112%">
+                  <feDropShadow dx="1.5" dy="3" stdDeviation="2.8" flood-color="#0f172a" flood-opacity="0.16"/>
+                </filter>
+              </defs>
+
+              <!-- Grup transformable per a Zoom i Pan -->
+              <g id="map-pan-zoom-group" transform="translate(0, 0) scale(1)">
+                <!-- Fons marí -->
+                <rect x="-400" y="-400" width="1800" height="1700" fill="url(#mediterraneanSea)" />
+
+                <!-- Capes cartogràfiques generades per D3.js amb coordenades GPS reals -->
+                <g id="d3-graticule-layer" pointer-events="none"></g>
+                <g id="d3-neighbor-countries-layer" pointer-events="none"></g>
+                <g id="d3-comarques-underlay-layer" pointer-events="none" class="transition-opacity duration-300"></g>
+                <g id="d3-dialect-territories-layer" filter="url(#landShadow)"></g>
+                <g id="d3-enclaves-layer" pointer-events="none"></g>
+                <g id="d3-comarques-lines-layer" pointer-events="none" class="transition-opacity duration-300"></g>
+                <g id="d3-provinces-lines-layer" pointer-events="none"></g>
+                <g id="d3-admin-regions-layer" pointer-events="none"></g>
+                <g id="d3-state-borders-layer" pointer-events="none"></g>
+                <g id="d3-alguer-inset-layer"></g>
+                <g id="d3-isogloss-layer" class="transition-opacity duration-300" pointer-events="none"></g>
+                <g id="d3-labels-layer" pointer-events="none"></g>
+                <g id="d3-subdialects-layer" class="subdialect-layer"></g>
+                <g id="d3-cities-layer" class="city-marker"></g>
+
+                <!-- Rosa dels vents detallada al mar -->
+                <g transform="translate(815, 68)" opacity="0.78" pointer-events="none">
+                  <circle cx="0" cy="0" r="25" fill="#ffffff" fill-opacity="0.82" stroke="#0284c7" stroke-width="1"/>
+                  <circle cx="0" cy="0" r="19" fill="none" stroke="#0284c7" stroke-width="0.6" stroke-dasharray="2 2"/>
+                  <polygon points="0,-21 4,-4 21,0 4,4 0,21 -4,4 -21,0 -4,-4" fill="#0284c7"/>
+                  <polygon points="0,-21 0,0 4,-4" fill="#0369a1"/>
+                  <text x="0" y="-28" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">N</text>
+                  <text x="30" y="3" text-anchor="middle" font-size="8" font-weight="700" fill="#0369a1">E</text>
+                  <text x="0" y="34" text-anchor="middle" font-size="8" font-weight="700" fill="#0369a1">S</text>
+                  <text x="-30" y="3" text-anchor="middle" font-size="8" font-weight="700" fill="#0369a1">O</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Botons ràpids de selecció sota el mapa (ideal per a mòbils i tauletes) -->
+          <div class="p-3.5 sm:p-4 bg-white border-t border-slate-200">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Selecció directa de dialectes:</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="quick-dialect-buttons">
+              <!-- S'omple dinàmicament per JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMNA DRETA: EXPLICACIÓ DETALLADA DEL DIALECTE SELECCIONAT -->
+        <div class="lg:col-span-5 space-y-4">
+          <div id="dialect-detail-card" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 animate-card">
+            <!-- Contingut dinàmic de la fitxa del dialecte -->
+          </div>
+
+          <!-- Recordatori pedagògic de 2n d'ESO (Llengua estàndard i respecte lingüístic) -->
+          <div class="bg-indigo-50/80 border border-indigo-100 rounded-2xl p-4 text-xs sm:text-sm text-indigo-950 flex gap-3 items-start">
+            <span class="text-xl shrink-0">💡</span>
+            <div>
+              <p class="font-bold text-indigo-900">Recorda per a l'examen:</p>
+              <p class="mt-0.5 text-indigo-900/90 leading-relaxed">
+                Totes les persones parlem un dialecte i <strong>cap dialecte és millor ni pitjor que un altre</strong>. La <strong>llengua estàndard</strong> és la varietat comuna que fem servir a l'escola, als llibres i als mitjans de comunicació per entendre'ns arreu del territori.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VISTA 2: QUADRE RESUM COMPARATIU PER ESTUDIAR                       -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-taula" class="hidden space-y-5 animate-card">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">📊 Quadre resum comparatiu dels dialectes</h2>
+            <p class="text-sm text-slate-600 mt-1">Compara els trets fonètics, morfològics i lèxics més importants de cada bloc dialectal.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 self-start">
+            📖 Material d'estudi 2n ESO
+          </span>
+        </div>
+
+        <!-- Targetes resum dels 2 grans blocs -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div class="rounded-2xl bg-orange-50/70 border border-orange-200 p-4">
+            <div class="flex items-center gap-2 font-bold text-orange-900 text-base">
+              <span>☀️ Bloc Oriental</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-orange-200/70 text-orange-900">Rossellonès · Central · Balear · Alguerès</span>
+            </div>
+            <ul class="mt-2.5 space-y-1.5 text-sm text-orange-950">
+              <li>• <strong>A i E àtones:</strong> Es confonen en una <strong>vocal neutra</strong> (<em>p(a/e)ret</em> i <em>p(a/e)ra</em> sonen igual).</li>
+              <li>• <strong>O i U àtones:</strong> Es confonen generalment en <strong>[u]</strong> (<em>"purtar"</em> i <em>"pujar"</em>).</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-sky-50/70 border border-sky-200 p-4">
+            <div class="flex items-center gap-2 font-bold text-sky-900 text-base">
+              <span>🌊 Bloc Occidental</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-sky-200/70 text-sky-900">Nord-occidental · Valencià</span>
+            </div>
+            <ul class="mt-2.5 space-y-1.5 text-sm text-sky-950">
+              <li>• <strong>A i E àtones:</strong> Es pronuncien de manera <strong>clara i diferenciada</strong> (<em>paret</em> [a] vs <em>pera</em> [e]).</li>
+              <li>• <strong>O i U àtones:</strong> Es mantenen <strong>diferenciades</strong> (<em>portar</em> [o] vs <em>pujar</em> [u]).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Taula comparativa responsiva -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="p-3.5 font-bold">Tret lingüístic</th>
+                <th class="p-3.5 font-bold bg-orange-600">Català Central<br><span class="text-[11px] font-normal opacity-90">(Bloc Oriental)</span></th>
+                <th class="p-3.5 font-bold bg-amber-600">Balear<br><span class="text-[11px] font-normal opacity-90">(Bloc Oriental)</span></th>
+                <th class="p-3.5 font-bold bg-sky-700">Nord-occidental<br><span class="text-[11px] font-normal opacity-90">(Bloc Occidental)</span></th>
+                <th class="p-3.5 font-bold bg-teal-700">Valencià<br><span class="text-[11px] font-normal opacity-90">(Bloc Occidental)</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-semibold text-slate-800">Vocals <em>a / e</em> àtones</td>
+                <td class="p-3.5">Es confonen (vocal neutra)</td>
+                <td class="p-3.5">Es confonen (vocal neutra)</td>
+                <td class="p-3.5">Es distingeixen (<em>a</em> / <em>e</em>)</td>
+                <td class="p-3.5">Es distingeixen (<em>a</em> / <em>e</em>)</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-semibold text-slate-800">Vocals <em>o / u</em> àtones</td>
+                <td class="p-3.5">Es confonen en <em>u</em> (<em>"purtar"</em>)</td>
+                <td class="p-3.5">Es confonen en <em>u</em> (amb excepcions)</td>
+                <td class="p-3.5">Es distingeixen (<em>o</em> / <em>u</em>)</td>
+                <td class="p-3.5">Es distingeixen (<em>o</em> / <em>u</em>)</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-semibold text-slate-800">Article determinat</td>
+                <td class="p-3.5"><em>el, la, els, les</em></td>
+                <td class="p-3.5 font-semibold text-amber-800"><em>es, sa, es, ses</em> (salat)</td>
+                <td class="p-3.5 font-semibold text-sky-800"><em>lo, la, los, les</em></td>
+                <td class="p-3.5"><em>el, la, els, les</em></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-semibold text-slate-800">1a pers. present (<em>cantar</em>)</td>
+                <td class="p-3.5"><em>jo cant<strong>o</strong></em></td>
+                <td class="p-3.5 font-semibold text-amber-800"><em>jo cant</em> (sense vocal)</td>
+                <td class="p-3.5"><em>jo cant<strong>o</strong></em></td>
+                <td class="p-3.5 font-semibold text-teal-800"><em>jo cant<strong>e</strong></em></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-semibold text-slate-800">Verbs incoatius (<em>servir</em>)</td>
+                <td class="p-3.5"><em>serv<strong>eix</strong>o</em></td>
+                <td class="p-3.5"><em>serv<strong>esc</strong></em></td>
+                <td class="p-3.5 font-semibold text-sky-800"><em>serv<strong>ix</strong>o</em></td>
+                <td class="p-3.5 font-semibold text-teal-800"><em>serv<strong>isc</strong></em></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-semibold text-slate-800">Paraula per a «mirall»</td>
+                <td class="p-3.5"><em>mirall</em></td>
+                <td class="p-3.5"><em>mirall</em></td>
+                <td class="p-3.5 font-semibold text-sky-800"><em>espill</em></td>
+                <td class="p-3.5 font-semibold text-teal-800"><em>espill</em></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-semibold text-slate-800">Paraula per a «noi / noia»</td>
+                <td class="p-3.5"><em>noi / noia</em></td>
+                <td class="p-3.5 font-semibold text-amber-800"><em>al·lot / al·lota</em></td>
+                <td class="p-3.5 font-semibold text-sky-800"><em>xiquet / xiqueta</em></td>
+                <td class="p-3.5 font-semibold text-teal-800"><em>xiquet / xicon</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VISTA 3: ACTIVITAT INTERACTIVA - DETECTIUS DELS DIALECTES           -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-joc" class="hidden max-w-3xl mx-auto animate-card">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8">
+        <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Activitat pràctica · 2n d'ESO</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">🕵️ Detectius dels Dialectes</h2>
+          </div>
+          <div class="text-right">
+            <span id="quiz-progress-badge" class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
+              Pregunta 1 de 6
+            </span>
+          </div>
+        </div>
+
+        <!-- Contenidor del qüestionari -->
+        <div id="quiz-container" class="mt-6 space-y-5">
+          <!-- Es genera dinàmicament amb JavaScript -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Peu de pàgina -->
+  <footer class="bg-white border-t border-slate-200 mt-10 py-4 px-4 text-center text-xs text-slate-500">
+    Recurs interactiu de Llengua Catalana i Literatura (2n d'ESO) · Unitat: La diversitat lingüística als Països Catalans.
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- LÒGICA JAVASCRIPT DE L'APLICACIÓ                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Base de dades completa dels 6 dialectes dels Països Catalans
+     * extreta del temari de Llengua Catalana de 2n d'ESO.
+     */
+    const DIALECTS_DATA = {
+      central: {
+        id: 'central',
+        name: 'Català central',
+        bloc: 'Bloc Oriental',
+        blocKey: 'oriental',
+        colorHex: '#f97316',
+        badgeBg: 'bg-orange-100 text-orange-800 border-orange-200',
+        accentBorder: 'border-orange-300',
+        territory: 'Comarques de Girona, Barcelona, la Catalunya Central i la meitat oriental de Tarragona.',
+        vocalisme: {
+          ae: 'Es confonen en vocal neutra ("paret" i "pera" sonen igual).',
+          ou: 'Es confonen en el so [u] ("portar" sona "purtar").'
+        },
+        features: [
+          'La 1a persona del present d\'indicatiu acaba en <strong>-o</strong> (<em>jo cant<strong>o</strong></em>, <em>jo tem<strong>o</strong></em>).',
+          'Verbs incoatius acabats en <em>-ir</em> fan servir <strong>-eix-</strong> (<em>jo serv<strong>eix</strong>o</em>).',
+          'Article determinat estàndard: <em>el, la, els, les</em>.',
+          'Ieisme en certes paraules en zones costaneres (<em>palla</em> pronunciat <em>"paia"</em>).'
+        ],
+        lexic: [
+          { word: 'noi / noia', equivalent: 'al·lot, xiquet, mainatge' },
+          { word: 'escombra', equivalent: 'granera' },
+          { word: 'mirall', equivalent: 'espill' },
+          { word: 'galleda', equivalent: 'poal, poala' },
+          { word: 'toronja', equivalent: 'aranja' }
+        ],
+        example: '«Aquest vespre em quedo a casa perquè demà em llevo molt d\'hora per agafar l\'escombra.»',
+        clues: 'Ús de la terminació -o (quedo, llevo) i lèxic central (escombra, vespre).'
+      },
+      rossellones: {
+        id: 'rossellones',
+        name: 'Català septentrional o rossellonès',
+        bloc: 'Bloc Oriental',
+        blocKey: 'oriental',
+        colorHex: '#e11d48',
+        badgeBg: 'bg-rose-100 text-rose-800 border-rose-200',
+        accentBorder: 'border-rose-300',
+        territory: 'Catalunya del Nord (el Rosselló, el Conflent, el Vallespir, el Capcir i l\'Alta Cerdanya; ciutat principal: Perpinyà).',
+        vocalisme: {
+          ae: 'Es confonen en vocal neutra (tret propi del bloc oriental).',
+          ou: 'Es confonen en el so [u] (i la "o" tònica sovint es tanca en [u]).'
+        },
+        features: [
+          'Té una forta influència històrica i lèxica del <strong>francès</strong>.',
+          'La 1a persona del present d\'indicatiu acaba en <strong>-i</strong> (<em>jo cant<strong>i</strong></em>, <em>jo dorm<strong>i</strong></em>).',
+          'Fa la negació només amb l\'adverbi <strong>pas</strong> (<em>no ho sé pas</em> o <em>ho sé pas</em>).'
+        ],
+        lexic: [
+          { word: 'mainatge', equivalent: 'nen / criatura' },
+          { word: 'ca', equivalent: 'gos' },
+          { word: 'llagosta', equivalent: 'saltamartí' }
+        ],
+        example: '«El mainatge juga amb el ca al jardí, però avui fa fred i ho sé pas si sortirà.»',
+        clues: 'Paraules pròpies com "mainatge" (nen) i "ca" (gos), i negació amb "pas" sense "no".'
+      },
+      balear: {
+        id: 'balear',
+        name: 'Balear (mallorquí, menorquí, eivissenc)',
+        bloc: 'Bloc Oriental',
+        blocKey: 'oriental',
+        colorHex: '#f59e0b',
+        badgeBg: 'bg-amber-100 text-amber-800 border-amber-200',
+        accentBorder: 'border-amber-300',
+        territory: 'Illes Balears: Mallorca (mallorquí), Menorca (menorquí), Eivissa i Formentera (eivissenc i formenterer).',
+        vocalisme: {
+          ae: 'Es confonen en vocal neutra (i a Mallorca també hi ha vocal neutra tònica!).',
+          ou: 'Es confonen en [u] a Menorca i Eivissa; a Mallorca es manté la "o" àtona en molts casos.'
+        },
+        features: [
+          'Utilitza l\'<strong>article salat</strong> (<em>es, sa, es, ses</em> en lloc de <em>el, la, els, les</em>: <em>sa casa, es cotxe</em>).',
+          'La 1a persona del present d\'indicatiu <strong>no porta cap vocal final</strong> (<em>jo cant</em>, <em>jo tem</em>, <em>jo dorm</em>).',
+          'Verbs incoatius amb <strong>-esc</strong> (<em>jo serv<strong>esc</strong></em>).'
+        ],
+        lexic: [
+          { word: 'al·lot / al·lota', equivalent: 'noi / noia' },
+          { word: 'ca', equivalent: 'gos' },
+          { word: 'doblers', equivalent: 'diners' },
+          { word: 'besada', equivalent: 'petó' },
+          { word: 'moix', equivalent: 'gat' }
+        ],
+        example: '«Aquest matí he agafat sa bicicleta i me n\'he anat cap a sa platja amb es meus amics.»',
+        clues: 'Presència de l\'article salat ("sa bicicleta", "sa platja", "es meus amics").'
+      },
+      algueres: {
+        id: 'algueres',
+        name: 'Alguerès',
+        bloc: 'Bloc Oriental',
+        blocKey: 'oriental',
+        colorHex: '#ec4899',
+        badgeBg: 'bg-pink-100 text-pink-800 border-pink-200',
+        accentBorder: 'border-pink-300',
+        territory: 'Ciutat de l\'Alguer, a la costa nord-occidental de l\'illa de Sardenya (Itàlia).',
+        vocalisme: {
+          ae: 'Es neutralitzen en [a] (en lloc de vocal neutra, pronuncia una "a" oberta).',
+          ou: 'Es confonen en el so [u] (com a la resta del bloc oriental).'
+        },
+        features: [
+          'Hi va arribar per via marítima des de Catalunya a l\'<strong>edat mitjana</strong> (segle XIV).',
+          'Conserva paraules catalanes molt antigues i té influència de l\'<strong>italià</strong> i del <strong>sard</strong>.',
+          '<strong>Rotacisme:</strong> canvia la <em>d</em> i la <em>l</em> entre vocals per una <em>r</em> suau (<em>vila</em> sona <em>"vira"</em>, <em>cada</em> sona <em>"cara"</em>).'
+        ],
+        lexic: [
+          { word: 'manco', equivalent: 'menys' },
+          { word: 'llet', equivalent: 'llit' },
+          { word: 'aguantar', equivalent: 'agafar' }
+        ],
+        example: '«Avui tinc manco temps per anar a passejar per la vira vella de l\'Alguer.»',
+        clues: 'Ús de l\'arcaisme "manco" (menys) i rotacisme ("vira" per vila).'
+      },
+      'nord-occidental': {
+        id: 'nord-occidental',
+        name: 'Català nord-occidental',
+        bloc: 'Bloc Occidental',
+        blocKey: 'occidental',
+        colorHex: '#0284c7',
+        badgeBg: 'bg-sky-100 text-sky-800 border-sky-200',
+        accentBorder: 'border-sky-300',
+        territory: 'Comarques de Lleida, les Terres de l\'Ebre, Andorra i la Franja de Ponent (Aragó).',
+        vocalisme: {
+          ae: 'Es pronuncien clarament i diferenciades: paret [a] i pera [e].',
+          ou: 'Es mantenen diferenciades: portar [o] i pujar [u].'
+        },
+        features: [
+          'La 1a persona del present acaba en <strong>-o</strong> (<em>jo cant<strong>o</strong></em>), com en central.',
+          'Verbs acabats en <em>-ir</em> fan servir l\'increment <strong>-ix-</strong> sense "e" (<em>jo serv<strong>ix</strong>o</em> en lloc de <em>serveixo</em>).',
+          'Pronuncia la <em>x</em> inicial de paraula amb una <em>i</em> davant (<em>"ixocolata"</em>, <em>"ixop"</em>).',
+          'Conserva els articles masculins tradicionals <strong>lo / los</strong> (<em>lo cotxe</em>, <em>los llibres</em>).'
+        ],
+        lexic: [
+          { word: 'xiquet / xiqueta', equivalent: 'noi / noia' },
+          { word: 'espill', equivalent: 'mirall' },
+          { word: 'corder', equivalent: 'xai' },
+          { word: 'panís', equivalent: 'blat de moro' },
+          { word: 'lo / los', equivalent: 'el / els' }
+        ],
+        example: '«Lo meu germà xicotet s\'ha mirat a l\'espill abans d\'anar a jugar a futbol.»',
+        clues: 'Article "lo" ("lo meu germà") i el substantiu "espill" (mirall).'
+      },
+      valencia: {
+        id: 'valencia',
+        name: 'Valencià',
+        bloc: 'Bloc Occidental',
+        blocKey: 'occidental',
+        colorHex: '#0d9488',
+        badgeBg: 'bg-teal-100 text-teal-800 border-teal-200',
+        accentBorder: 'border-teal-300',
+        territory: 'La major part del País Valencià (septentrional, central o apitxat, i meridional) i la comarca murciana d\'El Carxe.',
+        vocalisme: {
+          ae: 'Distingeix clarament la "a" i la "e" àtones.',
+          ou: 'Distingeix clarament la "o" i la "u" àtones.'
+        },
+        features: [
+          'La 1a persona del present d\'indicatiu acaba en <strong>-e</strong> (<em>jo cant<strong>e</strong></em>, <em>jo arribe</em>).',
+          'Verbs incoatius amb <strong>-isc</strong> (<em>jo serv<strong>isc</strong></em>).',
+          'Conserva tres graus de demostratius: <strong>este, eixe, aquell</strong>.',
+          'Pronuncia les <strong>-r finals</strong> de paraula (<em>canta<strong>r</strong></em>, <em>millo<strong>r</strong></em>).'
+        ],
+        lexic: [
+          { word: 'granera', equivalent: 'escombra' },
+          { word: 'bambolla', equivalent: 'bombolla' },
+          { word: 'xicon / xicona', equivalent: 'noi / noia' },
+          { word: 'bajoques', equivalent: 'mongetes tendres' },
+          { word: 'bes', equivalent: 'petó' }
+        ],
+        example: '«Quan arribe a casa, agafaré la granera per a netejar el menjador perquè tinc visita.»',
+        clues: '1a persona del present acabada en -e ("arribe") i lèxic propi ("granera" per escombra).'
+      }
+    };
+
+    /**
+     * Preguntes del joc "Detectius dels Dialectes" (basat en les activitats de 2n ESO)
+     */
+    const QUIZ_QUESTIONS = [
+      {
+        sentence: '«Aquest matí he agafat sa bicicleta i me n\'he anat cap a sa platja amb es meus amics.»',
+        options: ['Balear', 'Valencià', 'Català central', 'Nord-occidental'],
+        correct: 0,
+        explanation: 'És <strong>Balear</strong>! La pista definitiva és l\'ús de l\'<strong>article salat</strong> (<em>sa bicicleta, sa platja, es meus amics</em>).'
+      },
+      {
+        sentence: '«Quan arribe a casa, agafaré la granera per a netejar el menjador perquè tinc visita.»',
+        options: ['Català central', 'Valencià', 'Rossellonès', 'Alguerès'],
+        correct: 1,
+        explanation: 'És <strong>Valencià</strong>! Ho sabem per la 1a persona del present acabada en <strong>-e</strong> (<em>arribe</em>) i la paraula <em>granera</em> (escombra).'
+      },
+      {
+        sentence: '«Lo meu germà xicotet s\'ha mirat a l\'espill abans d\'anar a jugar a futbol.»',
+        options: ['Balear', 'Alguerès', 'Català nord-occidental', 'Rossellonès'],
+        correct: 2,
+        explanation: 'És <strong>Català nord-occidental</strong>! Combina l\'article <em>lo</em> (<em>lo meu germà</em>) amb el lèxic occidental <em>espill</em> (mirall).'
+      },
+      {
+        sentence: '«El mainatge juga amb el ca al jardí i ho sé pas si tornarà aviat.»',
+        options: ['Rossellonès', 'Valencià', 'Balear', 'Català central'],
+        correct: 0,
+        explanation: 'És <strong>Rossellonès</strong> (Catalunya del Nord)! Fa servir <em>mainatge</em> (nen), <em>ca</em> (gos) i la negació només amb <em>pas</em>.'
+      },
+      {
+        sentence: '«Si vols transformar la frase "Jo canto una cançó mentre escombro" al valencià, com diràs els verbs?»',
+        options: ['Jo cant / escomb', 'Jo cante / escombre', 'Jo canti / escombri', 'Jo canto / escombro'],
+        correct: 1,
+        explanation: 'En <strong>valencià</strong>, la 1a persona del present d\'indicatiu acaba en <strong>-e</strong>: <em>«Jo cant<strong>e</strong> una cançó mentre escombr<strong>e</strong>»</em>.'
+      },
+      {
+        sentence: '«Quin tret fonètic permet distingir el Bloc Oriental del Bloc Occidental?»',
+        options: [
+          'El Bloc Oriental confon les vocals àtones a/e en vocal neutra i o/u en [u]',
+          'El Bloc Occidental no pronuncia cap vocal final',
+          'El Bloc Oriental només es parla a les illes',
+          'El Bloc Occidental fa servir sempre l\'article salat'
+        ],
+        correct: 0,
+        explanation: 'Exacte! Al <strong>Bloc Oriental</strong> les vocals àtones <em>a/e</em> es neutralitzen en vocal neutra i <em>o/u</em> es confonen en [u], mentre que al <strong>Bloc Occidental</strong> es distingeixen totes.'
+      }
+    ];
+
+    // Estat de l'aplicació
+    let selectedDialectId = 'central';
+    let currentFilter = 'tots';
+    let showComarques = true;
+    let showCities = true;
+    let showSubdialects = true;
+    let showIsogloss = true;
+
+    // Estat de Zoom i Pan del mapa SVG
+    let mapScale = 1;
+    let mapTranslateX = 0;
+    let mapTranslateY = 0;
+    let isPanning = false;
+    let panStartX = 0;
+    let panStartY = 0;
+    let didDragMap = false;
+
+    // Estat del qüestionari
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    /**
+     * Mostra o amaga les línies de les comarques al mapa SVG
+     */
+    function toggleComarques() {
+      showComarques = !showComarques;
+      const underlay = document.getElementById('d3-comarques-underlay-layer');
+      const lines = document.getElementById('d3-comarques-lines-layer');
+      const btn = document.getElementById('btn-toggle-comarques');
+      if (underlay) underlay.style.opacity = showComarques ? '1' : '0';
+      if (lines) lines.style.opacity = showComarques ? '1' : '0';
+      if (btn) btn.classList.toggle('opacity-55', !showComarques);
+    }
+
+    /**
+     * Mostra o amaga les etiquetes de ciutats al mapa SVG
+     */
+    function toggleCities() {
+      showCities = !showCities;
+      const layer = document.getElementById('d3-cities-layer');
+      const btn = document.getElementById('btn-toggle-cities');
+      if (layer) {
+        layer.style.opacity = showCities ? '1' : '0';
+        layer.style.pointerEvents = showCities ? 'auto' : 'none';
+      }
+      if (btn) btn.classList.toggle('opacity-55', !showCities);
+    }
+
+    /**
+     * Mostra o amaga les xinxetes de subdialectes i parles locals
+     */
+    function toggleSubdialects() {
+      showSubdialects = !showSubdialects;
+      const layer = document.getElementById('d3-subdialects-layer');
+      const btn = document.getElementById('btn-toggle-subdialects');
+      if (layer) {
+        layer.style.opacity = showSubdialects ? '1' : '0';
+        layer.style.pointerEvents = showSubdialects ? 'auto' : 'none';
+      }
+      if (btn) btn.classList.toggle('opacity-55', !showSubdialects);
+    }
+
+    /**
+     * Mostra o amaga la línia isoglossa entre el Bloc Oriental i l'Occidental
+     */
+    function toggleIsogloss() {
+      showIsogloss = !showIsogloss;
+      const layer = document.getElementById('d3-isogloss-layer');
+      const btn = document.getElementById('btn-toggle-isogloss');
+      if (layer) layer.style.opacity = showIsogloss ? '1' : '0';
+      if (btn) btn.classList.toggle('opacity-55', !showIsogloss);
+    }
+
+    /**
+     * Filtra visualment els dialectes per Bloc Oriental o Occidental
+     */
+    function filterBloc(blocKey) {
+      currentFilter = blocKey;
+
+      document.querySelectorAll('.bloc-filter-btn').forEach(btn => {
+        btn.classList.remove('ring-2', 'ring-slate-900', 'shadow-md');
+      });
+      const activeBtn = document.getElementById(`filter-${blocKey}`);
+      if (activeBtn) activeBtn.classList.add('ring-2', 'ring-slate-900', 'shadow-md');
+
+      document.querySelectorAll('.dialect-region').forEach(region => {
+        const dId = region.getAttribute('data-dialect');
+        const data = DIALECTS_DATA[dId];
+        if (!data) return;
+        const shouldDim = blocKey !== 'tots' && data.blocKey !== blocKey;
+        region.classList.toggle('dimmed', shouldDim);
+      });
+
+      const banner = document.getElementById('bloc-banner');
+      if (!banner) return;
+
+      if (blocKey === 'tots') {
+        banner.classList.add('hidden');
+      } else if (blocKey === 'oriental') {
+        banner.className = 'rounded-2xl p-4 border shadow-sm transition-all bg-orange-50 border-orange-200 text-orange-950 animate-card';
+        banner.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="text-xl">☀️</span>
+            <div class="text-xs sm:text-sm">
+              <p class="font-bold text-orange-900">Bloc Oriental (Rossellonès, Central, Balear i Alguerès)</p>
+              <p class="mt-0.5 leading-relaxed">Es caracteritza per la <strong>neutralització vocàlica àtona</strong>: les vocals <em>a</em> i <em>e</em> àtones es confonen en una vocal neutra (en [a] a l'Alguer), i les vocals <em>o</em> i <em>u</em> àtones es confonen generalment en <strong>[u]</strong>.</p>
+            </div>
+          </div>
+        `;
+      } else if (blocKey === 'occidental') {
+        banner.className = 'rounded-2xl p-4 border shadow-sm transition-all bg-sky-50 border-sky-200 text-sky-950 animate-card';
+        banner.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="text-xl">🌊</span>
+            <div class="text-xs sm:text-sm">
+              <p class="font-bold text-sky-900">Bloc Occidental (Català Nord-occidental i Valencià)</p>
+              <p class="mt-0.5 leading-relaxed">Manté la <strong>distinció clara de totes les vocals àtones</strong>: pronuncia de manera diferenciada la <em>a</em> i la <em>e</em> (<em>paret</em> vs <em>pera</em>), així com la <em>o</em> i la <em>u</em> (<em>portar</em> vs <em>pujar</em>).</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    /**
+     * Renderitza la pregunta actual del repte "Detectius dels Dialectes"
+     */
+    function renderQuizQuestion() {
+      const container = document.getElementById('quiz-container');
+      const badge = document.getElementById('quiz-progress-badge');
+
+      if (quizIndex >= QUIZ_QUESTIONS.length) {
+        badge.textContent = 'Repte completat!';
+        const percentage = Math.round((quizScore / QUIZ_QUESTIONS.length) * 100);
+        container.innerHTML = `
+          <div class="text-center py-6 space-y-4">
+            <div class="text-5xl">${percentage >= 70 ? '🏆' : '🎯'}</div>
+            <h3 class="text-2xl font-extrabold text-slate-900">Has encertat ${quizScore} de ${QUIZ_QUESTIONS.length} preguntes!</h3>
+            <p class="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+              ${percentage >= 80
+                ? 'Excel·lent feina! Domines perfectament els trets distintius i el lèxic dels dialectes dels Països Catalans.'
+                : 'Bon intent! Pots tornar a explorar el mapa interactiu i el quadre resum per repassar les pistes de cada dialecte.'}
+            </p>
+            <div class="pt-3 flex flex-wrap justify-center gap-3">
+              <button onclick="restartQuiz()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 transition-all shadow-sm">
+                🔄 Torna a jugar
+              </button>
+              <button onclick="switchView('mapa')" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-800 font-semibold text-sm hover:bg-slate-200 transition-all">
+                🗺️ Torna al mapa
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      quizAnswered = false;
+      const q = QUIZ_QUESTIONS[quizIndex];
+      badge.textContent = `Pregunta ${quizIndex + 1} de ${QUIZ_QUESTIONS.length}`;
+
+      container.innerHTML = `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Analitza la frase i descobreix el dialecte:</p>
+          <p class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+            ${q.sentence}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="quiz-options">
+          ${q.options.map((opt, idx) => `
+            <button type="button" onclick="checkQuizAnswer(${idx})" id="quiz-opt-${idx}" class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-left font-semibold text-sm text-slate-800 transition-all flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0">
+                ${String.fromCharCode(65 + idx)}
+              </span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div id="quiz-feedback" class="hidden rounded-2xl p-4 text-sm"></div>
+      `;
+    }
+
+    /**
+     * Comprova la resposta de l'alumne i mostra la retroacció pedagògica
+     */
+    function checkQuizAnswer(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const q = QUIZ_QUESTIONS[quizIndex];
+      const isCorrect = selectedIdx === q.correct;
+      if (isCorrect) quizScore++;
+
+      // Acoloreix les opcions
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`quiz-opt-${idx}`);
+        btn.disabled = true;
+        if (idx === q.correct) {
+          btn.classList.remove('border-slate-200', 'bg-white');
+          btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-950');
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.remove('border-slate-200', 'bg-white');
+          btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-950');
+        } else {
+          btn.classList.add('opacity-50');
+        }
+      });
+
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.classList.remove('hidden');
+      feedback.className = isCorrect
+        ? 'rounded-2xl p-4 text-sm bg-emerald-50 border border-emerald-200 text-emerald-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-card'
+        : 'rounded-2xl p-4 text-sm bg-rose-50 border border-rose-200 text-rose-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-card';
+
+      feedback.innerHTML = `
+        <div>
+          <p class="font-bold mb-1">${isCorrect ? '✅ Molt bé!' : '❌ Revisa les pistes:'}</p>
+          <p class="leading-relaxed">${q.explanation}</p>
+        </div>
+        <button type="button" onclick="nextQuizQuestion()" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-xs sm:text-sm hover:bg-slate-800 transition-all shrink-0 self-end sm:self-center">
+          ${quizIndex + 1 < QUIZ_QUESTIONS.length ? 'Següent pregunta →' : 'Veure resultat 🏆'}
+        </button>
+      `;
+    }
+
+    function nextQuizQuestion() {
+      quizIndex++;
+      renderQuizQuestion();
+    }
+
+    function restartQuiz() {
+      quizIndex = 0;
+      quizScore = 0;
+      renderQuizQuestion();
+    }
+
+    /**
+     * Selecciona un dialecte, actualitza l'estat actiu al mapa i renderitza la fitxa explicativa
+     */
+    function selectDialect(dialectId, extraNote = null) {
+      const data = DIALECTS_DATA[dialectId];
+      if (!data) return;
+      selectedDialectId = dialectId;
+
+      // Actualitza la classe .active al mapa SVG
+      document.querySelectorAll('.dialect-region').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('data-dialect') === dialectId);
+      });
+
+      // Actualitza els botons ràpids sota el mapa
+      document.querySelectorAll('.quick-dialect-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-dialect') === dialectId;
+        btn.classList.toggle('ring-2', isSelected);
+        btn.classList.toggle('ring-slate-900', isSelected);
+        btn.classList.toggle('bg-slate-900', isSelected);
+        btn.classList.toggle('text-white', isSelected);
+        btn.classList.toggle('bg-slate-50', !isSelected);
+        btn.classList.toggle('text-slate-800', !isSelected);
+      });
+
+      // Renderitza la fitxa detallada de la dreta
+      const card = document.getElementById('dialect-detail-card');
+      card.classList.remove('animate-card');
+      void card.offsetWidth;
+      card.classList.add('animate-card');
+
+      const noteHtml = extraNote ? `
+        <div class="mb-4 rounded-2xl p-3.5 bg-amber-50 border border-amber-200 text-amber-950 text-xs sm:text-sm">
+          <div class="font-bold text-amber-900 flex items-center gap-1.5">
+            <span>📍</span> <span>${extraNote.title}</span>
+          </div>
+          <p class="mt-1 leading-relaxed">${extraNote.description}</p>
+        </div>
+      ` : '';
+
+      card.innerHTML = `
+        ${noteHtml}
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full border ${data.badgeBg}">
+              ${data.bloc}
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2 leading-tight">
+              ${data.name}
+            </h2>
+          </div>
+          <span class="w-5 h-5 rounded-full shrink-0 mt-1 border border-slate-300 shadow-inner" style="background-color: ${data.colorHex};"></span>
+        </div>
+
+        <p class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+          <strong class="text-slate-800">🗺️ Territori:</strong> ${data.territory}
+        </p>
+
+        <div class="mt-4 space-y-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Vocalisme àton (tret de bloc)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-bold text-slate-800 block">Vocals A / E àtones:</span>
+              <span class="text-slate-600">${data.vocalisme.ae}</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-bold text-slate-800 block">Vocals O / U àtones:</span>
+              <span class="text-slate-600">${data.vocalisme.ou}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Trets morfològics i fonètics</h3>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+            ${data.features.map(f => `<li class="flex items-start gap-2"><span class="text-indigo-500 font-bold">•</span><span>${f}</span></li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="mt-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Lèxic característic</h3>
+          <div class="flex flex-wrap gap-1.5">
+            ${data.lexic.map(item => `
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs border border-slate-200" title="Equivalent en altres dialectes: ${item.equivalent}">
+                <strong>${item.word}</strong>
+                <span class="text-slate-400 text-[11px]">(${item.equivalent})</span>
+              </span>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-2xl p-3.5 bg-slate-900 text-white text-xs sm:text-sm space-y-1.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">💬 Exemple real i pistes</div>
+          <p class="font-medium italic leading-relaxed">${data.example}</p>
+          <p class="text-slate-300 text-xs pt-1 border-t border-slate-700/80">
+            <strong>Pistes:</strong> ${data.clues}
+          </p>
+        </div>
+      `;
+    }
+
+    /**
+     * Mostra la nota d'un subdialecte o parla local en clicar la seva xinxeta
+     */
+    function showSubdialectNote(dialectId, title, description) {
+      selectDialect(dialectId, { title, description });
+    }
+
+    /**
+     * Mostra la informació d'una ciutat principal en fer-hi clic al mapa
+     */
+    function selectCity(dialectId, cityName, cityDesc) {
+      selectDialect(dialectId, { title: `Ciutat: ${cityName}`, description: cityDesc });
+    }
+
+    /**
+     * Genera els botons ràpids de selecció de dialectes sota el mapa
+     */
+    function renderQuickButtons() {
+      const container = document.getElementById('quick-dialect-buttons');
+      if (!container) return;
+      const order = ['rossellones', 'central', 'balear', 'algueres', 'nord-occidental', 'valencia'];
+      container.innerHTML = order.map(id => {
+        const d = DIALECTS_DATA[id];
+        return `
+          <button type="button" data-dialect="${id}" onclick="selectDialect('${id}')" class="quick-dialect-btn px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-semibold flex items-center gap-2 transition-all text-left">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${d.colorHex};"></span>
+            <span class="truncate">${d.name.split(' (')[0]}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Canvia entre les pestanyes principals: Mapa Interactiu, Quadre Resum i Detectius dels Dialectes
+     */
+    function switchView(viewName) {
+      ['mapa', 'taula', 'joc'].forEach(v => {
+        const section = document.getElementById(`view-${v}`);
+        const btn = document.getElementById(`tab-btn-${v}`);
+        const isActive = v === viewName;
+        if (section) section.classList.toggle('hidden', !isActive);
+        if (btn) {
+          btn.classList.toggle('bg-white', isActive);
+          btn.classList.toggle('text-slate-900', isActive);
+          btn.classList.toggle('shadow-sm', isActive);
+          btn.classList.toggle('text-slate-600', !isActive);
+        }
+      });
+      if (viewName === 'joc') {
+        renderQuizQuestion();
+      }
+    }
+
+    /**
+     * Controls de Zoom i desplaçament (Pan) del mapa SVG
+     * Converteix les coordenades de pantalla a l'espai del viewBox SVG (880x820)
+     * perquè el desplaçament funcioni amb precisió a qualsevol mida de finestra.
+     */
+    function getSvgScaleRatio() {
+      const svg = document.getElementById('catalan-countries-map');
+      if (!svg) return { rx: 1, ry: 1 };
+      const rect = svg.getBoundingClientRect();
+      if (!rect.width || !rect.height) return { rx: 1, ry: 1 };
+      return {
+        rx: 880 / rect.width,
+        ry: 820 / rect.height
+      };
+    }
+
+    function applyMapTransform() {
+      const group = document.getElementById('map-pan-zoom-group');
+      const indicator = document.getElementById('zoom-indicator');
+      // Limitem el desplaçament perquè el mapa mai quedi fora de vista en canviar la mida
+      const maxOffsetX = 460 * mapScale;
+      const maxOffsetY = 440 * mapScale;
+      mapTranslateX = Math.max(-maxOffsetX, Math.min(maxOffsetX, mapTranslateX));
+      mapTranslateY = Math.max(-maxOffsetY, Math.min(maxOffsetY, mapTranslateY));
+
+      if (group) {
+        group.setAttribute('transform', `translate(${mapTranslateX}, ${mapTranslateY}) scale(${mapScale})`);
+      }
+      if (indicator) {
+        indicator.textContent = `${Math.round(mapScale * 100)}%`;
+      }
+    }
+
+    function zoomMap(delta) {
+      const nextScale = Math.min(2.8, Math.max(0.85, +(mapScale + delta).toFixed(2)));
+      if (nextScale === mapScale) return;
+      const ratio = nextScale / mapScale;
+      const centerX = 440;
+      const centerY = 410;
+      mapTranslateX = centerX - (centerX - mapTranslateX) * ratio;
+      mapTranslateY = centerY - (centerY - mapTranslateY) * ratio;
+      mapScale = nextScale;
+      applyMapTransform();
+    }
+
+    function resetMapTransform() {
+      mapScale = 1;
+      mapTranslateX = 0;
+      mapTranslateY = 0;
+      applyMapTransform();
+    }
+
+    function initMapPanZoom() {
+      const viewport = document.getElementById('map-viewport');
+      if (!viewport) return;
+
+      let startClientX = 0;
+      let startClientY = 0;
+      let startTranslateX = 0;
+      let startTranslateY = 0;
+
+      viewport.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        isPanning = true;
+        didDragMap = false;
+        startClientX = e.clientX;
+        startClientY = e.clientY;
+        startTranslateX = mapTranslateX;
+        startTranslateY = mapTranslateY;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isPanning) return;
+        const deltaClientX = e.clientX - startClientX;
+        const deltaClientY = e.clientY - startClientY;
+        if (Math.abs(deltaClientX) > 4 || Math.abs(deltaClientY) > 4) {
+          didDragMap = true;
+        }
+        const { rx, ry } = getSvgScaleRatio();
+        mapTranslateX = startTranslateX + deltaClientX * rx;
+        mapTranslateY = startTranslateY + deltaClientY * ry;
+        applyMapTransform();
+      });
+
+      window.addEventListener('pointerup', () => {
+        isPanning = false;
+      });
+
+      window.addEventListener('pointercancel', () => {
+        isPanning = false;
+      });
+
+      // Ajustem la transformació de manera segura quan canvia la mida de la finestra o l'orientació
+      window.addEventListener('resize', () => {
+        applyMapTransform();
+      });
+    }
+
+    /**
+     * Construeix el mapa geogràfic real dels Països Catalans amb D3.js i TopoJSON oficial
+     */
+    async function initRealCartographyMap() {
+      const loadingBadge = document.getElementById('map-loading-badge');
+      const viewport = document.getElementById('map-viewport');
+      const tooltip = document.getElementById('map-tooltip');
+
+      // 1. Definim la projecció de Mercator centrada als Països Catalans
+      const projection = d3.geoMercator()
+        .center([1.75, 40.55])
+        .scale(4850)
+        .translate([405, 415]);
+
+      const pathGenerator = d3.geoPath().projection(projection);
+
+      // Dibuixem la quadrícula de coordenades geogràfiques (meridians i paral·lels)
+      const graticule = d3.geoGraticule().step([1, 1]);
+      const graticuleLayer = d3.select('#d3-graticule-layer');
+      graticuleLayer.append('path')
+        .datum(graticule())
+        .attr('d', pathGenerator)
+        .attr('fill', 'none')
+        .attr('stroke', '#7dd3fc')
+        .attr('stroke-width', 0.6)
+        .attr('stroke-dasharray', '3 3')
+        .attr('opacity', 0.55);
+
+      [39, 40, 41, 42].forEach(lat => {
+        const [, py] = projection([4.5, lat]);
+        if (py > 25 && py < 795) {
+          graticuleLayer.append('text')
+            .attr('x', 868).attr('y', py - 3)
+            .attr('text-anchor', 'end').attr('font-size', '8.5px').attr('font-weight', '600')
+            .attr('fill', '#0369a1').attr('opacity', 0.6)
+            .text(`${lat}° N`);
+        }
+      });
+
+      [0, 1, 2, 3, 4].forEach(lon => {
+        const [px] = projection([lon, 43.0]);
+        if (px > 30 && px < 840) {
+          graticuleLayer.append('text')
+            .attr('x', px).attr('y', 18)
+            .attr('text-anchor', 'middle').attr('font-size', '8.5px').attr('font-weight', '600')
+            .attr('fill', '#0369a1').attr('opacity', 0.6)
+            .text(lon === 0 ? '0°' : `${lon}° E`);
+        }
+      });
+
+      // 2. Carreguem geometria real de països/regions (Natural Earth / World Atlas + Espanya/França + Províncies + Comarques)
+      let worldFeatures = [];
+      let spainAdminFeatures = [];
+      let spainProvincesFeatures = [];
+      let franceAdminFeatures = [];
+      let italyAdminFeatures = [];
+      let comarquesFeatures = [];
+
+      try {
+        const [worldTopo, spainTopo, spainProvTopo, franceTopo, italyTopo, catComarquesGeo, valComarquesGeo] = await Promise.all([
+          d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-10m.json'),
+          d3.json('https://cdn.jsdelivr.net/npm/es-atlas@0.6.0/es/autonomous_regions.json').catch(() => null),
+          d3.json('https://cdn.jsdelivr.net/npm/es-atlas@0.6.0/es/provinces.json').catch(() => null),
+          d3.json('https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/departements/66-pyrenees-orientales/departement-66-pyrenees-orientales.geojson').catch(() => null),
+          d3.json('https://raw.githubusercontent.com/openpolis/geojson-italy/master/geojson/limits_IT_regions.geojson').catch(() => null),
+          d3.json('https://raw.githubusercontent.com/martgnz/bcn-geodata/master/comarques/comarques.geojson').catch(() => null),
+          d3.json('https://raw.githubusercontent.com/codeforgermany/click_that_hood/main/public/data/comunidad-valenciana.geojson').catch(() => null)
+        ]);
+
+        if (worldTopo) {
+          worldFeatures = topojson.feature(worldTopo, worldTopo.objects.countries).features;
+        }
+        if (spainTopo) {
+          const objKey = Object.keys(spainTopo.objects)[0];
+          spainAdminFeatures = topojson.feature(spainTopo, spainTopo.objects[objKey]).features;
+        }
+        if (spainProvTopo) {
+          const provKey = Object.keys(spainProvTopo.objects)[0];
+          spainProvincesFeatures = topojson.feature(spainProvTopo, spainProvTopo.objects[provKey]).features;
+        }
+        if (franceTopo) {
+          franceAdminFeatures = franceTopo.type === 'FeatureCollection' ? franceTopo.features : [franceTopo];
+        }
+        if (italyTopo) {
+          italyAdminFeatures = italyTopo.features || [];
+        }
+        if (catComarquesGeo?.features) {
+          comarquesFeatures = comarquesFeatures.concat(catComarquesGeo.features);
+        }
+        if (valComarquesGeo?.features) {
+          comarquesFeatures = comarquesFeatures.concat(valComarquesGeo.features);
+        }
+      } catch (err) {
+        console.warn('Error carregant alguna capa TopoJSON externa:', err);
+      }
+
+      // Dibuixem els països base (Espanya, França, Andorra) com a fons terrestre real
+      const neighborLayer = d3.select('#d3-neighbor-countries-layer');
+      if (worldFeatures.length > 0) {
+        neighborLayer.selectAll('path')
+          .data(worldFeatures)
+          .enter()
+          .append('path')
+          .attr('d', pathGenerator)
+          .attr('fill', '#e2e8f0')
+          .attr('stroke', '#64748b')
+          .attr('stroke-width', 1.5);
+      }
+
+      // Dibuixem les línies comarcals reals sota les capes dels dialectes
+      const comarquesUnderlay = d3.select('#d3-comarques-underlay-layer');
+      const comarquesLines = d3.select('#d3-comarques-lines-layer');
+      if (comarquesFeatures.length > 0) {
+        comarquesUnderlay.selectAll('path')
+          .data(comarquesFeatures)
+          .enter()
+          .append('path')
+          .attr('d', pathGenerator)
+          .attr('fill', '#f1f5f9')
+          .attr('stroke', '#64748b')
+          .attr('stroke-width', 1.0);
+
+        // Traçat nítid de les divisions comarcals visible sobre la capa semitransparent dels dialectes
+        comarquesLines.selectAll('path')
+          .data(comarquesFeatures)
+          .enter()
+          .append('path')
+          .attr('d', pathGenerator)
+          .attr('fill', 'none')
+          .attr('stroke', '#0f172a')
+          .attr('stroke-opacity', 0.45)
+          .attr('stroke-width', 0.9)
+          .attr('stroke-linejoin', 'round');
+      }
+
+      // Dibuixem les línies de províncies (Barcelona, Girona, Lleida, Tarragona, Castelló, València, Alacant, Osca, Saragossa, Terol, etc.)
+      const provincesLayer = d3.select('#d3-provinces-lines-layer');
+      if (spainProvincesFeatures.length > 0) {
+        provincesLayer.selectAll('path')
+          .data(spainProvincesFeatures)
+          .enter()
+          .append('path')
+          .attr('d', pathGenerator)
+          .attr('fill', 'none')
+          .attr('stroke', '#1e293b')
+          .attr('stroke-opacity', 0.58)
+          .attr('stroke-width', 1.25)
+          .attr('stroke-linejoin', 'round');
+      }
+
+      // Dibuixem contorns de comunitats autònomes / regions administratives (Aragó, Catalunya, País Valencià, Múrcia, Illes Balears)
+      const adminLayer = d3.select('#d3-admin-regions-layer');
+      if (spainAdminFeatures.length > 0) {
+        adminLayer.selectAll('path')
+          .data(spainAdminFeatures)
+          .enter()
+          .append('path')
+          .attr('d', pathGenerator)
+          .attr('fill', 'none')
+          .attr('stroke', '#0f172a')
+          .attr('stroke-opacity', 0.72)
+          .attr('stroke-width', 1.65)
+          .attr('stroke-linejoin', 'round');
+      }
+
+      // Dibuixem les fronteres estatals (Espanya, França, Andorra) ben marcades al damunt
+      const stateBordersLayer = d3.select('#d3-state-borders-layer');
+      if (worldFeatures.length > 0) {
+        stateBordersLayer.selectAll('path')
+          .data(worldFeatures)
+          .enter()
+          .append('path')
+          .attr('d', pathGenerator)
+          .attr('fill', 'none')
+          .attr('stroke', '#0f172a')
+          .attr('stroke-opacity', 0.9)
+          .attr('stroke-width', 2.2)
+          .attr('stroke-linejoin', 'round');
+      }
+
+      // 3. Polígons geogràfics en coordenades GPS reals (WGS84) per als 6 dialectes
+      // combinant les fronteres lingüístiques reals amb la costa real de Natural Earth
+      const DIALECT_GEOJSON = [
+        {
+          id: 'rossellones',
+          type: 'Feature',
+          geometry: {
+            type: 'Polygon',
+            coordinates: [[
+              [1.72, 42.49], [1.98, 42.63], [2.15, 42.68], [2.42, 42.73],
+              [2.65, 42.76], [2.88, 42.82], [3.04, 42.85], [3.05, 42.70],
+              [3.13, 42.51], [3.17, 42.43], [2.95, 42.44], [2.72, 42.34],
+              [2.46, 42.33], [2.25, 42.38], [1.95, 42.35], [1.72, 42.49]
+            ]]
+          }
+        },
+        {
+          id: 'central',
+          type: 'Feature',
+          geometry: {
+            type: 'Polygon',
+            coordinates: [[
+              [1.72, 42.49], [1.95, 42.35], [2.25, 42.38], [2.46, 42.33],
+              [2.72, 42.34], [2.95, 42.44], [3.17, 42.43], [3.32, 42.32],
+              [3.12, 42.18], [3.22, 41.96], [3.04, 41.78], [2.78, 41.66],
+              [2.22, 41.40], [1.96, 41.26], [1.62, 41.19], [1.24, 41.11],
+              [1.04, 41.05], [1.08, 41.25], [1.14, 41.48], [1.26, 41.72],
+              [1.38, 41.98], [1.54, 42.24], [1.72, 42.49]
+            ]]
+          }
+        },
+        {
+          id: 'nord-occidental',
+          type: 'Feature',
+          geometry: {
+            type: 'Polygon',
+            coordinates: [[
+              [0.65, 42.72], [0.88, 42.71], [1.02, 42.85], [1.38, 42.75],
+              [1.45, 42.65], [1.72, 42.65], [1.72, 42.49], [1.54, 42.24],
+              [1.38, 41.98], [1.26, 41.72], [1.14, 41.48], [1.08, 41.25],
+              [1.04, 41.05], [0.82, 40.96], [0.68, 40.78], [0.88, 40.72],
+              [0.68, 40.58], [0.46, 40.52], [0.22, 40.66], [-0.02, 40.74],
+              [0.18, 40.98], [0.08, 41.22], [0.28, 41.45], [0.34, 41.74],
+              [0.44, 42.02], [0.54, 42.36], [0.65, 42.72]
+            ]]
+          }
+        },
+        {
+          id: 'valencia',
+          type: 'Feature',
+          geometry: {
+            type: 'MultiPolygon',
+            coordinates: [
+              [[
+                [-0.02, 40.74], [0.22, 40.66], [0.46, 40.52], [0.32, 40.28],
+                [0.04, 40.02], [-0.18, 39.72], [-0.33, 39.46], [-0.24, 39.18],
+                [-0.04, 38.94], [0.22, 38.78], [0.14, 38.64], [-0.14, 38.52],
+                [-0.48, 38.34], [-0.62, 38.12], [-0.74, 38.08], [-0.88, 38.22],
+                [-0.78, 38.48], [-0.86, 38.74], [-0.66, 38.96], [-0.58, 39.24],
+                [-0.64, 39.56], [-0.46, 39.84], [-0.36, 40.14], [-0.22, 40.46],
+                [-0.02, 40.74]
+              ]],
+              // El Carxe (Múrcia)
+              [[
+                [-1.16, 38.42], [-0.98, 38.44], [-0.96, 38.28], [-1.14, 38.26], [-1.16, 38.42]
+              ]]
+            ]
+          }
+        },
+        {
+          id: 'balear',
+          type: 'Feature',
+          geometry: {
+            type: 'MultiPolygon',
+            coordinates: [
+              // Mallorca
+              [[
+                [2.35, 39.58], [2.72, 39.82], [3.14, 39.96], [3.08, 39.84],
+                [3.22, 39.78], [3.47, 39.71], [3.32, 39.46], [3.04, 39.27],
+                [2.86, 39.38], [2.66, 39.54], [2.46, 39.50], [2.35, 39.58]
+              ]],
+              // Menorca
+              [[
+                [3.80, 40.01], [4.08, 40.08], [4.28, 39.98], [4.32, 39.86],
+                [4.12, 39.87], [3.84, 39.92], [3.80, 40.01]
+              ]],
+              // Eivissa
+              [[
+                [1.22, 38.94], [1.38, 39.06], [1.58, 39.11], [1.62, 38.98],
+                [1.42, 38.88], [1.22, 38.94]
+              ]],
+              // Formentera
+              [[
+                [1.40, 38.73], [1.56, 38.71], [1.58, 38.66], [1.41, 38.68], [1.40, 38.73]
+              ]]
+            ]
+          }
+        }
+      ];
+
+      // Si s'han carregat les comunitats reals d'Espanya, utilitzem la seva geometria exacta per les Balears i Catalunya Nord
+      const balearsRealFeature = spainAdminFeatures.find(f =>
+        (f.properties?.name || f.properties?.NAME_1 || '').toLowerCase().includes('balear')
+      );
+      if (balearsRealFeature) {
+        const balearItem = DIALECT_GEOJSON.find(d => d.id === 'balear');
+        if (balearItem) balearItem.geometry = balearsRealFeature.geometry;
+      }
+
+      if (franceAdminFeatures.length > 0) {
+        const rossellonesItem = DIALECT_GEOJSON.find(d => d.id === 'rossellones');
+        if (rossellonesItem) rossellonesItem.geometry = franceAdminFeatures[0].geometry;
+      }
+
+      // Renderitzem les 5 regions continentals i balears al mapa D3
+      const dialectLayer = d3.select('#d3-dialect-territories-layer');
+      dialectLayer.selectAll('path.dialect-region')
+        .data(DIALECT_GEOJSON)
+        .enter()
+        .append('path')
+        .attr('id', d => `region-${d.id}`)
+        .attr('data-dialect', d => d.id)
+        .attr('class', 'dialect-region')
+        .attr('d', pathGenerator)
+        .attr('fill', d => DIALECTS_DATA[d.id].colorHex)
+        .attr('fill-opacity', 0.78)
+        .attr('stroke', '#ffffff')
+        .attr('stroke-width', 1.5)
+        .attr('stroke-linejoin', 'round');
+
+      // 4. Enclavaments occitans i castellanoparlants (Vall d'Aran, Fenolleda, Racó d'Ademús, interior valencià)
+      const ENCLAVES_GEOJSON = [
+        { name: "Vall d'Aran", coords: [[0.67, 42.85], [0.95, 42.84], [0.99, 42.68], [0.69, 42.69], [0.67, 42.85]] },
+        { name: 'Fenolleda', coords: [[2.35, 42.84], [2.68, 42.84], [2.66, 42.73], [2.33, 42.74], [2.35, 42.84]] },
+        { name: "Racó d'Ademús", coords: [[-1.42, 40.16], [-1.14, 40.16], [-1.14, 39.98], [-1.42, 39.98], [-1.42, 40.16]] },
+        {
+          name: 'Interior castellanoparlant',
+          coords: [
+            [-0.64, 40.22], [-0.36, 40.14], [-0.46, 39.84], [-0.64, 39.56],
+            [-0.58, 39.24], [-0.66, 38.96], [-0.86, 38.74], [-0.78, 38.48],
+            [-0.88, 38.22], [-1.05, 38.42], [-1.14, 38.82], [-1.46, 39.28],
+            [-1.34, 39.72], [-0.94, 39.94], [-0.64, 40.22]
+          ]
+        },
+        { name: 'Baix Segura', coords: [[-0.96, 38.18], [-0.74, 38.08], [-0.76, 37.86], [-0.98, 37.92], [-0.96, 38.18]] }
+      ];
+
+      const enclavesLayer = d3.select('#d3-enclaves-layer');
+      ENCLAVES_GEOJSON.forEach(enc => {
+        const feat = { type: 'Feature', geometry: { type: 'Polygon', coordinates: [enc.coords] } };
+        enclavesLayer.append('path')
+          .datum(feat)
+          .attr('d', pathGenerator)
+          .attr('fill', '#fde047')
+          .attr('stroke', '#ffffff')
+          .attr('stroke-width', 1.1);
+      });
+
+      // 5. Finestra cartogràfica separada a la dreta per a L'Alguer (Sardenya real amb projecció pròpia)
+      const alguerLayer = d3.select('#d3-alguer-inset-layer');
+      alguerLayer.selectAll('*').remove();
+
+      const alguerGroup = alguerLayer
+        .append('g')
+        .attr('id', 'region-algueres')
+        .attr('data-dialect', 'algueres')
+        .attr('class', 'dialect-region');
+
+      // Marc exterior destacat de la finestra de Sardenya
+      alguerGroup.append('rect')
+        .attr('x', 710).attr('y', 248).attr('width', 156).attr('height', 184)
+        .attr('rx', 14).attr('fill', '#f0f9ff').attr('stroke', '#0284c7').attr('stroke-width', 2)
+        .attr('filter', 'url(#landShadow)');
+
+      alguerGroup.append('rect')
+        .attr('x', 710).attr('y', 248).attr('width', 156).attr('height', 24)
+        .attr('rx', 12).attr('fill', '#0284c7');
+
+      const sardiniaProjection = d3.geoMercator()
+        .center([8.45, 40.55])
+        .scale(4600)
+        .translate([798, 354]);
+      const sardiniaPath = d3.geoPath().projection(sardiniaProjection);
+
+      const sardiniaFeature = italyAdminFeatures.find(f =>
+        (f.properties?.reg_name || f.properties?.NAME_1 || '').toLowerCase().includes('sard')
+      );
+
+      alguerGroup.append('clipPath')
+        .attr('id', 'sardinia-inset-clip')
+        .append('rect')
+        .attr('x', 712).attr('y', 272).attr('width', 152).attr('height', 158).attr('rx', 10);
+
+      const sardiniaClipped = alguerGroup.append('g').attr('clip-path', 'url(#sardinia-inset-clip)');
+
+      if (sardiniaFeature) {
+        sardiniaClipped.append('path')
+          .datum(sardiniaFeature)
+          .attr('d', sardiniaPath)
+          .attr('fill', '#e2e8f0')
+          .attr('stroke', '#64748b')
+          .attr('stroke-width', 1.3);
+      } else {
+        const sardiniaFallback = {
+          type: 'Feature',
+          geometry: {
+            type: 'Polygon',
+            coordinates: [[[8.18, 40.96], [9.15, 40.96], [9.15, 39.95], [8.36, 39.95], [8.31, 40.46], [8.14, 40.56], [8.22, 40.78], [8.18, 40.96]]]
+          }
+        };
+        sardiniaClipped.append('path')
+          .datum(sardiniaFallback)
+          .attr('d', sardiniaPath)
+          .attr('fill', '#e2e8f0')
+          .attr('stroke', '#64748b')
+          .attr('stroke-width', 1.3);
+      }
+
+      const alguerTerritory = {
+        type: 'Feature',
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[[8.14, 40.68], [8.42, 40.70], [8.48, 40.52], [8.35, 40.42], [8.24, 40.54], [8.14, 40.68]]]
+        }
+      };
+      sardiniaClipped.append('path')
+        .datum(alguerTerritory)
+        .attr('d', sardiniaPath)
+        .attr('fill', '#ec4899')
+        .attr('stroke', '#ffffff')
+        .attr('stroke-width', 1.6);
+
+      const [algX, algY] = sardiniaProjection([8.32, 40.56]);
+      alguerGroup.append('circle')
+        .attr('cx', algX).attr('cy', algY).attr('r', 4.2)
+        .attr('fill', '#ffffff').attr('stroke', '#831843').attr('stroke-width', 1.5);
+      alguerGroup.append('text')
+        .attr('x', 788).attr('y', 264).attr('text-anchor', 'middle')
+        .attr('font-size', '9.5px').attr('font-weight', '800').attr('fill', '#ffffff')
+        .text('SARDENYA (ITÀLIA)');
+      alguerGroup.append('text')
+        .attr('x', 754).attr('y', 376).attr('text-anchor', 'middle')
+        .attr('font-size', '12px').attr('font-weight', '800')
+        .attr('fill', '#be185d').attr('stroke', '#ffffff').attr('stroke-width', 2.5).attr('paint-order', 'stroke')
+        .text("L'Alguer");
+
+      // Línia discontínua entrant des de la vora dreta (Itàlia) fins a la finestra de Sardenya
+      alguerGroup.append('line')
+        .attr('x1', 880).attr('y1', 340).attr('x2', 866).attr('y2', 340)
+        .attr('stroke', '#db2777').attr('stroke-width', 2.4).attr('stroke-dasharray', '3 3');
+
+      // 6. Línia isoglossa Oriental / Occidental en coordenades GPS reals
+      const isoglossCoords = [[1.72, 42.49], [1.54, 42.24], [1.38, 41.98], [1.26, 41.72], [1.14, 41.48], [1.08, 41.25], [1.04, 41.05]];
+      const isoglossFeature = { type: 'Feature', geometry: { type: 'LineString', coordinates: isoglossCoords } };
+      d3.select('#d3-isogloss-layer')
+        .append('path')
+        .datum(isoglossFeature)
+        .attr('d', pathGenerator)
+        .attr('fill', 'none')
+        .attr('stroke', '#fef08a')
+        .attr('stroke-width', 3.4)
+        .attr('stroke-dasharray', '7 4')
+        .attr('stroke-linecap', 'round');
+
+      const [isoX, isoY] = projection([1.08, 41.02]);
+      const isoBadge = d3.select('#d3-isogloss-layer').append('g').attr('transform', `translate(${isoX + 10}, ${isoY - 4})`);
+      isoBadge.append('rect').attr('x', 0).attr('y', 0).attr('width', 164).attr('height', 21).attr('rx', 7)
+        .attr('fill', '#0f172a').attr('fill-opacity', 0.92).attr('stroke', '#fef08a').attr('stroke-width', 1);
+      isoBadge.append('text').attr('x', 82).attr('y', 14).attr('text-anchor', 'middle').attr('font-size', '9.5px').attr('font-weight', '700').attr('fill', '#fef08a')
+        .text('✂️ Frontera Oriental / Occidental');
+
+      // 7. Etiquetes dels dialectes i topònims posicionats per coordenades GPS reals
+      const labelsLayer = d3.select('#d3-labels-layer');
+      const DIALECT_LABELS = [
+        { text: 'ROSSELLONÈS', lon: 2.55, lat: 42.58, stroke: '#881337' },
+        { text: 'CENTRAL', lon: 2.15, lat: 41.82, stroke: '#7c2d12' },
+        { text: 'NORD-OCCIDENTAL', lon: 0.85, lat: 41.92, stroke: '#0c4a6e' },
+        { text: 'VALENCIÀ', lon: -0.45, lat: 39.15, stroke: '#134e4a' },
+        { text: 'BALEAR', lon: 2.95, lat: 39.62, stroke: '#78350f' }
+      ];
+
+      DIALECT_LABELS.forEach(lbl => {
+        const [lx, ly] = projection([lbl.lon, lbl.lat]);
+        labelsLayer.append('text')
+          .attr('x', lx).attr('y', ly)
+          .attr('text-anchor', 'middle').attr('font-size', '10.5px').attr('font-weight', '800')
+          .attr('fill', '#ffffff').attr('stroke', lbl.stroke).attr('stroke-width', 2.6).attr('paint-order', 'stroke')
+          .text(lbl.text);
+      });
+
+      const [seaX, seaY] = projection([2.15, 40.25]);
+      labelsLayer.append('text')
+        .attr('x', seaX).attr('y', seaY)
+        .attr('text-anchor', 'middle').attr('font-size', '13px').attr('font-weight', '800')
+        .attr('letter-spacing', '4px').attr('fill', '#0284c7').attr('opacity', 0.45)
+        .attr('transform', `rotate(-30 ${seaX} ${seaY})`)
+        .text('MAR MEDITERRÀNIA');
+
+      // 8. Ciutats principals posicionades amb coordenades GPS reals
+      const CITIES_GPS = [
+        { id: 'rossellones', name: 'Perpinyà', lon: 2.89, lat: 42.70, dx: 7, dy: 3, desc: 'Capital històrica del Rosselló i principal ciutat de la Catalunya del Nord.' },
+        { id: 'nord-occidental', name: 'Andorra', lon: 1.52, lat: 42.51, dx: -7, dy: -8, anchor: 'end', desc: 'Principat d\'Andorra, únic estat del món on el català és l\'única llengua oficial.' },
+        { id: 'central', name: 'Girona', lon: 2.82, lat: 41.98, dx: -7, dy: 3, anchor: 'end', desc: 'Ciutat del català central septentrional.' },
+        { id: 'central', name: 'Barcelona', lon: 2.17, lat: 41.38, dx: 8, dy: 4, bold: true, desc: 'Nucli urbà més poblat del català central.' },
+        { id: 'nord-occidental', name: 'Lleida', lon: 0.62, lat: 41.61, dx: 7, dy: 3, desc: 'Referent del català nord-occidental: articles lo/los, distinció clara de vocals àtones i lèxic com «espill» o «xiquet».' },
+        { id: 'central', name: 'Tarragona', lon: 1.24, lat: 41.11, dx: 7, dy: 6, desc: 'Zona meridional del català central, propera a la frontera amb el bloc occidental.' },
+        { id: 'nord-occidental', name: 'Tortosa', lon: 0.52, lat: 40.81, dx: -7, dy: 3, anchor: 'end', desc: 'Capital de les Terres de l\'Ebre, centre del subdialecte tortosí.' },
+        { id: 'valencia', name: 'Castelló', lon: -0.05, lat: 39.98, dx: 7, dy: 3, desc: 'Principal ciutat del valencià septentrional.' },
+        { id: 'valencia', name: 'València', lon: -0.37, lat: 39.47, dx: 8, dy: 3, bold: true, desc: 'Capital del País Valencià i centre del valencià central o apitxat.' },
+        { id: 'valencia', name: 'Alacant', lon: -0.49, lat: 38.34, dx: 7, dy: 4, desc: 'Principal ciutat del valencià meridional.' },
+        { id: 'balear', name: 'Palma', lon: 2.65, lat: 39.57, dx: 7, dy: 12, bold: true, desc: 'Capital de Mallorca i de les Illes Balears.' },
+        { id: 'balear', name: 'Maó', lon: 4.26, lat: 39.88, dx: 7, dy: 3, desc: 'Capital de Menorca, a l\'extrem oriental de l\'arxipèlag balear.' },
+        { id: 'balear', name: 'Eivissa', lon: 1.43, lat: 38.91, dx: 7, dy: 4, desc: 'Capital de l\'illa d\'Eivissa (illes Pitiüses).' }
+      ];
+
+      const citiesLayer = d3.select('#d3-cities-layer');
+      CITIES_GPS.forEach(c => {
+        const [cx, cy] = projection([c.lon, c.lat]);
+        const node = citiesLayer.append('g')
+          .attr('class', 'city-node')
+          .on('click', (event) => {
+            event.stopPropagation();
+            selectCity(c.id, c.name, c.desc);
+          });
+        node.append('circle')
+          .attr('cx', cx).attr('cy', cy).attr('r', c.bold ? 4 : 3.3)
+          .attr('fill', '#ffffff').attr('stroke', '#0f172a').attr('stroke-width', c.bold ? 1.8 : 1.5);
+        node.append('text')
+          .attr('x', cx + c.dx).attr('y', cy + c.dy)
+          .attr('text-anchor', c.anchor || 'start')
+          .attr('font-size', c.bold ? '10px' : '9px')
+          .attr('font-weight', c.bold ? '800' : '700')
+          .attr('fill', '#0f172a')
+          .text(c.name);
+      });
+
+      // 9. Xinxetes de subdialectes i parles locals posicionades amb GPS
+      const SUBDIALECTS_GPS = [
+        { id: 'central', label: '📌 Costa Brava', lon: 3.35, lat: 41.92, bg: '#fff7ed', stroke: '#ea580c', color: '#9a3412', title: 'Parlar salat de la Costa Brava', desc: 'A poblacions com Cadaqués, Begur o Tossa de Mar es conserva l\'article salat (es, sa) per l\'antic repoblament i el comerç marítim amb les Balears.' },
+        { id: 'nord-occidental', label: '📌 Tortosí', lon: 0.95, lat: 40.55, bg: '#f0f9ff', stroke: '#0284c7', color: '#075985', title: 'Català tortosí (Terres de l\'Ebre i Maestrat)', desc: 'Subdialecte de transició entre el nord-occidental i el valencià: comparteix lèxic amb el valencià però manté la 1a persona en -o (jo canto).' },
+        { id: 'valencia', label: '📌 Apitxat', lon: 0.15, lat: 39.42, bg: '#f0fdfa', stroke: '#0d9488', color: '#115e59', title: 'Valencià central o apitxat', desc: 'Es parla al voltant de València (l\'Horta, Camp de Túria, Ribera). Ensordeix les consonants sonores (casa sona com cassa) i conserva el passat simple (aní per vaig anar).' },
+        { id: 'balear', label: '📌 Menorquí', lon: 4.05, lat: 39.72, bg: '#fffbeb', stroke: '#d97706', color: '#92400e', title: 'Subdialecte Menorquí', desc: 'Varietat balear parlada a Menorca. Comparteix l\'article salat (es, sa) i té una entonació característica, a més de trets lèxics propis com «bòtil» o «al·lot».' },
+        { id: 'balear', label: '📌 Eivissenc', lon: 1.45, lat: 38.52, bg: '#fffbeb', stroke: '#d97706', color: '#92400e', title: 'Eivissenc i Formenterer (Pitiüses)', desc: 'Varietat balear parlada a Eivissa i Formentera, amb girs i vocabulari propi com «boix» (noi) o «fadrí» (jove).' }
+      ];
+
+      const subLayer = d3.select('#d3-subdialects-layer');
+      SUBDIALECTS_GPS.forEach(sub => {
+        const [sx, sy] = projection([sub.lon, sub.lat]);
+        const pin = subLayer.append('g')
+          .attr('class', 'subdialect-pin')
+          .attr('transform', `translate(${sx}, ${sy})`)
+          .on('click', (event) => {
+            event.stopPropagation();
+            showSubdialectNote(sub.id, sub.title, sub.desc);
+          });
+        pin.append('rect').attr('x', -36).attr('y', -8).attr('width', 72).attr('height', 16).attr('rx', 8)
+          .attr('fill', sub.bg).attr('stroke', sub.stroke).attr('stroke-width', 1.2);
+        pin.append('text').attr('x', 0).attr('y', 3).attr('text-anchor', 'middle').attr('font-size', '8px').attr('font-weight', '700').attr('fill', sub.color)
+          .text(sub.label);
+      });
+
+      // 10. Connectem els esdeveniments de clic i tooltip sobre totes les regions generades
+      document.querySelectorAll('.dialect-region').forEach(region => {
+        const dId = region.getAttribute('data-dialect');
+        const data = DIALECTS_DATA[dId];
+        if (!data) return;
+
+        region.addEventListener('click', (e) => {
+          if (didDragMap) return;
+          e.stopPropagation();
+          selectDialect(dId);
+        });
+
+        region.addEventListener('pointermove', (e) => {
+          if (!tooltip || isPanning) return;
+          const rect = viewport.getBoundingClientRect();
+          document.getElementById('tooltip-title').textContent = data.name;
+          document.getElementById('tooltip-bloc').textContent = data.bloc;
+          document.getElementById('tooltip-hint').textContent = 'Fes clic per veure\'n els trets i exemples';
+          tooltip.classList.remove('hidden');
+          const left = Math.min(rect.width - 250, Math.max(12, e.clientX - rect.left + 14));
+          const top = Math.min(rect.height - 90, Math.max(12, e.clientY - rect.top + 14));
+          tooltip.style.left = `${left}px`;
+          tooltip.style.top = `${top}px`;
+        });
+
+        region.addEventListener('pointerleave', () => {
+          if (tooltip) tooltip.classList.add('hidden');
+        });
+      });
+
+      // Ocultem l'indicador de càrrega un cop renderitzat el mapa
+      if (loadingBadge) loadingBadge.classList.add('hidden');
+      selectDialect(selectedDialectId);
+    }
+
+    // Inicialització en carregar la pàgina
+    window.addEventListener('DOMContentLoaded', async () => {
+      renderQuickButtons();
+      selectDialect('central');
+      initMapPanZoom();
+      await initRealCartographyMap();
+    });
+  </script>
+</body>
+</html>

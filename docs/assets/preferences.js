@@ -33,6 +33,16 @@
       link.href=new URL((language==='ca'?'':language+'/')+'glossari.html',siteRoot).href;
       link.textContent={ca:'Glossari',es:'Glosario',en:'Glossary'}[language]; link.dataset.glossaryLink=''; menu.append(link);
     }
+    if (menu && !Array.from(menu.querySelectorAll('a')).some(link => new URL(link.href).pathname.endsWith('/miscellania.html'))) {
+      const language = ['es', 'en'].includes(lang) ? lang : 'ca';
+      const link = document.createElement('a');
+      const path = (language === 'ca' ? '' : language + '/') + 'miscellania.html';
+      link.href = new URL(path, siteRoot).href;
+      link.textContent = {ca: 'Miscel·lània', es: 'Miscelánea', en: 'Miscellany'}[language];
+      const newsLink = Array.from(menu.querySelectorAll('a')).find(item => new URL(item.href).pathname.endsWith('/noticies.html'));
+      if (newsLink) newsLink.after(link);
+      else menu.append(link);
+    }
     const button = document.querySelector('[data-theme-toggle]');
     const refresh = () => {if (!button) return; const dark=root.dataset.theme==='dark';button.setAttribute('aria-pressed',String(dark));button.setAttribute('aria-label',labels[dark?1:0]);button.title=labels[dark?1:0];button.textContent=(dark?'☀ ':'☾ ')+labels[dark?3:2];};
     refresh();

@@ -1,0 +1,43 @@
+.miscellania-back {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  font-weight: 700;
+}
+.miscellania-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.25rem;
+  margin-top: 1.5rem;
+}
+.miscellania-actions a {
+  font-weight: 700;
+}
+a.miscellania-download {
+  display: inline-block;
+  border-radius: .65rem;
+  padding: .7rem 1rem;
+  background: #103b57;
+  color: #fff;
+  text-decoration: none;
+}
+a.miscellania-download:hover {
+  background: #1b557a;
+  color: #fff;
+  text-decoration: underline;
+}
+html[data-theme="dark"] a.miscellania-download {
+  background: #c4e7fc;
+  color: #103b57;
+}
+html[data-theme="dark"] a.miscellania-download:hover {
+  background: #e2f4ff;
+}
+.miscellania-app {
+  display: block;
+  width: 100%;
+  height: clamp(32rem, 80vh, 58rem);
+  border: 1px solid #8095a5;
+  border-radius: .75rem;
+  background: #fff;
+}
