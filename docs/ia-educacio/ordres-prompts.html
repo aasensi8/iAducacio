@@ -10,12 +10,18 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.top{position:static}.menu,#menu-toggle,.pagination,button{display:none!important}.layout{display:block;padding:0}main{box-shadow:none}.hero{grid-template-columns:1fr 150px}.card,.chart,.exercise{break-inside:avoid;box-shadow:none}.table-scroll{overflow:visible}table{min-width:0}.home-groups{display:block}.home-group{margin:15px 0}.page[hidden]{display:none!important}}
 html{scroll-padding-top:24px}aside.menu{top:24px;max-height:calc(100vh - 48px)}@media(max-width:760px){#menu-toggle{margin:12px 10px}aside.menu{top:auto;max-height:none}}</style>
 <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/subpages.css"><link rel="stylesheet" href="../assets/preferences.css"><style>
-.prompt-page{--prompt-ink:#712b36;--prompt-line:#ce9ca2;--prompt-tint:#fff6f5;--prompt-panel:#fff;--prompt-quiet:#55424a}
+.prompt-page{--prompt-orange:#c16a16;--prompt-ink:#82420c;--prompt-line:#e4b782;--prompt-tint:#fff0de;--prompt-panel:#fffaf4;--prompt-quiet:#68492f;--prompt-button:#82420c;--prompt-button-hover:#653209;--prompt-button-text:#fff}
+.prompt-page :is(a,.page-number){color:var(--prompt-ink)}
+.prompt-page :is(a:hover,a:focus-visible){text-decoration-thickness:2px}
+.prompt-page :focus-visible{outline-color:var(--prompt-orange)}
+.menu a[data-route="ordres-prompts"][aria-current="page"]{border-left-color:#f5ae62}
+
 .prompt-page h2{scroll-margin-block-start:18px}
 .prompt-page .hero{grid-template-columns:1fr;margin-bottom:20px}
 .prompt-options,.prompt-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .prompt-panel,.prompt-example,.prompt-map{border:1px solid var(--prompt-line);border-radius:16px;padding:clamp(15px,2.7vw,24px);background:var(--prompt-tint)}
-.prompt-map{margin:24px 0}
+.prompt-map{margin:24px 0;border-top:3px solid var(--prompt-orange)}
+.prompt-page :is(.prompt-map h2,.prompt-panel h3,.prompt-example h3){color:var(--prompt-ink)}
 .prompt-map h2,.prompt-example h3{margin:0 0 12px}
 .prompt-panel{background:var(--prompt-panel)}
 .prompt-panel p,.prompt-example p{margin:0 0 12px}
@@ -37,10 +43,18 @@ html{scroll-padding-top:24px}aside.menu{top:24px;max-height:calc(100vh - 48px)}@
 .prompt-alias{display:block;font-weight:450;font-size:.83em;color:var(--prompt-quiet);margin-top:4px}
 .prompt-example{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .prompt-example pre{width:100%;margin:0 0 14px;padding:13px;background:var(--prompt-panel);color:inherit;border:1px solid var(--prompt-line);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.93em;flex:1}
-.prompt-example button{font-size:.87em;padding:8px 13px}
+.prompt-example button{font-size:.87em;padding:8px 13px;background:var(--prompt-button);border-color:var(--prompt-button);color:var(--prompt-button-text)}
+.prompt-example button:hover{background:var(--prompt-button-hover);border-color:var(--prompt-button-hover)}
 .prompt-example .copy-state{font-size:.85em;margin-top:8px}
 .prompt-example .copy-state:empty{margin:0}
-html[data-theme=dark] .prompt-page{--prompt-ink:#ffc5c9;--prompt-line:#916b76;--prompt-tint:#35242f;--prompt-panel:#27212e;--prompt-quiet:#dfc5cf}
+html[data-theme=dark] .prompt-page{--prompt-orange:#f5ae62;--prompt-ink:#ffd09c;--prompt-line:#966a45;--prompt-tint:#38291d;--prompt-panel:#2d241d;--prompt-quiet:#e8c5a5;--prompt-button:#f5ae62;--prompt-button-hover:#ffd09c;--prompt-button-text:#302017}
+/* Keep the guide accents when the site's dark theme sets colors on all main panels, table cells and buttons. */
+html[data-theme=dark] main .prompt-page :is(.prompt-map,.prompt-example,.prompt-table th){background:var(--prompt-tint)!important;border-color:var(--prompt-line)!important}
+html[data-theme=dark] main .prompt-page :is(.prompt-panel,.prompt-example pre){background:var(--prompt-panel)!important;border-color:var(--prompt-line)!important}
+html[data-theme=dark] main .prompt-page .prompt-map{border-top-color:var(--prompt-orange)!important}
+html[data-theme=dark] main .prompt-page :is(a,.prompt-table th){color:var(--prompt-ink)!important}
+html[data-theme=dark] main .prompt-page .prompt-example button{background:var(--prompt-button)!important;border-color:var(--prompt-button)!important;color:var(--prompt-button-text)!important}
+html[data-theme=dark] main .prompt-page .prompt-example button:hover{background:var(--prompt-button-hover)!important;border-color:var(--prompt-button-hover)!important}
 @media(max-width:900px){.prompt-options,.prompt-examples{grid-template-columns:1fr}}
 @media(max-width:600px){.prompt-formula,.prompt-workflow{grid-template-columns:1fr}.prompt-formula li:not(:last-child)::after,.prompt-workflow li:not(:last-child)::after{top:100%;left:50%;transform:translateX(-50%)}.prompt-workflow li:not(:last-child)::after{content:"↓"}.prompt-table .prompt-order-column{width:38%}.prompt-table th[scope="row"]{padding-inline:5px}.prompt-table td,.prompt-table th{padding:9px 5px}}
 @media print{.prompt-example button{display:none}.prompt-table tr,.prompt-example{break-inside:avoid}}
