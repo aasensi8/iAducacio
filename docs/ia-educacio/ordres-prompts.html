@@ -10,8 +10,8 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.top{position:static}.menu,#menu-toggle,.pagination,button{display:none!important}.layout{display:block;padding:0}main{box-shadow:none}.hero{grid-template-columns:1fr 150px}.card,.chart,.exercise{break-inside:avoid;box-shadow:none}.table-scroll{overflow:visible}table{min-width:0}.home-groups{display:block}.home-group{margin:15px 0}.page[hidden]{display:none!important}}
 html{scroll-padding-top:24px}aside.menu{top:24px;max-height:calc(100vh - 48px)}@media(max-width:760px){#menu-toggle{margin:12px 10px}aside.menu{top:auto;max-height:none}}</style>
 <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/subpages.css"><link rel="stylesheet" href="../assets/preferences.css"><style>
-:root{--prompt-accent:#f8d47b;--prompt-accent-ink:#103b57}
-.prompt-page{--prompt-ink:var(--prompt-accent-ink);--prompt-line:#d8b558;--prompt-tint:#fff6dd;--prompt-panel:#fffdf7;--prompt-quiet:#425774;--prompt-button-hover:#f1c65d;--prompt-focus:#176495}
+:root{--prompt-accent:#fbe9ba;--prompt-accent-ink:#103b57}
+.prompt-page{--prompt-ink:var(--prompt-accent-ink);--prompt-line:#e4d6ad;--prompt-map-fill:#fdf4dd;--prompt-tint:#fef7e7;--prompt-panel:#fffdf7;--prompt-quiet:#425774;--prompt-button-hover:#fae3a9;--prompt-focus:#176495}
 .prompt-page :is(a,.page-number){color:var(--prompt-ink)}
 .prompt-page :is(a:hover,a:focus-visible){text-decoration-thickness:2px}
 .prompt-page :focus-visible{outline-color:var(--prompt-focus)}
@@ -21,7 +21,7 @@ html{scroll-padding-top:24px}aside.menu{top:24px;max-height:calc(100vh - 48px)}@
 .prompt-page .hero{grid-template-columns:1fr;margin-bottom:20px}
 .prompt-options,.prompt-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .prompt-panel,.prompt-example,.prompt-map{border:1px solid var(--prompt-line);border-radius:16px;padding:clamp(15px,2.7vw,24px);background:var(--prompt-tint)}
-.prompt-map{margin:24px 0;background:var(--prompt-accent)}
+.prompt-map{margin:24px 0;background:var(--prompt-map-fill)}
 .prompt-page :is(.prompt-map h2,.prompt-panel h3,.prompt-example h3){color:var(--prompt-ink)}
 .prompt-map h2,.prompt-example h3{margin:0 0 12px}
 .prompt-panel{background:var(--prompt-panel)}
@@ -48,7 +48,7 @@ html{scroll-padding-top:24px}aside.menu{top:24px;max-height:calc(100vh - 48px)}@
 .prompt-example button:hover{background:var(--prompt-button-hover);border-color:var(--prompt-button-hover)}
 .prompt-example .copy-state{font-size:.85em;margin-top:8px}
 .prompt-example .copy-state:empty{margin:0}
-html[data-theme=dark] .prompt-page{--prompt-ink:var(--prompt-accent);--prompt-line:#907445;--prompt-tint:#152d3e;--prompt-panel:#102535;--prompt-quiet:#d9e7f2;--prompt-button-hover:#ffe4a0;--prompt-focus:var(--prompt-accent)}
+html[data-theme=dark] .prompt-page{--prompt-ink:var(--prompt-accent);--prompt-line:#907445;--prompt-tint:#152d3e;--prompt-panel:#102535;--prompt-quiet:#d9e7f2;--prompt-button-hover:#fae3a9;--prompt-focus:var(--prompt-accent)}
 /* Keep the guide accents when the site's dark theme sets colors on all main panels, table cells and buttons. */
 html[data-theme=dark] main .prompt-page :is(.prompt-map,.prompt-example,.prompt-table th){background:var(--prompt-tint)!important;border-color:var(--prompt-line)!important}
 html[data-theme=dark] main .prompt-page :is(.prompt-panel,.prompt-example pre){background:var(--prompt-panel)!important;border-color:var(--prompt-line)!important}
