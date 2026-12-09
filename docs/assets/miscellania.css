@@ -41,3 +41,59 @@ html[data-theme="dark"] a.miscellania-download:hover {
   border-radius: .75rem;
   background: #fff;
 }
+
+.miscellania-comparison h2,
+.miscellania-classroom h2 {
+  margin-bottom: .5rem;
+}
+.miscellania-comparison > p,
+.miscellania-classroom > p {
+  max-width: 76ch;
+}
+.miscellania-comparison-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+.miscellania-comparison-grid figure {
+  min-width: 0;
+  margin: 0;
+}
+.miscellania-comparison-grid figcaption {
+  margin-bottom: .5rem;
+  font-weight: 700;
+}
+.miscellania-comparison-grid img,
+.miscellania-comparison-grid iframe {
+  display: block;
+  width: 100%;
+  border-radius: .75rem;
+  background: #101b25;
+}
+.miscellania-comparison-grid img {
+  height: auto;
+}
+.miscellania-comparison-grid iframe {
+  height: clamp(29rem, 75vh, 42rem);
+  border: 0;
+}
+.miscellania-comparison-grid figure > p {
+  margin: .6rem 0 0;
+  font-size: .9rem;
+}
+.miscellania-classroom {
+  margin-top: 2.5rem;
+}
+.miscellania-classroom-prompt {
+  border-inline-start: .25rem solid #edb546;
+  padding-inline-start: 1rem;
+}
+@media (min-width: 850px) {
+  .miscellania-comparison-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .miscellania-comparison-grid iframe {
+    height: auto;
+    aspect-ratio: 3 / 4;
+  }
+}
