@@ -1,0 +1,60 @@
+.quadern-guia { max-width: 62rem; }
+.quadern-guia .hero { grid-template-columns: minmax(0, 1fr) clamp(65px, 12vw, 125px); }
+.quadern-guia .hero-art { justify-self: center; height: auto; }
+.quadern-guia .hero h1 { font-size: clamp(2rem, 4vw, 3.4rem); }
+.quadern-passos { list-style: none; padding: 0; counter-reset: quadern-step; }
+.quadern-passos > li {
+  counter-increment: quadern-step;
+  margin: 0 0 1.15rem;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.quadern-passos h3 { display: flex; align-items: center; gap: .75rem; }
+.quadern-passos h3::before {
+  content: counter(quadern-step);
+  flex: 0 0 1.85rem;
+  line-height: 1.85rem;
+  border-radius: 50%;
+  font-size: .9rem;
+  text-align: center;
+  background: #185b84;
+  color: #fff;
+}
+.quadern-passos figure { margin: 0; }
+.quadern-passos figure + figure { margin-top: 1rem; }
+.quadern-passos figure a { display: block; width: fit-content; max-width: 100%; cursor: zoom-in; }
+.quadern-passos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #aebfcc;
+  border-radius: .65rem;
+}
+.quadern-passos .quadern-compacta { max-width: 27rem; }
+.quadern-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.quadern-modes p { margin: 0 0 .75rem; }
+.quadern-guia blockquote {
+  margin: 1rem 0 0;
+  padding: .8rem 1rem;
+  border-left: 4px solid var(--blue);
+  background: var(--light);
+  border-radius: 0 .5rem .5rem 0;
+}
+.quadern-comparticio {
+  padding: 1.15rem 1.35rem;
+  margin: 1.75rem 0;
+  border: 1px solid #dcaaa4;
+  border-left: 5px solid #a82d36;
+  border-radius: .8rem;
+  background: #fff1ed;
+  color: #42202a;
+}
+.quadern-comparticio h2, .quadern-comparticio p:last-child { margin: 0; }
+[data-theme=dark] .quadern-comparticio { background: #41252b; color: #ffe9e5; border-color: #d08689; }
+[data-theme=dark] .quadern-guia blockquote { background: #193c53; }
+@media (max-width: 620px) {
+  .quadern-modes { grid-template-columns: 1fr; }
+  .quadern-guia .hero { grid-template-columns: 1fr; }
+  .quadern-guia .hero-art { display: none; }
+}
