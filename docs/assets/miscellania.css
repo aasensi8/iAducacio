@@ -115,3 +115,24 @@ html[data-theme="dark"] a.miscellania-download:hover {
   font-size: 1.25rem;
   line-height: 1.3;
 }
+
+.miscellania-design-guide {
+  margin-bottom: 2.5rem;
+}
+.miscellania-design-guide ol {
+  padding-inline-start: 1.5rem;
+}
+.miscellania-design-guide li {
+  margin-block: 0.9rem;
+  padding-inline-start: 0.25rem;
+}
+.miscellania-design-guide li p {
+  margin: 0.25rem 0 0;
+}
+.miscellania-design-guide summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.miscellania-design-guide blockquote {
+  margin-inline: 0;
+}

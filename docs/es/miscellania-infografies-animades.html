@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="ca" href="https://aasensi8.github.io/iAducacio/miscellania-infografies-animades.html">
 <link rel="alternate" hreflang="es" href="https://aasensi8.github.io/iAducacio/es/miscellania-infografies-animades.html">
 <link rel="alternate" hreflang="en" href="https://aasensi8.github.io/iAducacio/en/miscellania-infografies-animades.html">
-  <link rel="stylesheet" href="../assets/miscellania.css?v=20261209-pop-ups">
+  <link rel="stylesheet" href="../assets/miscellania.css?v=20261209-guia-infografies">
 </head>
 <body>
 <nav class="site-nav" aria-label="Secciones de iAducació"><a class="site-brand" href="index.html"><img src="../assets/iaducacio.webp" alt="Logotipo oficial de iAducació">iAducació</a><div class="site-links"><a href="index.html">Inicio</a><a href="ia-general/index.html">IA general</a><a href="comprendre-ia/index.html">Comprender la IA</a><a href="ia-educacio/index.html">IA y educación</a><a href="fonts.html">Fuentes</a><a href="noticies.html">Noticias y novedades</a><a href="miscellania.html" aria-current="true">Miscelánea</a></div><form class="site-search" role="search" action="cerca.html" method="get"><label class="search-sr" for="site-query">Buscar en la web</label><input id="site-query" name="q" type="search" placeholder="Buscar en la web…" required maxlength="150"><button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2"/></svg></button></form><div class="site-controls"><div class="site-languages" role="group" aria-label="Idioma"><a data-language="ca" href="../miscellania-infografies-animades.html" lang="ca" hreflang="ca">CA</a><a data-language="es" href="miscellania-infografies-animades.html" lang="es" hreflang="es" aria-current="page">ES</a><a data-language="en" href="../en/miscellania-infografies-animades.html" lang="en" hreflang="en">EN</a></div><button type="button" data-theme-toggle aria-label="Activar el modo oscuro" aria-pressed="false">☾ Oscuro</button></div></nav>
@@ -26,6 +26,34 @@
   <section class="miscellania-classroom" aria-labelledby="gasos-aula">
     <h2 id="gasos-aula">Cómo lo uso en el aula</h2>
     <p>Utilizo esta estrategia para evitar que el alumnado se pierda navegando por la web. Con la imagen y el simulador en la misma página, les pido que hagan una predicción a partir de la imagen y la comprueben con la animación, sin cambiar de pestaña.</p>
+  </section>
+  <section class="miscellania-comparison miscellania-design-guide" aria-labelledby="com-dissenyo-infografies">
+    <h2 id="com-dissenyo-infografies">Cómo diseño una infografía animada</h2>
+    <p>Primero diseño la imagen fija. Una vez definidos el contenido y la composición, decido qué partes quiero animar o dónde conviene añadir ventanas emergentes. Sigo estos pasos.</p>
+    <ol>
+      <li><strong>Defino el objetivo y los criterios</strong>
+        <p>Antes de generar nada, escribo qué debería poder explicar el alumnado después de usar el recurso. Concreto el nivel, la pregunta que guiará la actividad, la información imprescindible y las fuentes con las que la comprobaré. Hago un boceto de la distribución y marco qué debe quedar fijo, qué debe cambiar con el tiempo y qué se puede mostrar al pulsar un elemento.</p>
+      </li>
+      <li><strong>Diseño y reviso la imagen base</strong>
+        <p>Preparo la imagen con los títulos, esquemas y etiquetas definitivos. Si utilizo IA para generarla, le doy el texto que debe aparecer y el orden de lectura. Antes de continuar, compruebo que los datos, fórmulas y dibujos sean correctos y que la imagen se lea bien al tamaño en el que se mostrará.</p>
+      </li>
+      <li><strong>Doy instrucciones concretas para la versión interactiva</strong>
+        <p>Adjunto la imagen como referencia y especifico qué debe conservarse y qué debe añadirse. Para una animación, describo el elemento que se mueve, la variable que cambia, la que se mantiene constante y los controles necesarios. Para las ventanas emergentes, indico qué elementos las abren, qué contenido muestra cada una y cómo se cierran. Pido que el resultado se adapte al ordenador y al móvil.</p>
+      </li>
+      <li><strong>Pruebo el recurso y hago los ajustes</strong>
+        <p>Abro el HTML en el navegador. Pruebo los controles y las ventanas emergentes con el ratón y el teclado, y compruebo que los textos se lean en el móvil. También reviso qué comunica cada movimiento. Si se mueve el pistón, por ejemplo, la gráfica debe mostrar el cambio correspondiente. Si detecto un problema, pido una corrección concreta y vuelvo a probar el recurso.</p>
+      </li>
+      <li><strong>Reviso y valido antes de compartir · Human in the loop</strong>
+        <p>El criterio docente guía el encargo desde el principio hasta la versión final. Contrasto el contenido con las fuentes, compruebo que las interacciones ayuden a responder a la pregunta inicial y decido si el recurso está listo para el aula.</p>
+      </li>
+    </ol>
+    <details>
+      <summary>Dos ejemplos de instrucciones para dar a la IA</summary>
+      <h3>Animación de los gases ideales</h3>
+      <blockquote class="miscellania-classroom-prompt"><p>Toma la imagen adjunta como referencia visual y conserva los nombres y las unidades de las magnitudes. Para la ley de Boyle, anima el pistón a temperatura constante y sincroniza el volumen, la presión y el punto de la gráfica. Añade controles para pausar y reanudar la animación y ajustar su velocidad.</p></blockquote>
+      <h3>Ventanas emergentes sobre separación de mezclas</h3>
+      <blockquote class="miscellania-classroom-prompt"><p>Mantén la clasificación de la imagen adjunta. Haz que cada técnica pueda seleccionarse con el ratón o el teclado. Al abrirla, muestra una animación breve, la propiedad física que permite la separación y un ejemplo cotidiano. Incluye un botón para cerrar la ventana y permite cerrarla con la tecla Esc.</p></blockquote>
+    </details>
   </section>
   <section class="miscellania-comparison" aria-labelledby="gasos-comparacio">
     <h2 id="gasos-comparacio">Los gases ideales en dos formatos</h2>

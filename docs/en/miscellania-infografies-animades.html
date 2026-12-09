@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="ca" href="https://aasensi8.github.io/iAducacio/miscellania-infografies-animades.html">
 <link rel="alternate" hreflang="es" href="https://aasensi8.github.io/iAducacio/es/miscellania-infografies-animades.html">
 <link rel="alternate" hreflang="en" href="https://aasensi8.github.io/iAducacio/en/miscellania-infografies-animades.html">
-  <link rel="stylesheet" href="../assets/miscellania.css?v=20261209-pop-ups">
+  <link rel="stylesheet" href="../assets/miscellania.css?v=20261209-guia-infografies">
 </head>
 <body>
 <nav class="site-nav" aria-label="iAducació sections"><a class="site-brand" href="index.html"><img src="../assets/iaducacio.webp" alt="Official iAducació logo">iAducació</a><div class="site-links"><a href="index.html">Home</a><a href="ia-general/index.html">AI basics</a><a href="comprendre-ia/index.html">Understanding AI</a><a href="ia-educacio/index.html">AI in education</a><a href="fonts.html">Sources</a><a href="noticies.html">News and updates</a><a href="miscellania.html" aria-current="true">Miscellany</a></div><form class="site-search" role="search" action="cerca.html" method="get"><label class="search-sr" for="site-query">Search this site</label><input id="site-query" name="q" type="search" placeholder="Search this site…" required maxlength="150"><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2"/></svg></button></form><div class="site-controls"><div class="site-languages" role="group" aria-label="Language"><a data-language="ca" href="../miscellania-infografies-animades.html" lang="ca" hreflang="ca">CA</a><a data-language="es" href="../es/miscellania-infografies-animades.html" lang="es" hreflang="es">ES</a><a data-language="en" href="miscellania-infografies-animades.html" lang="en" hreflang="en" aria-current="page">EN</a></div><button type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">☾ Dark</button></div></nav>
@@ -26,6 +26,34 @@
   <section class="miscellania-classroom" aria-labelledby="gasos-aula">
     <h2 id="gasos-aula">How I use it in class</h2>
     <p>I use this approach to help students stay focused without getting lost as they navigate the web. With the image and simulation on the same page, I ask them to make a prediction from the image and test it with the animation, all in one tab.</p>
+  </section>
+  <section class="miscellania-comparison miscellania-design-guide" aria-labelledby="com-dissenyo-infografies">
+    <h2 id="com-dissenyo-infografies">How I design an animated infographic</h2>
+    <p>I design the still image first. Once the content and layout are in place, I decide what to animate and where pop-ups would help. I follow these steps.</p>
+    <ol>
+      <li><strong>Set the learning goal and criteria</strong>
+        <p>Before generating anything, I write down what students should be able to explain after using the resource. I specify their level, the question that will guide the activity, the essential content and the sources I’ll check it against. I sketch the layout and mark what should stay fixed, what should change over time and what students can reveal by selecting an item.</p>
+      </li>
+      <li><strong>Design and check the still image</strong>
+        <p>I prepare the image with the final headings, diagrams and labels. If I use AI to generate it, I supply the exact wording and reading order. Before moving on, I check the data, formulas and diagrams for accuracy and make sure the image is legible at its intended display size.</p>
+      </li>
+      <li><strong>Write specific instructions for the interactive version</strong>
+        <p>I attach the image as a reference and specify what to keep and what to add. For an animation, I describe what moves, which variable changes, which stays constant and which controls students need. For pop-ups, I specify what opens each window, what it shows and how it closes. I ask for a layout that works on desktop and mobile.</p>
+      </li>
+      <li><strong>Test the resource and revise it</strong>
+        <p>I open the HTML in a browser. I try the controls and pop-ups with a mouse and keyboard and check that the text is readable on a phone. I also check what each movement communicates. If the piston moves, for example, the graph should show the corresponding change. When I find a problem, I ask for a specific fix and test the resource again.</p>
+      </li>
+      <li><strong>Review and approve before sharing · Human in the loop</strong>
+        <p>Teacher judgment guides the work from the initial brief to the final version. I check the content against the sources, see whether the interactions help students answer the guiding question, and decide whether the resource is ready for class.</p>
+      </li>
+    </ol>
+    <details>
+      <summary>Two sample prompts to give the AI</summary>
+      <h3>Ideal gas animation</h3>
+      <blockquote class="miscellania-classroom-prompt"><p>Use the attached image as a visual reference and keep the names and units of the quantities. For Boyle’s law, animate the piston at constant temperature and keep the volume, pressure and moving point on the graph in sync. Add controls to pause and resume the animation and adjust its speed.</p></blockquote>
+      <h3>Pop-ups for mixture separation</h3>
+      <blockquote class="miscellania-classroom-prompt"><p>Keep the classification from the attached image. Make each technique selectable with a mouse or keyboard. When it opens, show a short animation, the physical property that makes the separation possible and an everyday example. Add a close button and let users close the pop-up with the Esc key.</p></blockquote>
+    </details>
   </section>
   <section class="miscellania-comparison" aria-labelledby="gasos-comparacio">
     <h2 id="gasos-comparacio">Ideal gases in two formats</h2>
