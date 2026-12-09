@@ -58,3 +58,18 @@
   .quadern-guia .hero { grid-template-columns: 1fr; }
   .quadern-guia .hero-art { display: none; }
 }
+
+.quadern-pas-illustrat {
+  display: grid;
+  align-items: start;
+  gap: 1rem;
+}
+.quadern-pas-illustrat p { margin: 0; }
+.quadern-pas-illustrat figure { max-width: 18rem; }
+.quadern-pas-illustrat + figure { margin-top: 1rem; }
+@media (min-width: 850px) {
+  .quadern-pas-illustrat {
+    grid-template-columns: minmax(0, 1fr) min(34%, 18rem);
+    gap: 1.5rem;
+  }
+}
