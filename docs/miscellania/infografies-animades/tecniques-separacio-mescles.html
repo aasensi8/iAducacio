@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tècniques de Separació de Mescles — Infografia 3D Interactiva (2n d'ESO)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tipografia Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <script>
+        if (new URLSearchParams(location.search).get('vista') === 'compacta') {
+            document.documentElement.classList.add('mescles-compacte');
+        }
+    </script>
+    <style>
+        :root {
+            --teal-primary: #3b8ea5;
+            --teal-dark: #256477;
+            --teal-light: #e6f3f6;
+            --coral-primary: #e07a52;
+            --coral-dark: #b8532d;
+            --coral-light: #fdf0ea;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #dce8f0;
+            background-image: 
+                radial-gradient(at 15% 15%, rgba(255, 255, 255, 0.85) 0px, transparent 50%),
+                radial-gradient(at 85% 20%, rgba(186, 224, 238, 0.55) 0px, transparent 55%),
+                radial-gradient(at 50% 85%, rgba(244, 211, 194, 0.4) 0px, transparent 60%),
+                linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+            min-height: 100vh;
+            margin: 0;
+            color: #1e293b;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        /* Contenidor principal estil cartell editorial 3D */
+        .poster-frame {
+            background: linear-gradient(180deg, rgba(252, 254, 255, 0.96) 0%, rgba(243, 248, 252, 0.97) 100%);
+            box-shadow: 
+                0 25px 60px -15px rgba(15, 23, 42, 0.22),
+                0 0 0 1px rgba(255, 255, 255, 0.9) inset,
+                0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        /* Capçalera estil pancarta 3D amb plecs de cinta */
+        .ribbon-banner {
+            background: linear-gradient(180deg, #ffffff 0%, #f1f6fa 100%);
+            box-shadow: 
+                0 12px 28px -8px rgba(15, 41, 66, 0.16),
+                0 2px 4px rgba(15, 41, 66, 0.06),
+                0 1px 0 #ffffff inset;
+            border: 1.5px solid #cbd9e6;
+            position: relative;
+        }
+
+        .ribbon-fold-left, .ribbon-fold-right {
+            position: absolute;
+            top: 14px;
+            width: 32px;
+            height: calc(100% - 10px);
+            background: linear-gradient(180deg, #cbd8e4 0%, #aebfd0 100%);
+            z-index: -1;
+            border-radius: 6px;
+        }
+        .ribbon-fold-left {
+            left: -14px;
+            transform: skewY(8deg);
+            box-shadow: -4px 6px 12px rgba(15, 23, 42, 0.12);
+        }
+        .ribbon-fold-right {
+            right: -14px;
+            transform: skewY(-8deg);
+            box-shadow: 4px 6px 12px rgba(15, 23, 42, 0.12);
+        }
+
+        /* Capçaleres de columna amb relleu 3D */
+        .header-3d-teal {
+            background: linear-gradient(180deg, #479fb7 0%, #327f96 55%, #27687c 100%);
+            box-shadow: 
+                0 10px 20px -6px rgba(39, 104, 124, 0.45),
+                0 1px 0 rgba(255, 255, 255, 0.35) inset,
+                0 -2px 0 rgba(17, 52, 63, 0.35) inset;
+            border: 1px solid #2b7186;
+        }
+
+        .header-3d-coral {
+            background: linear-gradient(180deg, #eb8a63 0%, #d96c43 55%, #bf5630 100%);
+            box-shadow: 
+                0 10px 20px -6px rgba(191, 86, 48, 0.45),
+                0 1px 0 rgba(255, 255, 255, 0.38) inset,
+                0 -2px 0 rgba(114, 44, 19, 0.35) inset;
+            border: 1px solid #c45b34;
+        }
+
+        /* Targetes 3D tàctils de cada tècnica */
+        .method-card-3d {
+            background: linear-gradient(145deg, #ffffff 0%, #f6fafd 100%);
+            border: 1px solid rgba(203, 213, 225, 0.85);
+            box-shadow: 
+                0 8px 18px -6px rgba(15, 23, 42, 0.1),
+                0 2px 4px -1px rgba(15, 23, 42, 0.05),
+                0 1.5px 0 #ffffff inset;
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .method-card-3d:hover {
+            transform: translateY(-4px) scale(1.015);
+            box-shadow: 
+                0 18px 32px -10px rgba(15, 23, 42, 0.18),
+                0 4px 10px -2px rgba(15, 23, 42, 0.08),
+                0 1.5px 0 #ffffff inset;
+        }
+
+        .method-card-3d:active {
+            transform: translateY(-1px) scale(0.992);
+        }
+
+        /* Pedestal d'il·lustració d'estudi 3D */
+        .studio-pedestal {
+            background: radial-gradient(circle at 50% 30%, #ffffff 0%, #edf4f9 72%, #dde8f0 100%);
+            box-shadow: 
+                inset 0 2px 6px rgba(15, 23, 42, 0.06),
+                0 2px 5px rgba(255, 255, 255, 0.9);
+        }
+
+        /* Píndoles de títol amb volum 3D */
+        .pill-3d-teal {
+            background: linear-gradient(180deg, #4399b1 0%, #2d798f 100%);
+            box-shadow: 
+                0 4px 10px -2px rgba(45, 121, 143, 0.45),
+                0 1px 0 rgba(255, 255, 255, 0.35) inset;
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+        }
+
+        .pill-3d-coral {
+            background: linear-gradient(180deg, #e8845d 0%, #cc6139 100%);
+            box-shadow: 
+                0 4px 10px -2px rgba(204, 97, 57, 0.45),
+                0 1px 0 rgba(255, 255, 255, 0.35) inset;
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Caixa d'exemple amb relleu subtil */
+        .example-chip-3d {
+            background: linear-gradient(180deg, #f8fafc 0%, #eef3f8 100%);
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 0 #ffffff inset;
+        }
+
+        /* Indicador de pols interactiu */
+        @keyframes pulseGlow {
+            0% { transform: scale(0.92); opacity: 0.85; }
+            70% { transform: scale(1.38); opacity: 0; }
+            100% { transform: scale(0.92); opacity: 0; }
+        }
+        .pulse-ring::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 9999px;
+            border: 2px solid currentColor;
+            animation: pulseGlow 2.2s infinite;
+        }
+
+        /* Transicions suaus del Pop-up 3D */
+        #modal-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+        #modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #modal-box {
+            transform: scale(0.88) translateY(20px) perspective(1000px) rotateX(4deg);
+            opacity: 0;
+            transition: all 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 
+                0 32px 64px -12px rgba(15, 23, 42, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+        }
+        #modal-overlay.active #modal-box {
+            transform: scale(1) translateY(0) perspective(1000px) rotateX(0deg);
+            opacity: 1;
+        }
+
+        /* ========================================================
+           ANIMACIONS CIENTÍFIQUES 3D PER A CADA TÈCNICA
+           ======================================================== */
+        @keyframes dropFall {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translateY(58px) scale(0.82); opacity: 0; }
+        }
+        @keyframes rippleExpand {
+            0% { transform: scale(0.3); opacity: 0.85; }
+            100% { transform: scale(1.65); opacity: 0; }
+        }
+        @keyframes liquidRise {
+            0%, 100% { transform: scaleY(0.86); }
+            50% { transform: scaleY(1.1); }
+        }
+        .anim-drop { animation: dropFall 1.3s infinite ease-in; }
+        .anim-drop-delay { animation: dropFall 1.3s 0.65s infinite ease-in; }
+        .anim-ripple { transform-origin: 120px 158px; animation: rippleExpand 1.3s 1.1s infinite ease-out; }
+        .anim-filtrate { transform-origin: bottom; animation: liquidRise 4.2s infinite alternate ease-in-out; }
+
+        @keyframes oilFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-2px); }
+        }
+        .anim-oil { animation: oilFloat 2.4s infinite ease-in-out; }
+        .anim-stream { animation: dropFall 0.85s infinite linear; }
+
+        @keyframes sieveShake {
+            0%, 100% { transform: translateX(0px) rotate(0deg); }
+            25% { transform: translateX(-7px) rotate(-1.6deg); }
+            75% { transform: translateX(7px) rotate(1.6deg); }
+        }
+        @keyframes fineSandFall {
+            0% { transform: translateY(0px); opacity: 0.95; }
+            100% { transform: translateY(56px); opacity: 0; }
+        }
+        .anim-sieve { transform-origin: center; animation: sieveShake 0.4s infinite ease-in-out; }
+        .anim-sand-1 { animation: fineSandFall 1s infinite linear; }
+        .anim-sand-2 { animation: fineSandFall 1s 0.33s infinite linear; }
+        .anim-sand-3 { animation: fineSandFall 1s 0.66s infinite linear; }
+
+        @keyframes ironAttract {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            45%, 80% { transform: translate(0, -44px) rotate(16deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        @keyframes magField {
+            0%, 100% { opacity: 0.25; transform: scale(0.95); }
+            50% { opacity: 0.85; transform: scale(1.07); }
+        }
+        .anim-iron-1 { animation: ironAttract 3s infinite ease-in-out; }
+        .anim-iron-2 { animation: ironAttract 3s 0.25s infinite ease-in-out; }
+        .anim-iron-3 { animation: ironAttract 3s 0.5s infinite ease-in-out; }
+        .anim-mag-wave { transform-origin: 120px 85px; animation: magField 1.4s infinite ease-in-out; }
+
+        @keyframes rotorSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .anim-rotor { transform-origin: 120px 104px; animation: rotorSpin 0.48s infinite linear; }
+
+        @keyframes flameFlicker {
+            0%, 100% { transform: scaleY(1) scaleX(1); }
+            50% { transform: scaleY(1.16) scaleX(0.92); }
+        }
+        @keyframes steamRise {
+            0% { transform: translateY(0) scale(0.82); opacity: 0; }
+            35% { opacity: 0.9; }
+            100% { transform: translateY(-42px) scale(1.28); opacity: 0; }
+        }
+        @keyframes crystalGrow {
+            0% { transform: scale(0.4); opacity: 0.45; }
+            65%, 100% { transform: scale(1); opacity: 1; }
+        }
+        .anim-flame { transform-origin: 120px 175px; animation: flameFlicker 0.3s infinite alternate ease-in-out; }
+        .anim-steam-1 { animation: steamRise 2.1s infinite ease-out; }
+        .anim-steam-2 { animation: steamRise 2.1s 0.7s infinite ease-out; }
+        .anim-steam-3 { animation: steamRise 2.1s 1.4s infinite ease-out; }
+        .anim-crystal { transform-origin: 120px 96px; animation: crystalGrow 3.4s infinite alternate ease-in-out; }
+
+        @keyframes boilBubble {
+            0% { transform: translateY(0) scale(0.55); opacity: 0.95; }
+            100% { transform: translateY(-24px) scale(1.15); opacity: 0; }
+        }
+        @keyframes vaporTravel {
+            0% { stroke-dashoffset: 120; }
+            100% { stroke-dashoffset: 0; }
+        }
+        .anim-bubble-1 { animation: boilBubble 1s infinite ease-out; }
+        .anim-bubble-2 { animation: boilBubble 1s 0.48s infinite ease-out; }
+        .anim-vapor-path {
+            stroke-dasharray: 10 10;
+            animation: vaporTravel 1.65s infinite linear;
+        }
+
+        @keyframes solventFront {
+            0% { height: 10px; y: 148px; }
+            75%, 100% { height: 96px; y: 62px; }
+        }
+        @keyframes pigmentBlue {
+            0% { cy: 140px; opacity: 0.4; }
+            75%, 100% { cy: 72px; opacity: 1; }
+        }
+        @keyframes pigmentYellow {
+            0% { cy: 140px; opacity: 0.4; }
+            75%, 100% { cy: 96px; opacity: 1; }
+        }
+        @keyframes pigmentRed {
+            0% { cy: 140px; opacity: 0.4; }
+            75%, 100% { cy: 120px; opacity: 1; }
+        }
+        .anim-solvent { animation: solventFront 4.4s infinite ease-out; }
+        .anim-pig-blue { animation: pigmentBlue 4.4s infinite ease-out; }
+        .anim-pig-yellow { animation: pigmentYellow 4.4s infinite ease-out; }
+        .anim-pig-red { animation: pigmentRed 4.4s infinite ease-out; }
+
+        @keyframes swirlLiquid {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+        @keyframes soluteExtract {
+            0% { opacity: 0.18; }
+            60%, 100% { opacity: 0.9; }
+        }
+        @keyframes particleDiffuse {
+            0% { transform: translate(0, 0); opacity: 1; }
+            100% { transform: translate(0, -38px); opacity: 0; }
+        }
+        .anim-swirl { transform-origin: 120px 130px; animation: swirlLiquid 2s infinite ease-in-out; }
+        .anim-extract-color { animation: soluteExtract 3.5s infinite alternate ease-in-out; }
+        .anim-diffuse-1 { animation: particleDiffuse 1.75s infinite ease-out; }
+        .anim-diffuse-2 { animation: particleDiffuse 1.75s 0.58s infinite ease-out; }
+        .anim-diffuse-3 { animation: particleDiffuse 1.75s 1.16s infinite ease-out; }
+
+        #modal-box {
+            max-height: calc(100dvh - 2rem);
+            overflow-y: auto;
+        }
+
+        /* Vista de la infografia al costat del pòster original. */
+        .mescles-compacte body {
+            margin: 0;
+            padding: 1.5vw;
+        }
+        .mescles-compacte .poster-frame {
+            display: grid;
+            grid-template-rows: auto auto minmax(0, 1fr) auto;
+            gap: 1.5vw;
+            min-height: calc(100dvh - 3vw);
+            max-width: none;
+            padding: 1.5vw;
+            border-radius: 2vw;
+        }
+        .mescles-compacte .poster-frame > :is(header, section, footer) {
+            padding: 0;
+        }
+        .mescles-compacte .ribbon-banner {
+            border-radius: 1.5vw;
+            padding: 2vw;
+        }
+        .mescles-compacte .ribbon-banner h1 {
+            font-size: 4.5vw;
+            line-height: 1.1;
+        }
+        .mescles-compacte .ribbon-banner p {
+            margin-top: 0.6vw;
+            font-size: 2.7vw;
+            line-height: 1.15;
+        }
+        .mescles-compacte .ribbon-banner > div,
+        .mescles-compacte .mescles-conceptes > :not(:first-child),
+        .mescles-compacte .mescles-metode p,
+        .mescles-compacte .mescles-metode .example-chip-3d,
+        .mescles-compacte .poster-frame > footer > :last-child {
+            display: none;
+        }
+        .mescles-compacte .mescles-conceptes > :first-child {
+            padding: 1.3vw;
+            border-radius: 1.5vw;
+        }
+        .mescles-compacte .mescles-conceptes .grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.2vw;
+        }
+        .mescles-compacte .mescles-conceptes .grid > div {
+            padding: 0 0.4vw;
+            border: 0;
+        }
+        .mescles-compacte .mescles-conceptes h2,
+        .mescles-compacte .mescles-grups h3 {
+            font-size: max(8px, 2.2vw);
+            line-height: 1.15;
+        }
+        .mescles-compacte .mescles-conceptes p,
+        .mescles-compacte .mescles-grups h3 + p,
+        .mescles-compacte .poster-frame > footer p {
+            margin-top: 0.5vw;
+            font-size: max(8px, 1.9vw);
+            line-height: 1.2;
+        }
+        .mescles-compacte .mescles-grups {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5vw;
+        }
+        .mescles-compacte .mescles-grups > div {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 1.3vw;
+            border-radius: 2vw;
+        }
+        .mescles-compacte .mescles-grups > div > :first-child {
+            padding: 1.1vw;
+            margin-bottom: 1vw;
+            border-radius: 1.5vw;
+        }
+        .mescles-compacte :is(#hetero-list, #homo-list) {
+            display: grid;
+            flex: 1;
+            grid-template-columns: minmax(0, 1fr);
+            grid-auto-rows: minmax(0, 1fr);
+            gap: 0.9vw;
+        }
+        .mescles-compacte .mescles-grups .mescles-metode {
+            margin: 0;
+            padding: 0.6vw;
+            gap: 0.75vw;
+            border-radius: 1.2vw;
+            transform: none;
+        }
+        .mescles-compacte .mescles-metode .studio-pedestal {
+            width: 10vw;
+            height: 10vw;
+            border-radius: 1.3vw;
+        }
+        .mescles-compacte .mescles-metode .studio-pedestal svg {
+            width: 90%;
+            height: 90%;
+        }
+        .mescles-compacte .mescles-metode .min-w-0 > div:first-child {
+            margin: 0;
+            gap: 0.6vw;
+        }
+        .mescles-compacte .mescles-metode :is(.pill-3d-teal, .pill-3d-coral) {
+            font-size: max(8px, 2.2vw);
+            line-height: 1.15;
+            letter-spacing: normal;
+            padding: 0.7vw;
+            border-radius: 0.8vw;
+        }
+        .mescles-compacte .mescles-metode .pulse-ring {
+            width: max(12px, 3.6vw);
+            height: max(12px, 3.6vw);
+        }
+        .mescles-compacte .mescles-metode .pulse-ring svg {
+            width: 65%;
+            height: 65%;
+        }
+        .mescles-compacte .poster-frame > footer > :first-child {
+            padding: 0.8vw 1.2vw;
+            border-radius: 1.2vw;
+        }
+        .mescles-compacte #modal-animation-container {
+            max-width: min(230px, 32dvh);
+        }
+    </style>
+</head>
+<body class="py-5 sm:py-8 px-3 sm:px-6 lg:px-8 selection:bg-sky-200">
+
+    <!-- =================================================================
+         DEFINICIONS GLOBALS SVG D'ALTA DEFINICIÓ PER A IL·LUSTRACIONS 3D
+         ================================================================= -->
+    <svg width="0" height="0" class="hidden" aria-hidden="true">
+        <defs>
+            <!-- Ombra realista 3D d'estudi -->
+            <filter id="obj-shadow-3d" x="-25%" y="-25%" width="150%" height="155%">
+                <feDropShadow dx="0" dy="5" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.24"/>
+            </filter>
+            <filter id="inner-depth" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.18"/>
+            </filter>
+
+            <!-- Vidre de Laboratori Borosilicat 3D amb reflex especular -->
+            <linearGradient id="glass-3d" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.72"/>
+                <stop offset="14%" stop-color="#ffffff" stop-opacity="0.96"/>
+                <stop offset="32%" stop-color="#f1f5f9" stop-opacity="0.52"/>
+                <stop offset="68%" stop-color="#cbd5e1" stop-opacity="0.32"/>
+                <stop offset="88%" stop-color="#ffffff" stop-opacity="0.78"/>
+                <stop offset="100%" stop-color="#64748b" stop-opacity="0.78"/>
+            </linearGradient>
+
+            <!-- Paper de filtre plegat 3D -->
+            <linearGradient id="filter-paper-3d" x1="0%" y1="0%" x2="100%" y2="20%">
+                <stop offset="0%" stop-color="#fef9c3"/>
+                <stop offset="45%" stop-color="#f3e8c8"/>
+                <stop offset="75%" stop-color="#e5d3a7"/>
+                <stop offset="100%" stop-color="#cbb37f"/>
+            </linearGradient>
+
+            <!-- Aigua / Líquid Blau Cristal·lí 3D -->
+            <linearGradient id="water-3d" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#bae6fd"/>
+                <stop offset="35%" stop-color="#38bdf8"/>
+                <stop offset="75%" stop-color="#0284c7"/>
+                <stop offset="100%" stop-color="#075985"/>
+            </linearGradient>
+
+            <!-- Oli Daurat Translúcid 3D -->
+            <linearGradient id="oil-3d" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="28%" stop-color="#facc15"/>
+                <stop offset="72%" stop-color="#eab308"/>
+                <stop offset="100%" stop-color="#a16207"/>
+            </linearGradient>
+
+            <!-- Sorra / Terra 3D amb volum -->
+            <radialGradient id="sand-3d" cx="38%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#fde68a"/>
+                <stop offset="45%" stop-color="#d97706"/>
+                <stop offset="82%" stop-color="#92400e"/>
+                <stop offset="100%" stop-color="#451a03"/>
+            </radialGradient>
+
+            <!-- Terra fosca / Llimadures 3D -->
+            <radialGradient id="iron-pile-3d" cx="42%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#94a3b8"/>
+                <stop offset="48%" stop-color="#475569"/>
+                <stop offset="85%" stop-color="#1e293b"/>
+                <stop offset="100%" stop-color="#0f172a"/>
+            </radialGradient>
+
+            <!-- Acer Inoxidable / Metall Raspallat 3D -->
+            <linearGradient id="metal-3d" x1="0%" y1="0%" x2="100%" y2="15%">
+                <stop offset="0%" stop-color="#64748b"/>
+                <stop offset="20%" stop-color="#f8fafc"/>
+                <stop offset="48%" stop-color="#94a3b8"/>
+                <stop offset="78%" stop-color="#e2e8f0"/>
+                <stop offset="100%" stop-color="#334155"/>
+            </linearGradient>
+
+            <!-- Carcassa blanca de laboratori 3D (centrifugadora / porcellana) -->
+            <linearGradient id="porcelain-3d" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="55%" stop-color="#f1f5f9"/>
+                <stop offset="88%" stop-color="#cbd5e1"/>
+                <stop offset="100%" stop-color="#94a3b8"/>
+            </linearGradient>
+
+            <!-- Imant Vermell Brillant 3D -->
+            <linearGradient id="magnet-red-3d" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fca5a5"/>
+                <stop offset="25%" stop-color="#ef4444"/>
+                <stop offset="70%" stop-color="#b91c1c"/>
+                <stop offset="100%" stop-color="#450a0a"/>
+            </linearGradient>
+
+            <!-- Cristalls Facetats 3D -->
+            <linearGradient id="crystal-3d" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="40%" stop-color="#bae6fd"/>
+                <stop offset="80%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#0369a1"/>
+            </linearGradient>
+
+            <!-- Infusió / Extracte Ambre 3D -->
+            <linearGradient id="amber-3d" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fde68a"/>
+                <stop offset="35%" stop-color="#f59e0b"/>
+                <stop offset="75%" stop-color="#b45309"/>
+                <stop offset="100%" stop-color="#451a03"/>
+            </linearGradient>
+
+            <!-- Tap de Suro Natural 3D -->
+            <linearGradient id="cork-3d" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#92400e"/>
+                <stop offset="30%" stop-color="#d97706"/>
+                <stop offset="70%" stop-color="#b45309"/>
+                <stop offset="100%" stop-color="#78350f"/>
+            </linearGradient>
+
+            <!-- Gradació Arc de Sant Martí per a Cromatografia -->
+            <linearGradient id="chroma-rainbow" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#2563eb"/>
+                <stop offset="28%" stop-color="#06b6d4"/>
+                <stop offset="52%" stop-color="#22c55e"/>
+                <stop offset="76%" stop-color="#eab308"/>
+                <stop offset="100%" stop-color="#ef4444"/>
+            </linearGradient>
+
+            <!-- Patró de malla metàl·lica del tamís -->
+            <pattern id="sieve-mesh-pattern" width="4" height="4" patternUnits="userSpaceOnUse">
+                <path d="M 4 0 L 0 0 0 4" fill="none" stroke="#334155" stroke-width="0.75"/>
+            </pattern>
+        </defs>
+    </svg>
+
+    <!-- =================================================================
+         CONTENIDOR PRINCIPAL DE LA INFOGRAFIA 3D
+         ================================================================= -->
+    <main class="poster-frame max-w-5xl mx-auto rounded-[2rem] overflow-visible relative">
+        
+        <!-- Material de laboratori decoratiu flotant als marges -->
+        <div class="hidden xl:block absolute -left-7 top-36 pointer-events-none opacity-85" style="filter: url(#obj-shadow-3d);">
+            <svg width="56" height="80" viewBox="0 0 56 80">
+                <rect x="20" y="6" width="16" height="62" rx="8" fill="url(#glass-3d)" stroke="#64748b" stroke-width="1.5" transform="rotate(-14 28 40)"/>
+                <rect x="22" y="34" width="12" height="32" rx="6" fill="url(#water-3d)" opacity="0.8" transform="rotate(-14 28 40)"/>
+            </svg>
+        </div>
+        <div class="hidden xl:block absolute -right-7 top-44 pointer-events-none opacity-90" style="filter: url(#obj-shadow-3d);">
+            <svg width="68" height="68" viewBox="0 0 68 68">
+                <line x1="22" y1="22" x2="46" y2="46" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="20" cy="20" r="10" fill="url(#magnet-red-3d)"/>
+                <circle cx="48" cy="48" r="10" fill="url(#water-3d)"/>
+            </svg>
+        </div>
+
+        <!-- CAPÇALERA ESTIL PANCARTA 3D AMB PLECS -->
+        <header class="pt-7 pb-5 px-5 sm:px-10 relative z-10">
+            <div class="max-w-3xl mx-auto relative">
+                <div class="ribbon-fold-left hidden sm:block"></div>
+                <div class="ribbon-fold-right hidden sm:block"></div>
+                
+                <div class="ribbon-banner rounded-2xl px-5 py-5 sm:py-6 text-center">
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 uppercase drop-shadow-2xs">
+                        Tècniques de Separació de Mescles
+                    </h1>
+                    <p class="mt-1 text-base sm:text-xl text-slate-700 font-semibold">
+                        Classificació i mètodes per a 2n d'ESO
+                    </p>
+
+                    <!-- Etiqueta central amb icona 3D de matràs -->
+                    <div class="mt-3.5 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-gradient-to-b from-slate-100 to-slate-200/90 border border-slate-300/90 shadow-xs text-slate-800 text-xs sm:text-sm font-bold">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24">
+                            <polygon points="9,3 15,3 20,19 4,19" fill="url(#glass-3d)" stroke="#475569" stroke-width="1.5" stroke-linejoin="round"/>
+                            <polygon points="6,13 18,13 19.5,18.5 4.5,18.5" fill="url(#amber-3d)"/>
+                        </svg>
+                        <span>Física i Química • 2n d'ESO</span>
+                        <span class="text-slate-400">•</span>
+                        <span class="text-[#256477] flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                            Interactiu 3D
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- BLOC CONCEPTUAL SUPERIOR: QUÈ ÉS UNA MESCLA? -->
+        <section class="mescles-conceptes px-4 sm:px-8 pt-2 pb-2">
+            <div class="bg-white/95 rounded-2xl border border-slate-300/80 p-4 sm:p-5 shadow-md relative" style="box-shadow: 0 8px 20px -6px rgba(15,23,42,0.08), 0 1px 0 #fff inset;">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 divide-y md:divide-y-0 md:divide-x divide-slate-200/90 text-center md:text-left">
+                    <div class="pb-3 md:pb-0 md:pr-4 flex flex-col justify-center">
+                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                            Què és una mescla?
+                        </h2>
+                        <p class="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Unió de dues o més substàncies que <strong>conserven les seves propietats</strong>.
+                        </p>
+                    </div>
+                    <div class="pt-3 md:pt-0 md:px-4 text-center flex flex-col justify-center">
+                        <h2 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-wide uppercase">
+                            MESCLES HOMOGÈNIES
+                        </h2>
+                        <p class="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Una sola fase, aspecte uniforme, no es distingeixen els components a simple vista.
+                        </p>
+                    </div>
+                    <div class="pt-3 md:pt-0 md:pl-4 text-center flex flex-col justify-center">
+                        <h2 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-wide uppercase">
+                            MESCLES HETEROGÈNIES
+                        </h2>
+                        <p class="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Més d'una fase, aspecte no uniforme, es distingeixen els components.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connectors de canonada 3D cap a les dues columnes -->
+            <div class="hidden lg:flex justify-center items-center h-8 relative">
+                <svg class="w-full max-w-2xl h-8" viewBox="0 0 600 32" fill="none">
+                    <path d="M300 0 V14" stroke="#64748b" stroke-width="3"/>
+                    <path d="M300 14 H145 Q135 14 135 24 V32" stroke="#327f96" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M300 14 H455 Q465 14 465 24 V32" stroke="#d96c43" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- DUES COLUMNES PRINCIPALS -->
+        <section class="mescles-grups px-4 sm:px-8 pb-6 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-7">
+            
+            <!-- ================= COLUMNA ESQUERRA: MESCLES HETEROGÈNIES ================= -->
+            <div class="rounded-[1.65rem] p-4 sm:p-5 border border-[#b4d7e2] relative"
+                 style="background: linear-gradient(180deg, rgba(226, 242, 247, 0.85) 0%, rgba(214, 235, 242, 0.65) 100%); box-shadow: 0 12px 28px -10px rgba(39, 104, 124, 0.2), 0 1px 0 rgba(255,255,255,0.8) inset;">
+                
+                <div class="header-3d-teal text-white rounded-2xl py-3.5 px-4 text-center mb-5 relative">
+                    <h3 class="font-extrabold text-base sm:text-lg tracking-wide uppercase leading-tight">
+                        Separació de Mescles Heterogènies
+                    </h3>
+                    <p class="text-xs sm:text-sm text-cyan-50 font-medium mt-0.5">
+                        Separació de components en diferents fases
+                    </p>
+                </div>
+
+                <div class="space-y-3.5 relative" id="hetero-list"></div>
+            </div>
+
+            <!-- ================= COLUMNA DRETA: MESCLES HOMOGÈNIES ================= -->
+            <div class="rounded-[1.65rem] p-4 sm:p-5 border border-[#efc4b2] flex flex-col relative"
+                 style="background: linear-gradient(180deg, rgba(253, 237, 230, 0.85) 0%, rgba(249, 224, 213, 0.65) 100%); box-shadow: 0 12px 28px -10px rgba(191, 86, 48, 0.2), 0 1px 0 rgba(255,255,255,0.8) inset;">
+                
+                <div class="header-3d-coral text-white rounded-2xl py-3.5 px-4 text-center mb-5 relative">
+                    <h3 class="font-extrabold text-base sm:text-lg tracking-wide uppercase leading-tight">
+                        Separació de Mescles Homogènies (Dissolucions)
+                    </h3>
+                    <p class="text-xs sm:text-sm text-orange-50 font-medium mt-0.5">
+                        Separació de components d'una única fase
+                    </p>
+                </div>
+
+                <div class="space-y-4 flex-1 flex flex-col justify-between relative" id="homo-list"></div>
+            </div>
+
+        </section>
+
+        <!-- PEU DE RECORDATORI PEDAGÒGIC AMB RELLEU 3D -->
+        <footer class="px-4 sm:px-8 pb-7">
+            <div class="bg-white rounded-2xl border border-slate-300/90 p-4 text-center relative"
+                 style="box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.12), 0 1px 0 #ffffff inset;">
+                <p class="text-sm sm:text-base font-extrabold text-slate-900">
+                    💡 RECORDEM: Les tècniques de separació són <span class="text-[#b8532d]">canvis físics</span>, no químics!
+                </p>
+                <p class="text-xs sm:text-sm text-slate-700 font-medium mt-0.5">
+                    Les substàncies no es transformen en noves substàncies.
+                </p>
+            </div>
+            <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 px-2">
+                <span>Ciències de la Naturalesa — Departament de Física i Química — 2n d'ESO</span>
+                <span class="font-semibold text-slate-600">👆 Clica sobre qualsevol tècnica per obrir la simulació animada</span>
+            </div>
+        </footer>
+    </main>
+
+    <!-- =================================================================
+         FINESTRA EMERGENT (POP-UP) CENTRADA AMB SIMULACIÓ 3D ANIMADA
+         ================================================================= -->
+    <div id="modal-overlay" class="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        
+        <div id="modal-box" class="bg-white rounded-3xl max-w-2xl w-full border border-slate-200 overflow-hidden relative" onclick="event.stopPropagation()">
+            
+            <!-- Capçalera 3D del Pop-up -->
+            <div id="modal-header" class="px-6 py-4 text-white flex items-center justify-between">
+                <div>
+                    <span id="modal-category" class="text-xs font-bold uppercase tracking-wider opacity-90 block"></span>
+                    <h2 id="modal-title" class="text-xl sm:text-2xl font-extrabold tracking-tight drop-shadow-xs"></h2>
+                </div>
+                <button id="modal-close-btn" type="button" class="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 active:scale-95 flex items-center justify-center text-white transition-all focus:outline-none focus:ring-2 focus:ring-white shadow-sm" aria-label="Tancar finestra">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Cos del Pop-up: Visor 3D Animat + Fitxa Didàctica -->
+            <div class="p-6 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-gradient-to-b from-white to-slate-50/70">
+                
+                <!-- Escenari de laboratori 3D -->
+                <div class="md:col-span-5 rounded-2xl border border-slate-200/90 p-3.5 flex flex-col items-center justify-center relative overflow-hidden"
+                     style="background: radial-gradient(circle at 50% 35%, #ffffff 0%, #e4eff7 100%); box-shadow: inset 0 2px 10px rgba(15,23,42,0.06), 0 4px 12px rgba(15,23,42,0.05);">
+                    <div class="absolute bottom-0 inset-x-0 h-5 bg-gradient-to-t from-slate-300/75 to-transparent"></div>
+                    <div id="modal-animation-container" class="w-full max-w-[240px] aspect-square flex items-center justify-center relative z-10">
+                        <!-- SVG 3D animat injectat dinàmicament -->
+                    </div>
+                    <span id="modal-anim-caption" class="text-[11px] font-semibold text-slate-600 text-center mt-1 relative z-10 leading-tight"></span>
+                </div>
+
+                <!-- Explicació pedagògica -->
+                <div class="md:col-span-7 space-y-3.5">
+                    <div>
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">En què consisteix?</h3>
+                        <p id="modal-description" class="mt-1 text-sm sm:text-base text-slate-700 leading-relaxed"></p>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-3.5 border border-slate-200/90 shadow-xs">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                            <span>⚙️</span> Propietat física en què es basa
+                        </h4>
+                        <p id="modal-property" class="mt-0.5 text-sm font-bold text-slate-800"></p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="bg-sky-50/90 rounded-xl p-3 border border-sky-200/80 shadow-2xs">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-800">🧪 Material de laboratori</h4>
+                            <p id="modal-materials" class="mt-0.5 text-xs sm:text-sm text-slate-700"></p>
+                        </div>
+                        <div class="bg-amber-50/90 rounded-xl p-3 border border-amber-200/80 shadow-2xs">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-800">🌍 Exemples quotidians</h4>
+                            <p id="modal-examples" class="mt-0.5 text-xs sm:text-sm text-slate-700"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Peu informatiu -->
+            <div class="bg-slate-100/90 px-6 py-3 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-600">
+                <span>💡 Clica a qualsevol lloc de fora o prem <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-mono text-[11px] font-bold text-slate-800 shadow-2xs">ESC</kbd> per tancar</span>
+                <button type="button" id="modal-close-footer" class="font-bold text-slate-800 hover:text-slate-950 underline">Tancar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         DADES CIENTÍFIQUES I IL·LUSTRACIONS D'ESTUDI 3D D'ALTA DEFINICIÓ
+         ================================================================= -->
+    <script>
+        const techniquesData = [
+            // ================= MESCLES HETEROGÈNIES =================
+            {
+                id: 'filtracio',
+                type: 'hetero',
+                name: 'FILTRACIÓ',
+                shortDesc: 'Sòlid insoluble + Líquid. El filtre reté el sòlid i deixa passar el líquid.',
+                exampleBadge: 'Sorra i aigua / Cafè',
+                categoryLabel: 'Mescla Heterogènia • Sòlid + Líquid',
+                fullDesc: 'Consisteix a fer passar una mescla d’un sòlid insoluble i un líquid a través d’un material porós (paper de filtre). Els porus deixen passar el líquid net (filtrat) mentre retenen les partícules sòlides (residu).',
+                property: 'Diferència de mida de les partícules respecte als porus del filtre.',
+                materials: 'Embut cònic, paper de filtre plegat, vas de precipitats i vareta de vidre.',
+                examples: 'Separar sorra i aigua, preparar cafè de filtre, potabilització d’aigua.',
+                animCaption: 'El líquid travessa els porus del paper de filtre i la sorra queda retinguda.',
+                icon3D: `
+                    <svg viewBox="0 0 88 92" class="w-16 h-16 sm:w-[74px] sm:h-[74px]" style="filter: url(#obj-shadow-3d);">
+                        <!-- Ombra de base -->
+                        <ellipse cx="44" cy="83" rx="22" ry="3.5" fill="#94a3b8" opacity="0.35"/>
+                        <!-- Vas de precipitats 3D -->
+                        <path d="M23 50 L23 78 Q23 82 28 82 L60 82 Q65 82 65 78 L65 50" fill="url(#glass-3d)" stroke="#475569" stroke-width="1.6"/>
+                        <!-- Líquid filtrat blau 3D -->
+                        <path d="M24.5 64 L63.5 64 L63.5 78 Q63.5 80.5 60 80.5 L28 80.5 Q24.5 80.5 24.5 78 Z" fill="url(#water-3d)" opacity="0.88"/>
+                        <ellipse cx="44" cy="64" rx="19.5" ry="3.2" fill="#e0f2fe" opacity="0.9"/>
+                        <!-- Marques de graduació -->
+                        <line x1="28" y1="60" x2="33" y2="60" stroke="#64748b" stroke-width="1"/>
+                        <line x1="28" y1="68" x2="32" y2="68" stroke="#e0f2fe" stroke-width="1"/>
+                        <line x1="28" y1="75" x2="33" y2="75" stroke="#e0f2fe" stroke-width="1"/>
+                        <!-- Vora superior del vas -->
+                        <ellipse cx="44" cy="50" rx="21" ry="4" fill="none" stroke="#64748b" stroke-width="1.6"/>
+                        <!-- Gota caient -->
+                        <path d="M44 52 Q46.5 56 44 58 Q41.5 56 44 52 Z" fill="#0284c7"/>
+                        <!-- Embut de vidre 3D recolzat al vas -->
+                        <polygon points="15,12 73,12 48,40 48,50 40,50 40,40" fill="url(#glass-3d)" stroke="#475569" stroke-width="1.7" stroke-linejoin="round"/>
+                        <!-- Paper de filtre plegat 3D -->
+                        <polygon points="19,12 69,12 44,39" fill="url(#filter-paper-3d)" stroke="#b45309" stroke-width="0.9"/>
+                        <line x1="44" y1="15" x2="44" y2="38" stroke="#d97706" stroke-width="0.8" opacity="0.5"/>
+                        <!-- Residu granular de sorra/cafè 3D -->
+                        <path d="M27 21 Q44 26 61 21 L44 38 Z" fill="url(#sand-3d)"/>
+                        <circle cx="38" cy="24" r="1.2" fill="#451a03"/>
+                        <circle cx="46" cy="25" r="1.4" fill="#78350f"/>
+                        <circle cx="43" cy="29" r="1.1" fill="#451a03"/>
+                        <ellipse cx="44" cy="12" rx="29" ry="4.2" fill="none" stroke="#64748b" stroke-width="1.6"/>
+                        <!-- Reflex especular -->
+                        <line x1="27" y1="54" x2="27" y2="77" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+                    </svg>`,
+                animatedSvg: `
+                    <svg viewBox="0 0 240 210" class="w-full h-full" style="filter: url(#obj-shadow-3d);">
+                        <!-- Ombra de base -->
+                        <ellipse cx="120" cy="194" rx="54" ry="6" fill="#94a3b8" opacity="0.35"/>
+                        <!-- Vas de precipitats 3D -->
+                        <path d="M72 122 L72 183 Q72 192 83 192 L157 192 Q168 192 168 183 L168 122" fill="url(#glass-3d)" stroke="#475569" stroke-width="2.4"/>
+                        <!-- Líquid filtrat 3D pujant -->
+                        <g class="anim-filtrate">
+                            <rect x="74" y="154" width="92" height="36" rx="5" fill="url(#water-3d)" opacity="0.86"/>
+                            <ellipse cx="120" cy="154" rx="46" ry="5.5" fill="#e0f2fe" opacity="0.92"/>
+                        </g>
+                        <!-- Ona concèntrica d'impacte de gota -->
+                        <ellipse cx="120" cy="158" rx="14" ry="2.5" fill="none" stroke="#ffffff" stroke-width="1.5" class="anim-ripple"/>
+                        <!-- Marques de graduació -->
+                        <line x1="82" y1="142" x2="92" y2="142" stroke="#64748b" stroke-width="1.5"/>
+                        <line x1="82" y1="160" x2="90" y2="160" stroke="#e0f2fe" stroke-width="1.5"/>
+                        <line x1="82" y1="178" x2="92" y2="178" stroke="#e0f2fe" stroke-width="1.5"/>
+                        <ellipse cx="120" cy="122" rx="48" ry="6.2" fill="none" stroke="#64748b" stroke-width="2"/>
+                        
+                        <!-- Gotes caient -->
+                        <path d="M120 105 Q125 113 120 117 Q115 113 120 105 Z" fill="url(#water-3d)" class="anim-drop"/>
+                        <path d="M120 105 Q124 112 120 116 Q116 112 120 105 Z" fill="#38bdf8" class="anim-drop-delay"/>
+                        
+                        <!-- Embut de vidre 3D -->
+                        <polygon points="56,26 184,26 131,86 131,108 109,108 109,86" fill="url(#glass-3d)" stroke="#475569" stroke-width="2.4" stroke-linejoin="round"/>
+                        <!-- Paper de filtre plegat 3D -->
+                        <polygon points="66,26 174,26 120,84" fill="url(#filter-paper-3d)" stroke="#b45309" stroke-width="1.4"/>
+                        <line x1="120" y1="32" x2="120" y2="83" stroke="#ca8a04" stroke-width="1.2" opacity="0.5"/>
+                        <!-- Residu sòlid (sorra) amb textura granular 3D -->
+                        <path d="M86 50 Q120 63 154 50 L120 82 Z" fill="url(#sand-3d)"/>
+                        <ellipse cx="120" cy="50" rx="34" ry="5.2" fill="#92400e" opacity="0.6"/>
+                        <circle cx="106" cy="56" r="2.2" fill="#451a03"/>
+                        <circle cx="124" cy="58" r="2.5" fill="#78350f"/>
+                        <circle cx="118" cy="68" r="2" fill="#451a03"/>
+                        <circle cx="133" cy="55" r="2" fill="#451a03"/>
+                        <ellipse cx="120" cy="26" rx="64" ry="7.2" fill="none" stroke="#64748b" stroke-width="2.2"/>
+                        
+                        <!-- Reflexos de vidre -->
+                        <line x1="80" y1="130" x2="80" y2="182" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.75"/>
+                        <line x1="70" y1="34" x2="103" y2="73" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.75"/>
+
+                        <text x="176" y="54" font-size="11" font-weight="800" fill="#92400e">Residu sòlid</text>
+                        <text x="172" y="172" font-size="11" font-weight="800" fill="#0369a1">Filtrat net</text>
+                    </svg>`
+            },
+            {
+                id: 'decantacio',
+                type: 'hetero',
+                name: 'DECANTACIÓ',
+                shortDesc: 'Líquids immiscibles (diferent densitat) o sòlid dens + líquid.',
+                exampleBadge: 'Aigua i oli / Fang i aigua',
+                categoryLabel: 'Mescla Heterogènia • Diferent densitat',
+                fullDesc: 'Permet separar dos líquids que no es mesclen entre si (immiscibles) i tenen diferent densitat. En deixar-los en repòs dins un embut de decantació, el líquid més dens queda a baix i es deixa caure obrint la clau de pas.',
+                property: 'Diferència de densitat entre líquids immiscibles.',
+                materials: 'Embut de decantació amb clau de pas, suport universal i vas de precipitats.',
+                examples: 'Separar aigua i oli, benzina i aigua, o deixar sedimentar fang en aigua.',
+                animCaption: 'El líquid més dens (aigua) surt per sota i l’oli queda flotant a dalt.',
+                icon3D: `
+                    <svg viewBox="0 0 88 92" class="w-16 h-16 sm:w-[74px] sm:h-[74px]" style="filter: url(#obj-shadow-3d);">
+                        <ellipse cx="44" cy="85" rx="18" ry="3" fill="#94a3b8" opacity="0.35"/>
+                        <!-- Vas inferior 3D -->
+                        <path d="M29 64 L29 81 Q29 84 33 84 L55 84 Q59 84 59 81 L59 64" fill="url(#glass-3d)" stroke="#475569" stroke-width="1.5"/>
+                        <rect x="30.5" y="72" width="27" height="10.5" rx="2" fill="url(#water-3d)" opacity="0.88"/>
+                        <ellipse cx="44" cy="72" rx="13.5" ry="2.2" fill="#e0f2fe"/>
+                        <ellipse cx="44" cy="64" rx="15" ry="2.8" fill="none" stroke="#64748b" stroke-width="1.4"/>
+                        <!-- Embut de decantació 3D -->
+                        <path d="M35 9 L53 9 L59 29 Q59 41 46.5 49 L46.5 62 L41.5 62 L41.5 49 Q29 41 29 29 Z" fill="url(#glass-3d)" stroke="#475569" stroke-width="1.7"/>
+                        <!-- Tap de vidre superior -->
+                        <polygon points="40,4 48,4 47,9 41,9" fill="url(#glass-3d)" stroke="#475569" stroke-width="1.3"/>
+                        <!-- Capa inferior: Aigua -->
+                        <path d="M30 32 L58 32 Q56 41 46.5 48 L41.5 48 Q32 41 30 32 Z" fill="url(#water-3d)" opacity="0.9"/>
+                        <!-- Capa superior: Oli -->
+                        <path d="M32 20 L56 20 L58 32 L30 32 Z" fill="url(#oil-3d)"/>
+                        <ellipse cx="44" cy="20" rx="12" ry="2.4" fill="#fef9c3"/>
+                        <!-- Clau de pas 3D -->
+                        <rect x="36" y="52" width="16" height="4.2" rx="1.5" fill="url(#magnet-red-3d)"/>
+                        <circle cx="44" cy="54" r="3" fill="#7f1d1d"/>
+                        <!-- Reflex especular -->
+                        <path d="M36 14 L32 30" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+                    </svg>`,
+                animatedSvg: `
+                    <svg viewBox="0 0 240 210" class="w-full h-full" style="filter: url(#obj-shadow-3d);">
+                        <!-- Suport metàl·lic lateral 3D -->
+                        <rect x="34" y="10" width="6" height="186" rx="2" fill="url(#metal-3d)" stroke="#475569" stroke-width="1.2"/>
+                        <rect x="20" y="191" width="38" height="6" rx="2" fill="#334155"/>
+                        <rect x="38" y="64" width="46" height="5" rx="2" fill="url(#metal-3d)" stroke="#475569" stroke-width="1"/>
+
+                        <!-- Vas inferior 3D -->
+                        <path d="M84 150 L84 188 Q84 195 92 195 L148 195 Q156 195 156 188 L156 150" fill="url(#glass-3d)" stroke="#475569" stroke-width="2.4"/>
+                        <rect x="86" y="170" width="68" height="23" rx="4" fill="url(#water-3d)" opacity="0.88"/>
+                        <ellipse cx="120" cy="170" rx="34" ry="4.5" fill="#e0f2fe" opacity="0.92"/>
+                        <ellipse cx="120" cy="150" rx="36" ry="5" fill="none" stroke="#64748b" stroke-width="1.8"/>
+
+                        <!-- Embut de decantació 3D -->
+                        <path d="M94 14 L146 14 L156 62 Q156 85 127 105 L127 138 L113 138 L113 105 Q84 85 84 62 Z" fill="url(#glass-3d)" stroke="#475569" stroke-width="2.4"/>
+                        <!-- Tap superior 3D -->
+                        <polygon points="110,4 130,4 127,14 113,14" fill="url(#glass-3d)" stroke="#475569" stroke-width="1.8"/>
+
+                        <!-- Capa inferior: Aigua -->
+                        <path d="M86 68 L154 68 Q151 86 127 104 L113 104 Q89 86 86 68 Z" fill="url(#water-3d)" opacity="0.9"/>
+                        <!-- Capa superior: Oli -->
+                        <g class="anim-oil">
+                            <path d="M90 42 L150 42 L154 68 L86 68 Z" fill="url(#oil-3d)"/>
+                            <ellipse cx="120" cy="42" rx="30" ry="4.5" fill="#fef9c3"/>
+                            <ellipse cx="120" cy="68" rx="34" ry="4" fill="#fde047" opacity="0.75"/>
+                        </g>
+
+                        <!-- Clau de pas 3D -->
+                        <rect x="103" y="115" width="34" height="8" rx="3" fill="url(#magnet-red-3d)"/>
+                        <circle cx="120" cy="119" r="5.5" fill="#7f1d1d"/>
+                        
+                        <!-- Gotes caient -->
+                        <path d="M120 139 Q124 145 120 148 Q116 145 120 139 Z" fill="url(#water-3d)" class="anim-stream"/>
+                        
+                        <!-- Reflexos de vidre -->
+                        <path d="M96 24 L90 60" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.8"/>
+
+                        <text x="158" y="57" font-size="11" font-weight="800" fill="#a16207">Oli (menys dens)</text>
+                        <text x="158" y="87" font-size="11" font-weight="800" fill="#0369a1">Aigua (més densa)</text>
+                    </svg>`
+            },
+            {
+                id: 'tamisatge',
+                type: 'hetero',
+                name: 'TAMISATGE / CRIATGE',
+                shortDesc: 'Sòlids de diferent mida. El tamís reté les partícules més grans.',
+                exampleBadge: 'Sorra i pedres / Farina',
+                categoryLabel: 'Mescla Heterogènia • Sòlid + Sòlid',
+                fullDesc: 'Serveix per separar mescles formades per dos o més sòlids que tenen partícules de diferent mida. En sacsejar el tamís o sedàs, els grans fins travessen la reixeta i els gruixuts queden retinguts.',
+                property: 'Diferència de mida de les partícules sòlides.',
+                materials: 'Tamís o sedàs amb malla metàl·lica calibrada i recipient recol·lector.',
+                examples: 'Separar sorra i grava a la construcció, tamisar farina a la cuina.',
+                animCaption: 'En sacsejar el tamís metàl·lic, la sorra fina cau i les pedres queden a dalt.',
+                icon3D: `
+                    <svg viewBox="0 0 88 92" class="w-16 h-16 sm:w-[74px] sm:h-[74px]" style="filter: url(#obj-shadow-3d);">
+                        <!-- Munt de sorra fina 3D a baix -->
+                        <path d="M22 82 Q44 63 66 82 Z" fill="url(#sand-3d)"/>
+                        <!-- Tamís inclinat en perspectiva 3D -->
+                        <g transform="rotate(-12 44 38)">
+                            <!-- Malla inferior -->
+                            <ellipse cx="44" cy="44" rx="28" ry="8.5" fill="url(#sieve-mesh-pattern)" stroke="#475569" stroke-width="1.2"/>
+                            <!-- Cèrcol metàl·lic 3D -->
+                            <path d="M16 33 L16 44 A28 8.5 0 0 0 72 44 L72 33" fill="url(#metal-3d)" stroke="#334155" stroke-width="1.8"/>
+                            <ellipse cx="44" cy="33" rx="28" ry="8.5" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+                            <ellipse cx="44" cy="33" rx="25" ry="6.8" fill="url(#sieve-mesh-pattern)" opacity="0.85"/>
+                            <!-- Pedres 3D volumètriques -->
+                            <ellipse cx="32" cy="31" rx="6" ry="4" fill="#94a3b8" stroke="#1e293b" stroke-width="1"/>
+                            <ellipse cx="45" cy="30" rx="7" ry="4.5" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+                            <ellipse cx="56" cy="32" rx="5.5" ry="3.8" fill="#cbd5e1" stroke="#334155" stroke-width="1"/>
+                            <ellipse cx="39" cy="26" rx="4.5" ry="3" fill="#cbd5e1" stroke="#475569" stroke-width="0.9"/>
+                        </g>
+                        <!-- Grans fins caient -->
+                        <circle cx="37" cy="56" r="1.5" fill="#d97706"/>
+                        <circle cx="44" cy="60" r="1.5" fill="#b45309"/>
+                        <circle cx="50" cy="54" r="1.5" fill="#d97706"/>
+                        <circle cx="41" cy="64" r="1.3" fill="#f59e0b"/>
+                    </svg>`,
+                animatedSvg: `
+                    <svg viewBox="0 0 240 210" class="w-full h-full" style="filter: url(#obj-shadow-3d);">
+                        <!-- Munt de sorra fina 3D -->
+                        <path d="M56 190 Q120 142 184 190 Z" fill="url(#sand-3d)"/>
+                        
+                        <!-- Tamís metàl·lic 3D animat -->
+                        <g class="anim-sieve">
+                            <ellipse cx="120" cy="86" rx="74" ry="18" fill="url(#sieve-mesh-pattern)" stroke="#475569" stroke-width="1.5"/>
+                            <path d="M46 68 L46 86 A74 18 0 0 0 194 86 L194 68" fill="url(#metal-3d)" stroke="#334155" stroke-width="2.4"/>
+                            <ellipse cx="120" cy="68" rx="74" ry="18" fill="#e2e8f0" stroke="#334155" stroke-width="2.4"/>
+                            <ellipse cx="120" cy="68" rx="67" ry="14.5" fill="url(#sieve-mesh-pattern)"/>
+                            <!-- Pedres 3D retingudes -->
+                            <ellipse cx="86" cy="65" rx="13.5" ry="8.5" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/>
+                            <ellipse cx="118" cy="62" rx="15.5" ry="9.5" fill="#475569" stroke="#0f172a" stroke-width="1.5"/>
+                            <ellipse cx="150" cy="66" rx="12.5" ry="8" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+                            <ellipse cx="102" cy="55" rx="10.5" ry="6.2" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+                            <ellipse cx="135" cy="56" rx="11.5" ry="6.8" fill="#94a3b8" stroke="#334155" stroke-width="1.2"/>
+                        </g>
+
+                        <!-- Grans fins caient -->
+                        <g class="anim-sand-1">
+                            <circle cx="82" cy="102" r="2.5" fill="#d97706"/>
+                            <circle cx="114" cy="110" r="2.2" fill="#f59e0b"/>
+                            <circle cx="148" cy="104" r="2.5" fill="#d97706"/>
+                        </g>
+                        <g class="anim-sand-2">
+                            <circle cx="96" cy="100" r="2.2" fill="#f59e0b"/>
+                            <circle cx="128" cy="108" r="2.5" fill="#d97706"/>
+                            <circle cx="158" cy="102" r="2.2" fill="#f59e0b"/>
+                        </g>
+                        <g class="anim-sand-3">
+                            <circle cx="106" cy="99" r="2.2" fill="#d97706"/>
+                            <circle cx="138" cy="105" r="2.2" fill="#f59e0b"/>
+                        </g>
+
+                        <text x="120" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">Grava / Pedres grans retingudes</text>
+                        <text x="120" y="203" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">Sorra fina tamisada</text>
+                    </svg>`
+            },
+            {
+                id: 'magnetica',
+                type: 'hetero',
+                name: 'SEPARACIÓ MAGNÈTICA',
+                shortDesc: 'Sòlid magnètic + sòlid no magnètic. Un imant atrau el material ferromagnètic.',
+                exampleBadge: 'Llimadures de ferro i sorra',
+                categoryLabel: 'Mescla Heterogènia • Sòlid + Sòlid',
+                fullDesc: 'S’utilitza quan un dels components de la mescla té propietats magnètiques (com el ferro, el níquel o el cobalt) i la resta no. En apropar un imant, el metall queda adherit i la resta de la mescla es manté al recipient.',
+                property: 'Propietats magnètiques (ferromagnetisme) d’un dels components.',
+                materials: 'Imant potent (protegit amb un paper o bossa) i càpsula de Petri.',
+                examples: 'Separar llimadures de ferro de sorra o sofre, triatge industrial de metalls.',
+                animCaption: 'L’imant atrau selectivament les llimadures de ferro.',
+                icon3D: `
+                    <svg viewBox="0 0 88 92" class="w-16 h-16 sm:w-[74px] sm:h-[74px]" style="filter: url(#obj-shadow-3d);">
+                        <!-- Munt de sorra i llimadures 3D -->
+                        <path d="M16 80 Q44 58 72 80 Z" fill="url(#iron-pile-3d)"/>
+                        <path d="M22 80 Q44 65 68 80 Z" fill="url(#sand-3d)" opacity="0.65"/>
+                        <!-- Imant 3D de ferradura inclinat -->
+                        <g transform="rotate(-22 44 36)">
+                            <path d="M29 46 L29 25 A15 15 0 0 1 59 25 L59 46" fill="none" stroke="url(#magnet-red-3d)" stroke-width="10.5" stroke-linecap="butt"/>
+                            <!-- Línia de reflex al llom de l'imant -->
+                            <path d="M27 42 L27 25 A17 17 0 0 1 55 12" fill="none" stroke="#fecaca" stroke-width="1.5" opacity="0.65"/>
+                            <!-- Pols metàl·lics N/S -->
+                            <rect x="23.8" y="42" width="10.5" height="9" rx="1.2" fill="url(#metal-3d)" stroke="#334155" stroke-width="1"/>
+                            <rect x="53.8" y="42" width="10.5" height="9" rx="1.2" fill="url(#metal-3d)" stroke="#334155" stroke-width="1"/>
+                        </g>
+                        <!-- Llimadures volant i adherides -->
+                        <line x1="28" y1="56" x2="33" y2="51" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="33" y1="59" x2="36" y2="53" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+                        <line x1="53" y1="49" x2="57" y2="43" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="58" y1="52" x2="61" y2="46" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>`,
+                animatedSvg: `
+                    <svg viewBox="0 0 240 210" class="w-full h-full" style="filter: url(#obj-shadow-3d);">
+                        <!-- Ones magnètiques -->
+                        <ellipse cx="120" cy="88" rx="50" ry="18" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 4" class="anim-mag-wave"/>
+                        
+                        <!-- Imant de ferradura 3D -->
+                        <path d="M92 75 L92 44 A28 28 0 0 1 148 44 L148 75" fill="none" stroke="url(#magnet-red-3d)" stroke-width="19" stroke-linecap="butt"/>
+                        <path d="M87 70 L87 44 A33 33 0 0 1 142 18" fill="none" stroke="#fecaca" stroke-width="2" opacity="0.6"/>
+                        <rect x="82.5" y="67" width="19" height="16" rx="2" fill="url(#metal-3d)" stroke="#334155" stroke-width="1.5"/>
+                        <rect x="138.5" y="67" width="19" height="16" rx="2" fill="url(#metal-3d)" stroke="#334155" stroke-width="1.5"/>
+                        <text x="92" y="79" text-anchor="middle" font-size="10" font-weight="900" fill="#1e293b">N</text>
+                        <text x="148" y="79" text-anchor="middle" font-size="10" font-weight="900" fill="#1e293b">S</text>
+
+                        <!-- Base de sorra 3D -->
+                        <path d="M42 182 Q120 140 198 182 Z" fill="url(#sand-3d)"/>
+                        
+                        <!-- Llimadures de ferro metàl·liques atretes -->
+                        <g class="anim-iron-1">
+                            <rect x="86" y="129" width="11" height="4" rx="1.5" fill="#0f172a"/>
+                            <rect x="142" y="127" width="11" height="4" rx="1.5" fill="#1e293b"/>
+                        </g>
+                        <g class="anim-iron-2">
+                            <rect x="94" y="137" width="10" height="4" rx="1.5" fill="#1e293b"/>
+                            <rect x="136" y="135" width="10" height="4" rx="1.5" fill="#0f172a"/>
+                        </g>
+                        <g class="anim-iron-3">
+                            <rect x="84" y="145" width="11" height="4" rx="1.5" fill="#334155"/>
+                            <rect x="146" y="143" width="11" height="4" rx="1.5" fill="#0f172a"/>
+                        </g>
+
+                        <text x="120" y="199" text-anchor="middle" font-size="11" font-weight="800" fill="#854d0e">Sorra / Sofre (no magnètic)</text>
+                    </svg>`
+            },
+            {
+                id: 'centrifugacio',
+                type: 'hetero',
+                name: 'CENTRIFUGACIÓ',
+                shortDesc: 'Accelera la sedimentació per rotació ràpida.',
+                exampleBadge: 'Separació de sang',
+                categoryLabel: 'Mescla Heterogènia • Sòlid molt fi + Líquid',
+                fullDesc: 'Quan les partícules sòlides són tan petites que triguen molt a dipositar-se al fons per gravetat, la mescla es fa girar a gran velocitat en una centrifugadora. La força centrífuga empeny el component més dens cap al fons del tub.',
+                property: 'Diferència de densitat accelerada per rotació a alta velocitat.',
+                materials: 'Centrifugadora de laboratori i tubs d’assaig equilibrats.',
+                examples: 'Separar el plasma dels glòbuls de la sang, centrifugar la roba a la rentadora.',
+                animCaption: 'La rotació a alta velocitat compacta els components densos al fons.',
+                icon3D: `
+                    <svg viewBox="0 0 88 92" class="w-16 h-16 sm:w-[74px] sm:h-[74px]" style="filter: url(#obj-shadow-3d);">
+                        <!-- Ombra -->
+                        <ellipse cx="44" cy="79" rx="30" ry="4.5" fill="#64748b" opacity="0.35"/>
+                        <!-- Carcassa 3D de la centrifugadora de sobretaula -->
+                        <path d="M12 45 L16 69 Q17 75 26 76 L62 76 Q71 75 72 69 L76 45 Z" fill="url(#porcelain-3d)" stroke="#475569" stroke-width="1.7"/>
+                        <!-- Panell frontal de control -->
+                        <polygon points="24,62 64,62 62,73 26,73" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+                        <rect x="33" y="65" width="12" height="5" rx="1" fill="#0f172a"/>
+                        <circle cx="51" cy="67.5" r="2" fill="#22c55e"/>
+                        <circle cx="57" cy="67.5" r="2" fill="#0ea5e9"/>
+                        <!-- Tambor superior obert -->
+                        <ellipse cx="44" cy="45" rx="32" ry="14" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+                        <ellipse cx="44" cy="45" rx="25" ry="10.5" fill="#475569"/>
+                        <!-- Tubs amb taps vermells i sang separada -->
+                        <g transform="rotate(-38 29 42)">
+                            <rect x="26" y="34" width="6.5" height="16" rx="3" fill="url(#oil-3d)" stroke="#cbd5e1" stroke-width="1"/>
+                            <rect x="26" y="34" width="6.5" height="6" rx="2" fill="#dc2626"/>
+                            <rect x="25.5" y="48" width="7.5" height="3" rx="1" fill="#ef4444"/>
+                        </g>
+                        <g transform="rotate(38 59 42)">
+                            <rect x="55.5" y="34" width="6.5" height="16" rx="3" fill="url(#oil-3d)" stroke="#cbd5e1" stroke-width="1"/>
+                            <rect x="55.5" y="34" width="6.5" height="6" rx="2" fill="#dc2626"/>
+                            <rect x="55" y="48" width="7.5" height="3" rx="1" fill="#ef4444"/>
+                        </g>
+                        <!-- Eix central del rotor -->
+                        <ellipse cx="44" cy="45" rx="7" ry="4" fill="url(#metal-3d)" stroke="#1e293b" stroke-width="1.2"/>
+                    </svg>`,
+                animatedSvg: `
+                    <svg viewBox="0 0 240 210" class="w-full h-full" style="filter: url(#obj-shadow-3d);">
+                        <!-- Carcassa metàl·lica 3D -->
+                        <circle cx="120" cy="104" r="78" fill="url(#porcelain-3d)" stroke="#475569" stroke-width="3.2"/>
+                        <circle cx="120" cy="104" r="65" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+                        
+                        <!-- Rotor girant amb 4 tubs 3D -->
+                        <g class="anim-rotor">
+                            <line x1="62" y1="104" x2="178" y2="104" stroke="url(#metal-3d)" stroke-width="7"/>
+                            <line x1="120" y1="46" x2="120" y2="162" stroke="url(#metal-3d)" stroke-width="7"/>
+                            <circle cx="120" cy="104" r="13" fill="url(#metal-3d)" stroke="#334155" stroke-width="2"/>
+                            
+                            <!-- Tubs de sang (Plasma + Glòbuls vermells) -->
+                            <rect x="54" y="97" width="28" height="14" rx="6" fill="url(#oil-3d)" stroke="#ffffff" stroke-width="1.5"/>
+                            <rect x="54" y="97" width="10" height="14" rx="4" fill="url(#magnet-red-3d)"/>
+                            
+                            <rect x="158" y="97" width="28" height="14" rx="6" fill="url(#oil-3d)" stroke="#ffffff" stroke-width="1.5"/>
+                            <rect x="176" y="97" width="10" height="14" rx="4" fill="url(#magnet-red-3d)"/>
+
+                            <rect x="113" y="38" width="14" height="28" rx="6" fill="url(#oil-3d)" stroke="#ffffff" stroke-width="1.5"/>
+                            <rect x="113" y="38" width="14" height="10" rx="4" fill="url(#magnet-red-3d)"/>
+
+                            <rect x="113" y="142" width="14" height="28" rx="6" fill="url(#oil-3d)" stroke="#ffffff" stroke-width="1.5"/>
+                            <rect x="113" y="160" width="14" height="10" rx="4" fill="url(#magnet-red-3d)"/>
+                        </g>
+
+                        <!-- Fletxes de rotació -->
+                        <path d="M50 48 A88 88 0 0 1 86 23" fill="none" stroke="#327f96" stroke-width="3" stroke-linecap="round"/>
+                        <polygon points="86,18 94,23 85,28" fill="#327f96"/>
+
+                        <text x="120" y="199" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">Plasma (groc) i cèl·lules (vermell) separats</text>
+                    </svg>`
+            },
+
+            // ================= MESCLES HOMOGÈNIES =================
+            {
+                id: 'evaporacio',
+                type: 'homo',
+                name: 'EVAPORACIÓ / CRISTAL·LITZACIÓ',
+                shortDesc: 'Sòlid soluble + Líquid. S’evapora el dissolvent i cristal·litza el sòlid.',
+                exampleBadge: 'Aigua i sal (salines)',
+                categoryLabel: 'Mescla Homogènia • Sòlid dissolt en Líquid',
+                fullDesc: 'S’aplica per recuperar un sòlid dissolt en un líquid. En escalfar la dissolució (evaporació) o deixar-la reposar lentament (cristal·lització), el dissolvent passa a estat gasós i el solut forma cristalls purs al fons.',
+                property: 'Diferència de volatilitat (punt d’ebullició) entre el dissolvent i el solut.',
+                materials: 'Càpsula de porcellana o cristal·litzador, trípode, reixeta i bec Bunsen.',
+                examples: 'Obtenció de sal marina a les salines, cristal·lització de sucre o sulfat de coure.',
+                animCaption: 'L’aigua s’evapora i creixen cristalls purs al fons de la càpsula.',
+                icon3D: `
+                    <svg viewBox="0 0 88 92" class="w-16 h-16 sm:w-[74px] sm:h-[74px]" style="filter: url(#obj-shadow-3d);">
+                        <!-- Reixeta i trípode 3D -->
+                        <polygon points="16,46 72,46 66,51 22,51" fill="url(#sieve-mesh-pattern)" stroke="#475569" stroke-width="1.4"/>
+                        <line x1="24" y1="51" x2="18" y2="83" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="64" y1="51" x2="70" y2="83" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="44" y1="51" x2="44" y2="80" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Bec Bunsen i flama -->
+                        <rect x="40" y="72" width="8" height="11" fill="url(#metal-3d)" stroke="#475569" stroke-width="1"/>
+                        <rect x="34" y="81" width="20" height="3" rx="1" fill="#1e293b"/>
+                        <path d="M44 54 Q50 63 44 72 Q38 63 44 54 Z" fill="#0ea5e9"/>
+                        <path d="M44 58 Q47 64 44 71 Q41 64 44 58 Z" fill="#fef08a"/>
+                        <!-- Càpsula de porcellana 3D -->
+                        <path d="M20 33 Q44 52 68 33 Z" fill="url(#porcelain-3d)" stroke="#64748b" stroke-width="1.7"/>
+                        <ellipse cx="44" cy="33" rx="24" ry="5" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+                        <!-- Munt de cristalls de sal 3D -->
+                        <path d="M29 34 Q44 25 59 34 Z" fill="url(#crystal-3d)"/>
+                        <polygon points="36,34 40,27 44,34" fill="#ffffff" stroke="#94a3b8" stroke-width="0.7"/>
+                        <polygon points="43,35 48,26 53,35" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.7"/>
+                        <!-- Vapor -->
+                        <path d="M36 22 Q33 16 36 10" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M44 20 Q47 14 44 8" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M52 22 Q49 16 52 10" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>`,
+                animatedSvg: `
+                    <svg viewBox="0 0 240 210" class="w-full h-full" style="filter: url(#obj-shadow-3d);">
+                        <!-- Bec Bunsen metàl·lic 3D -->
+                        <rect x="112" y="166" width="16" height="28" fill="url(#metal-3d)" stroke="#475569" stroke-width="1.5"/>
+                        <rect x="98" y="191" width="44" height="7" rx="3" fill="#334155"/>
+                        <path d="M120 132 Q134 152 120 168 Q106 152 120 132 Z" fill="#f97316" class="anim-flame"/>
+                        <path d="M120 144 Q127 156 120 166 Q113 156 120 144 Z" fill="#fef08a" class="anim-flame"/>
+                        
+                        <!-- Trípode i reixeta 3D -->
+                        <polygon points="62,121 178,121 170,127 70,127" fill="url(#sieve-mesh-pattern)" stroke="#475569" stroke-width="1.8"/>
+                        <line x1="80" y1="127" x2="64" y2="196" stroke="#475569" stroke-width="4"/>
+                        <line x1="160" y1="127" x2="176" y2="196" stroke="#475569" stroke-width="4"/>
+
+                        <!-- Càpsula de porcellana 3D -->
+                        <path d="M72 94 Q120 140 168 94 Z" fill="url(#porcelain-3d)" stroke="#64748b" stroke-width="2.4"/>
+                        <ellipse cx="120" cy="94" rx="48" ry="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+                        
+                        <!-- Cristalls 3D creixent -->
+                        <g class="anim-crystal">
+                            <polygon points="98,96 105,82 112,96 105,103" fill="url(#crystal-3d)" stroke="#0284c7" stroke-width="1.2"/>
+                            <polygon points="114,98 123,79 132,98 123,106" fill="url(#crystal-3d)" stroke="#0284c7" stroke-width="1.2"/>
+                            <polygon points="131,95 138,83 145,95 138,101" fill="url(#crystal-3d)" stroke="#0284c7" stroke-width="1.2"/>
+                        </g>
+
+                        <!-- Vapor pujant -->
+                        <path d="M98 80 Q91 68 98 56" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" class="anim-steam-1"/>
+                        <path d="M120 75 Q127 63 120 51" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" class="anim-steam-2"/>
+                        <path d="M142 80 Q135 68 142 56" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" class="anim-steam-3"/>
+
+                        <text x="120" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">Vapor de dissolvent</text>
+                    </svg>`
+            },
+            {
+                id: 'destillacio',
+                type: 'homo',
+                name: 'DESTIL·LACIÓ',
+                shortDesc: 'Líquids miscibles amb diferent punt d’ebullició (o sòlid + líquid recuperant el líquid).',
+                exampleBadge: 'Aigua i alcohol / Aigua de mar per destil·lar',
+                categoryLabel: 'Mescla Homogènia • Líquid + Líquid (o Sòlid + Líquid)',
+                fullDesc: 'Permet separar líquids miscibles amb punts d’ebullició diferents. En escalfar la mescla, el component més volàtil bull primer, passa pel tub refrigerant on es condensa i es recull pur en un altre recipient.',
+                property: 'Diferència en el punt d’ebullició dels components.',
+                materials: 'Matràs de destil·lació, termòmetre, tub refrigerant, font de calor i matràs Erlenmeyer.',
+                examples: 'Separar aigua (100 °C) i alcohol (78 °C), obtenir aigua destil·lada.',
+                animCaption: 'El vapor es condensa dins del tub refrigerant i cau pur al matràs.',
+                icon3D: `
+                    <svg viewBox="0 0 88 92" class="w-16 h-16 sm:w-[74px] sm:h-[74px]" style="filter: url(#obj-shadow-3d);">
+                        <!-- Suport vertical esquerre -->
+                        <rect x="10" y="10" width="2.8" height="72" fill="#475569"/>
+                        <rect x="6" y="80" width="14" height="3" fill="#334155"/>
+                        <line x1="12" y1="30" x2="23" y2="30" stroke="#64748b" stroke-width="2"/>
+                        <!-- Flama Bunsen -->
+                        <path d="M25 66 Q29 74 25 81 Q21 74 25 66 Z" fill="#f97316"/>
+                        <path d="M25 70 Q27 75 25 80 Q23 75 25 70 Z" fill="#fde047"/>
+                        <!-- Matràs rodó 3D -->
+                        <circle cx="25" cy="50" r="13.5" fill="url(#glass-3d)" stroke="#475569" stroke-width="1.7"/>
+                        <path d="M12.5 52 A13.5 13.5 0 0 0 37.5 52 Z" fill="url(#amber-3d)" opacity="0.85"/>
+                        <rect x="22" y="21" width="6" height="16" fill="url(#glass-3d)" stroke="#475569" stroke-width="1.5"/>
+                        <!-- Termòmetre -->
+                        <line x1="25" y1="12" x2="25" y2="34" stroke="#dc2626" stroke-width="1.6"/>
+                        <!-- Tub refrigerant de Liebig 3D -->
+                        <line x1="28" y1="27" x2="64" y2="47" stroke="#475569" stroke-width="2.5"/>
+                        <rect x="34" y="29" width="24" height="9" rx="3.5" transform="rotate(29 46 33.5)" fill="url(#water-3d)" opacity="0.6" stroke="#0284c7" stroke-width="1.2"/>
+                        <!-- Matràs Erlenmeyer receptor 3D -->
+                        <polygon points="62,55 70,55 77,81 55,81" fill="url(#glass-3d)" stroke="#475569" stroke-width="1.6" stroke-linejoin="round"/>
+                        <polygon points="58,70 74,70 76.2,80 55.8,80" fill="url(#water-3d)"/>
+                    </svg>`,
+                animatedSvg: `
+                    <svg viewBox="0 0 240 210" class="w-full h-full" style="filter: url(#obj-shadow-3d);">
+                        <!-- Suport metàl·lic 3D -->
+                        <rect x="18" y="24" width="5" height="170" rx="2" fill="url(#metal-3d)" stroke="#475569" stroke-width="1"/>
+                        <rect x="10" y="190" width="26" height="5" rx="2" fill="#334155"/>
+                        <rect x="22" y="72" width="28" height="4" fill="url(#metal-3d)"/>
+
+                        <!-- Flama escalfant -->
+                        <path d="M56 156 Q65 170 56 184 Q47 170 56 156 Z" fill="#f97316" class="anim-flame"/>
+                        <path d="M56 164 Q61 172 56 181 Q51 172 56 164 Z" fill="#fde047" class="anim-flame"/>
+                        
+                        <!-- Matràs de destil·lació 3D -->
+                        <circle cx="56" cy="126" r="29" fill="url(#glass-3d)" stroke="#475569" stroke-width="2.4"/>
+                        <path d="M29 130 A29 29 0 0 0 83 130 Z" fill="url(#amber-3d)" opacity="0.82"/>
+                        <ellipse cx="56" cy="130" rx="27" ry="4" fill="#fde68a" opacity="0.85"/>
+                        <rect x="49" y="62" width="14" height="37" fill="url(#glass-3d)" stroke="#475569" stroke-width="2.4"/>
+                        <!-- Termòmetre -->
+                        <line x1="56" y1="42" x2="56" y2="86" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round"/>
+                        
+                        <!-- Bombolles -->
+                        <circle cx="48" cy="142" r="3" fill="#ffffff" class="anim-bubble-1"/>
+                        <circle cx="63" cy="145" r="2.5" fill="#ffffff" class="anim-bubble-2"/>
+
+                        <!-- Tub lateral i Refrigerant 3D -->
+                        <path d="M63 78 L168 124" fill="none" stroke="#475569" stroke-width="4.5"/>
+                        <rect x="85" y="83" width="70" height="24" rx="7" transform="rotate(23.5 120 95)" fill="url(#water-3d)" opacity="0.48" stroke="#0284c7" stroke-width="2"/>
+                        
+                        <!-- Flux de vapor condensant-se -->
+                        <path d="M56 96 L56 78 L168 124" fill="none" stroke="#0ea5e9" stroke-width="2.8" class="anim-vapor-path"/>
+
+                        <!-- Gotes caient -->
+                        <path d="M174 131 Q178 137 174 140 Q170 137 174 131 Z" fill="url(#water-3d)" class="anim-drop"/>
+
+                        <!-- Matràs col·lector Erlenmeyer 3D -->
+                        <polygon points="165,146 183,146 198,190 150,190" fill="url(#glass-3d)" stroke="#475569" stroke-width="2.4" stroke-linejoin="round"/>
+                        <polygon points="156,173 192,173 197,189 151,189" fill="url(#water-3d)"/>
+
+                        <text x="122" y="66" font-size="10.5" font-weight="800" fill="#0369a1">Tub refrigerant</text>
+                        <text x="174" y="203" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">Destil·lat pur</text>
+                    </svg>`
+            },
+            {
+                id: 'cromatografia',
+                type: 'homo',
+                name: 'CROMATOGRAFIA',
+                shortDesc: 'Components que es mouen a diferent velocitat sobre un suport (fase mòbil vs fixa).',
+                exampleBadge: 'Separació de pigments / Tinta de retolador',
+                categoryLabel: 'Mescla Homogènia • Components amb diferent afinitat',
+                fullDesc: 'Separa els components d’una mescla aprofitant que cadascun es desplaça a diferent velocitat arrossegat per un dissolvent (fase mòbil) a través d’un suport porós com el paper (fase estacionària).',
+                property: 'Diferent solubilitat en la fase mòbil i adherència a la fase estacionària.',
+                materials: 'Paper de cromatografia, vas de precipitats, dissolvent (alcohol/aigua) i mostra.',
+                examples: 'Separar els colors de la tinta d’un retolador, extreure pigments de fulles verdes.',
+                animCaption: 'El dissolvent puja per capil·laritat i separa els pigments per velocitat.',
+                icon3D: `
+                    <svg viewBox="0 0 88 92" class="w-16 h-16 sm:w-[74px] sm:h-[74px]" style="filter: url(#obj-shadow-3d);">
+                        <ellipse cx="44" cy="83" rx="21" ry="3.5" fill="#94a3b8" opacity="0.35"/>
+                        <!-- Vas de precipitats 3D -->
+                        <path d="M23 22 L23 78 Q23 82 28 82 L60 82 Q65 82 65 78 L65 22" fill="url(#glass-3d)" stroke="#475569" stroke-width="1.7"/>
+                        <!-- Dissolvent al fons -->
+                        <rect x="24.5" y="66" width="39" height="14.5" rx="2" fill="url(#water-3d)" opacity="0.72"/>
+                        <ellipse cx="44" cy="66" rx="19.5" ry="3" fill="#e0f2fe" opacity="0.9"/>
+                        <!-- Vareta de suport -->
+                        <line x1="19" y1="22" x2="69" y2="22" stroke="url(#metal-3d)" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Tira de paper de cromatografia -->
+                        <rect x="35" y="16" width="18" height="56" rx="1" fill="#fffbeb" stroke="#94a3b8" stroke-width="1.2"/>
+                        <!-- Franja de pigments en degradat arc de Sant Martí (com la mostra) -->
+                        <rect x="38" y="25" width="12" height="34" rx="3" fill="url(#chroma-rainbow)" opacity="0.88"/>
+                        <ellipse cx="44" cy="22" rx="21" ry="3.8" fill="none" stroke="#64748b" stroke-width="1.5"/>
+                        <!-- Reflex de vidre -->
+                        <line x1="27" y1="28" x2="27" y2="76" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+                    </svg>`,
+                animatedSvg: `
+                    <svg viewBox="0 0 240 210" class="w-full h-full" style="filter: url(#obj-shadow-3d);">
+                        <ellipse cx="120" cy="193" rx="54" ry="6" fill="#94a3b8" opacity="0.35"/>
+                        <!-- Vas de precipitats 3D -->
+                        <path d="M68 35 L68 182 Q68 190 77 190 L163 190 Q172 190 172 182 L172 35" fill="url(#glass-3d)" stroke="#475569" stroke-width="2.4"/>
+                        <!-- Vareta de suport metàl·lica 3D -->
+                        <line x1="56" y1="35" x2="184" y2="35" stroke="url(#metal-3d)" stroke-width="5" stroke-linecap="round"/>
+                        
+                        <!-- Dissolvent al fons -->
+                        <rect x="70" y="155" width="100" height="33" rx="4" fill="url(#water-3d)" opacity="0.78"/>
+                        <ellipse cx="120" cy="155" rx="50" ry="5" fill="#e0f2fe" opacity="0.9"/>
+
+                        <!-- Tira de paper de cromatografia -->
+                        <rect x="95" y="35" width="50" height="136" fill="#fffbeb" stroke="#cbd5e1" stroke-width="2"/>
+                        <!-- Front del dissolvent pujant -->
+                        <rect x="96" y="148" width="48" height="10" fill="#bae6fd" opacity="0.65" class="anim-solvent"/>
+
+                        <!-- Taques de pigments separant-se -->
+                        <circle cx="120" cy="140" r="6.5" fill="#2563eb" class="anim-pig-blue"/>
+                        <circle cx="120" cy="140" r="6.5" fill="#eab308" class="anim-pig-yellow"/>
+                        <circle cx="120" cy="140" r="6.5" fill="#dc2626" class="anim-pig-red"/>
+
+                        <ellipse cx="120" cy="35" rx="52" ry="6" fill="none" stroke="#64748b" stroke-width="2"/>
+                        <line x1="75" y1="44" x2="75" y2="180" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+
+                        <text x="177" y="75" font-size="10.5" font-weight="800" fill="#1d4ed8">Més ràpid</text>
+                        <text x="177" y="123" font-size="10.5" font-weight="800" fill="#b91c1c">Més lent</text>
+                        <text x="120" y="203" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">Dissolvent (Fase mòbil)</text>
+                    </svg>`
+            },
+            {
+                id: 'extraccio',
+                type: 'homo',
+                name: 'EXTRACCIÓ AMB DISSOLVENT',
+                shortDesc: 'Separació d’un component soluble en un dissolvent específic.',
+                exampleBadge: 'Infusions / Extreure cafeïna',
+                categoryLabel: 'Mescla • Solubilitat selectiva',
+                fullDesc: 'Consisteix a afegir un dissolvent específic que dissol només un dels components de la mescla (el solut d’interès), deixant la resta sense dissoldre per poder-los separar posteriorment.',
+                property: 'Diferència de solubilitat en un dissolvent determinat.',
+                materials: 'Matràs Erlenmeyer, dissolvent adequat (aigua calenta, alcohol, etc.) i filtre.',
+                examples: 'Preparar una infusió de te o camamilla, extreure la cafeïna del cafè, perfums.',
+                animCaption: 'El dissolvent extreu selectivament el solut i canvia de color.',
+                icon3D: `
+                    <svg viewBox="0 0 88 92" class="w-16 h-16 sm:w-[74px] sm:h-[74px]" style="filter: url(#obj-shadow-3d);">
+                        <ellipse cx="44" cy="83" rx="25" ry="3.8" fill="#94a3b8" opacity="0.35"/>
+                        <!-- Matràs Erlenmeyer 3D -->
+                        <polygon points="35,19 53,19 69,78 19,78" fill="url(#glass-3d)" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+                        <!-- Tap de suro natural 3D -->
+                        <polygon points="36,10 52,10 50.5,20 37.5,20" fill="url(#cork-3d)" stroke="#78350f" stroke-width="1.2"/>
+                        <ellipse cx="44" cy="10" rx="8" ry="1.8" fill="#f59e0b" opacity="0.6"/>
+                        <!-- Extracte d'infusió ambre 3D -->
+                        <polygon points="26,51 62,51 67.5,76.5 20.5,76.5" fill="url(#amber-3d)" opacity="0.9"/>
+                        <ellipse cx="44" cy="51" rx="18" ry="3.2" fill="#fef08a" opacity="0.85"/>
+                        <!-- Fulles d'infusió al fons -->
+                        <ellipse cx="35" cy="74" rx="6" ry="2.2" fill="#15803d"/>
+                        <ellipse cx="46" cy="75" rx="7" ry="2.2" fill="#14532d"/>
+                        <ellipse cx="55" cy="74" rx="5.5" ry="2" fill="#166534"/>
+                        <!-- Reflex especular -->
+                        <line x1="36" y1="24" x2="24" y2="72" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
+                    </svg>`,
+                animatedSvg: `
+                    <svg viewBox="0 0 240 210" class="w-full h-full" style="filter: url(#obj-shadow-3d);">
+                        <g class="anim-swirl">
+                            <!-- Matràs Erlenmeyer 3D -->
+                            <polygon points="103,26 137,26 176,175 64,175" fill="url(#glass-3d)" stroke="#475569" stroke-width="2.4" stroke-linejoin="round"/>
+                            <!-- Líquid base -->
+                            <polygon points="81,112 159,112 174,173 66,173" fill="#fef3c7"/>
+                            <!-- Extracte agafant color 3D -->
+                            <polygon points="81,112 159,112 174,173 66,173" fill="url(#amber-3d)" class="anim-extract-color"/>
+                            <ellipse cx="120" cy="112" rx="39" ry="5" fill="#fef9c3" opacity="0.88"/>
+                            
+                            <!-- Fulles / Matèria sòlida al fons -->
+                            <ellipse cx="100" cy="167" rx="13" ry="4.5" fill="#15803d"/>
+                            <ellipse cx="123" cy="168" rx="15" ry="4.5" fill="#14532d"/>
+                            <ellipse cx="143" cy="166" rx="11" ry="4.5" fill="#166534"/>
+
+                            <!-- Partícules extretes difonent-se -->
+                            <circle cx="104" cy="155" r="3.5" fill="#92400e" class="anim-diffuse-1"/>
+                            <circle cx="122" cy="158" r="4" fill="#78350f" class="anim-diffuse-2"/>
+                            <circle cx="138" cy="154" r="3.5" fill="#92400e" class="anim-diffuse-3"/>
+
+                            <!-- Reflex de vidre -->
+                            <line x1="106" y1="36" x2="76" y2="160" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+                        </g>
+
+                        <!-- Tap de suro 3D -->
+                        <polygon points="105,12 135,12 132,27 108,27" fill="url(#cork-3d)" stroke="#78350f" stroke-width="1.8"/>
+                        <ellipse cx="120" cy="12" rx="15" ry="3" fill="#f59e0b" opacity="0.6"/>
+
+                        <text x="120" y="199" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">El dissolvent absorbeix el component soluble</text>
+                    </svg>`
+            }
+        ];
+
+        // Renderitzar les targetes amb textures 3D i pedestal d'estudi
+        function renderInfographicCards() {
+            const heteroContainer = document.getElementById('hetero-list');
+            const homoContainer = document.getElementById('homo-list');
+
+            techniquesData.forEach((tech) => {
+                const isHetero = tech.type === 'hetero';
+                const pillClass = isHetero ? 'pill-3d-teal' : 'pill-3d-coral';
+                const borderHover = isHetero ? 'hover:border-[#327f96]' : 'hover:border-[#d96c43]';
+                const ringColor = isHetero ? 'text-[#256477]' : 'text-[#b8532d]';
+
+                const card = document.createElement('article');
+                card.className = `mescles-metode method-card-3d rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 ${borderHover}`;
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('aria-label', `Veure animació i explicació de ${tech.name}`);
+
+                card.innerHTML = `
+                    <!-- Il·lustració d'estudi 3D de laboratori -->
+                    <div class="studio-pedestal w-[72px] h-[72px] sm:w-[80px] sm:h-[80px] rounded-2xl border border-slate-200/90 flex items-center justify-center shrink-0">
+                        ${tech.icon3D}
+                    </div>
+
+                    <!-- Contingut del mètode -->
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="${pillClass} text-white text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-xl tracking-wide inline-flex items-center gap-1.5">
+                                ${tech.name}
+                            </span>
+                            <span class="pulse-ring relative w-7 h-7 rounded-full bg-white border border-slate-200 shadow-xs flex items-center justify-center ${ringColor} shrink-0" title="Clica per veure l'animació 3D">
+                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 font-medium leading-snug">
+                            ${tech.shortDesc}
+                        </p>
+                        <div class="example-chip-3d mt-2 inline-block text-slate-800 text-[11px] sm:text-xs font-medium px-2.5 py-1 rounded-lg">
+                            <strong class="font-extrabold text-slate-900">Exemple:</strong> ${tech.exampleBadge}
+                        </div>
+                    </div>
+                `;
+
+                card.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openModal(tech);
+                });
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openModal(tech);
+                    }
+                });
+
+                if (isHetero) {
+                    heteroContainer.appendChild(card);
+                } else {
+                    homoContainer.appendChild(card);
+                }
+            });
+        }
+
+        // Gestió del Pop-up centrat
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalHeader = document.getElementById('modal-header');
+        const modalCategory = document.getElementById('modal-category');
+        const modalTitle = document.getElementById('modal-title');
+        const modalAnimContainer = document.getElementById('modal-animation-container');
+        const modalAnimCaption = document.getElementById('modal-anim-caption');
+        const modalDescription = document.getElementById('modal-description');
+        const modalProperty = document.getElementById('modal-property');
+        const modalMaterials = document.getElementById('modal-materials');
+        const modalExamples = document.getElementById('modal-examples');
+
+        function openModal(tech) {
+            const isHetero = tech.type === 'hetero';
+            modalHeader.className = `px-6 py-4 text-white flex items-center justify-between ${
+                isHetero ? 'header-3d-teal' : 'header-3d-coral'
+            }`;
+
+            modalCategory.textContent = tech.categoryLabel;
+            modalTitle.textContent = tech.name;
+            modalAnimContainer.innerHTML = tech.animatedSvg;
+            modalAnimCaption.textContent = tech.animCaption;
+            modalDescription.textContent = tech.fullDesc;
+            modalProperty.textContent = tech.property;
+            modalMaterials.textContent = tech.materials;
+            modalExamples.textContent = tech.examples;
+
+            modalOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            if (!modalOverlay.classList.contains('active')) return;
+            modalOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Tancar en clicar a qualsevol lloc de fora o als botons de tancar
+        modalOverlay.addEventListener('click', closeModal);
+        document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+        document.getElementById('modal-close-footer').addEventListener('click', closeModal);
+
+        // Tancar en prémer ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', renderInfographicCards);
+    </script>
+</body>
+</html>

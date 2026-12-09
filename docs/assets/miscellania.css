@@ -94,3 +94,10 @@ html[data-theme="dark"] a.miscellania-download:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.miscellania-comparison-followup {
+  margin-top: 2.5rem;
+}
+.miscellania-comparison-followup iframe {
+  background: #e4eff7;
+}
