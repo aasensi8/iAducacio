@@ -50,6 +50,11 @@ html[data-theme="dark"] a.miscellania-download:hover {
 .miscellania-classroom > p {
   max-width: 76ch;
 }
+.miscellania-infografies > .news-intro,
+.miscellania-infografies .miscellania-comparison > p,
+.miscellania-infografies .miscellania-classroom > p {
+  max-width: none;
+}
 .miscellania-comparison-grid {
   display: grid;
   gap: 1.5rem;
