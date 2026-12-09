@@ -106,3 +106,12 @@ html[data-theme="dark"] a.miscellania-download:hover {
 .miscellania-comparison-followup iframe {
   background: #e4eff7;
 }
+
+.miscellania-infografies > .miscellania-classroom {
+  margin: 0 0 2.5rem;
+}
+.miscellania-comparison-followup > h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
