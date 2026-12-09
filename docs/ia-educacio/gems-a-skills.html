@@ -23,9 +23,9 @@
 html{scroll-padding-top:24px}aside.menu{top:24px;max-height:calc(100vh - 48px)}@media(max-width:760px){#menu-toggle{margin:12px 10px}aside.menu{top:auto;max-height:none}}</style><link rel="stylesheet" href="../assets/site.css"><style>.document-enrichment{margin:32px 0;padding:24px;border:1px solid #bad5e7;border-left:5px solid #dfa525;border-radius:16px;background:linear-gradient(135deg,#fffaf0,#f0f8ff)}.document-enrichment h2{margin-top:0}.document-enrichment a{overflow-wrap:anywhere}</style><link rel="stylesheet" href="../assets/subpages.css"><link rel="stylesheet" href="../assets/preferences.css"><script src="../assets/preferences.js"></script><style>.skills-guide{width:100%;max-width:none}.skills-guide figure{margin:30px 0}.skills-guide figure img{display:block;max-width:100%;height:auto;border:1px solid #d3e1e9;border-radius:10px}.skills-guide figcaption{font-size:.86em;line-height:1.55;color:#526b79;margin-top:8px}.skills-guide .note{padding:20px 24px;border-left:4px solid #dfa525;background:#fff8e8;border-radius:8px;overflow-wrap:anywhere}.skills-guide blockquote{margin:22px 0;padding:16px 24px;border-left:4px solid #4c9ac5;background:#eef6fc}.skills-guide img{max-width:100%;height:auto}.skills-guide .article-source{border-top:1px solid #c7dcea;margin-top:36px}.skills-logo{display:flex;align-items:center;gap:12px}.skills-logo img{width:48px;height:48px}.skills-guide h2{margin-top:36px}@media(max-width:600px){.skills-guide .note{padding:15px}}</style><style>.skills-guide .hero{grid-template-columns:minmax(0,1fr)}.skills-heading{display:flex;align-items:center;gap:16px}.skills-symbol{display:inline-block;flex:none;width:56px;height:56px;border-radius:50%;background:#f6f5f5 url('../assets/gemini-personalitza-habilitats.png') no-repeat -43px -398px;background-size:1039px 927px}.skills-infographic{margin:28px 0;text-align:center}.skills-infographic a{display:inline-block;max-width:320px;border-radius:12px;box-shadow:0 4px 18px #133c5526}.skills-infographic a:focus-visible{outline:3px solid #d89520;outline-offset:4px}.skills-infographic img{display:block;width:100%;height:auto;border-radius:12px}.skills-infographic figcaption{max-width:760px;margin:12px auto;line-height:1.5}.skills-image-dialog{width:min(96vw,1160px);max-width:none;max-height:92vh;overflow:auto;padding:16px;border:0;border-radius:14px;background:#fff;color:#12344d}.skills-image-dialog::backdrop{background:#061a2ad9}.skills-image-dialog img{display:block;width:1122px;max-width:none;height:auto;margin:auto}.skills-image-close{display:block;margin:0 0 14px auto}.skills-image-scroll{overflow:auto;max-height:75vh}.skills-image-dialog p{font-size:14px}@media(max-width:600px){.skills-symbol{width:48px;height:48px;background-size:890px 794px;background-position:-37px -340px}.skills-heading{gap:10px}}</style><style>.skills-intro{display:flow-root}.skills-guide figure.skills-infographic{float:right;width:min(32%,280px);margin:4px 0 20px 30px;text-align:center}.skills-infographic figcaption{font-size:12px;line-height:1.45}.skills-section-divider{clear:both;display:flex;align-items:center;gap:15px;margin:42px 0 16px;color:#17658f;font-size:12px;font-weight:800;letter-spacing:.14em}.skills-section-divider:after{content:"";height:2px;flex:1;background:#bdd6e5}.skills-image-dialog{width:min(92vw,650px);max-height:90vh}.skills-image-scroll{max-height:72vh;overflow:auto;text-align:center}.skills-image-dialog img{width:auto;max-width:100%;max-height:68vh;height:auto;object-fit:contain;margin:auto}@media(max-width:700px){.skills-guide figure.skills-infographic{float:none;width:min(100%,280px);margin:20px auto}}</style><style>
 .skills-guide .skills-practice-shot{width:min(100%,var(--skills-shot-width));margin:22px auto}
 .skills-practice-shot img{width:100%}
-.skills-reference-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;gap:24px}
-.skills-reference-layout > div > :first-child{margin-top:0}
-.skills-guide .skills-reference-layout .skills-practice-shot{margin:0 auto 18px}
+.skills-step-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;gap:24px}
+.skills-step-layout > div > :first-child{margin-top:0}
+.skills-guide .skills-step-layout .skills-practice-shot{margin:0 0 18px auto}
 .skills-guide .skills-sharing tbody th[scope="row"] a{color:#fff}
 .skills-guide .skills-sharing tbody th[scope="row"] a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .skills-sharing .skills-control-shot{position:relative;display:table;max-width:100%}
@@ -35,7 +35,7 @@ html{scroll-padding-top:24px}aside.menu{top:24px;max-height:calc(100vh - 48px)}@
 .skills-shot-add{--arrow-x:73%;--arrow-y:21.5%;--arrow-angle:90deg}
 .skills-shot-download{--arrow-x:38%;--arrow-y:61%}
 .skills-shot-upload{--arrow-x:58%;--arrow-y:78.5%}
-@media(max-width:740px){.skills-reference-layout{grid-template-columns:minmax(0,1fr);gap:10px}}
+@media(max-width:740px){.skills-step-layout{grid-template-columns:minmax(0,1fr);gap:10px}.skills-guide .skills-step-layout .skills-practice-shot{margin-inline:auto}}
 .skills-sharing-captures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}
 .skills-guide .skills-sharing-captures figure{margin:0;min-width:0}
 .skills-sharing figure img{width:auto;max-height:430px;object-fit:contain}
@@ -54,14 +54,22 @@ html[data-theme=dark] .skills-sharing figcaption{color:#c3d6e5}
 <ul><li>Recollir les dades necessàries abans de començar el disseny.</li><li>Proposar un context i un repte adequats al grup.</li><li>Relacionar competències, sabers, objectius i criteris d’avaluació.</li><li>Organitzar activitats coherents amb el temps disponible i preveure mesures d’inclusió.</li><li>Dissenyar instruments d’avaluació i materials complementaris.</li></ul>
 <p>Gemini pot aplicar automàticament una habilitat activada quan considera que és pertinent; també podem indicar-li explícitament que la faci servir.</p>
 <h2>Pas 1. Accedeix a l’espai d’habilitats</h2>
-<ol><li>Entra a <a href="https://gemini.google.com/">Gemini</a> i inicia la sessió.</li><li>Al menú lateral, selecciona <strong>Personalitza</strong>.</li><li>Accedeix a <strong>Habilitats</strong>.</li><li>Selecciona <strong>Crea</strong> i, després, <strong>Crea manualment</strong>.</li></ol>
-<figure class="skills-practice-shot" style="--skills-shot-width:400px"><a href="../assets/habilitats-crea.jpg"><img src="../assets/habilitats-crea.jpg" alt="Menú d’habilitats amb fletxes al botó Crea i a l’opció Crea manualment" loading="lazy"></a><figcaption><strong>Imatge 1.</strong> Obre el menú «Crea» (1) i selecciona «Crea manualment» (2). Captura de Gemini amb indicadors afegits mitjançant IA.</figcaption></figure>
-<p>Els noms dels botons poden variar segons l’idioma, el compte o la versió. Consulta les opcions disponibles a la <a href="https://support.google.com/gemini/answer/17094296?hl=en">guia oficial de Google</a>.</p>
+<div class="skills-step-layout">
+  <div>
+    <ol><li>Entra a <a href="https://gemini.google.com/">Gemini</a> i inicia la sessió.</li><li>Al menú lateral, selecciona <strong>Personalitza</strong>.</li><li>Accedeix a <strong>Habilitats</strong>.</li><li>Selecciona <strong>Crea</strong> i, després, <strong>Crea manualment</strong>.</li></ol>
+    <p>Els noms dels botons poden variar segons l’idioma, el compte o la versió. Consulta les opcions disponibles a la <a href="https://support.google.com/gemini/answer/17094296?hl=en">guia oficial de Google</a>.</p>
+  </div>
+  <figure class="skills-practice-shot" style="--skills-shot-width:400px"><a href="../assets/habilitats-crea.jpg"><img src="../assets/habilitats-crea.jpg" alt="Menú d’habilitats amb fletxes al botó Crea i a l’opció Crea manualment" loading="lazy"></a><figcaption><strong>Imatge 1.</strong> Obre el menú «Crea» (1) i selecciona «Crea manualment» (2). Captura de Gemini amb indicadors afegits mitjançant IA.</figcaption></figure>
+</div>
 <h2>Pas 2. Emplena les dades de la skill</h2>
-<figure class="skills-practice-shot" style="--skills-shot-width:535px"><a href="../assets/habilitats-editor.jpg"><img src="../assets/habilitats-editor.jpg" alt="Formulari de creació d’una habilitat: nom, descripció, instruccions, afegir fitxers i crear" loading="lazy"></a><figcaption><strong>Imatge 2.</strong> Emplena el nom (1), la descripció (2) i les instruccions (3). Si vols, afegeix documents (4) i, quan hagis acabat, selecciona «Crea» (5). Captura amb indicadors afegits mitjançant IA.</figcaption></figure>
-<h3>1. Nom</h3><p><strong>Dissenyador de situacions d’aprenentatge per a l’ESO</strong></p>
-<h3>2. Descripció</h3><p>Ajuda a dissenyar situacions d’aprenentatge competencials i inclusives per a l’ESO a Catalunya, a partir del context del grup i del currículum vigent.</p>
-<h3>3. Instruccions</h3><p>Copia el text següent al camp <strong>Instruccions</strong>. Pots adaptar-lo a les necessitats i als acords del teu centre.</p>
+<div class="skills-step-layout">
+  <div>
+    <h3>1. Nom</h3><p><strong>Dissenyador de situacions d’aprenentatge per a l’ESO</strong></p>
+    <h3>2. Descripció</h3><p>Ajuda a dissenyar situacions d’aprenentatge competencials i inclusives per a l’ESO a Catalunya, a partir del context del grup i del currículum vigent.</p>
+    <h3>3. Instruccions</h3><p>Copia el text següent al camp <strong>Instruccions</strong>. Pots adaptar-lo a les necessitats i als acords del teu centre.</p>
+  </div>
+  <figure class="skills-practice-shot" style="--skills-shot-width:535px"><a href="../assets/habilitats-editor.jpg"><img src="../assets/habilitats-editor.jpg" alt="Formulari de creació d’una habilitat: nom, descripció, instruccions, afegir fitxers i crear" loading="lazy"></a><figcaption><strong>Imatge 2.</strong> Emplena el nom (1), la descripció (2) i les instruccions (3). Si vols, afegeix documents (4) i, quan hagis acabat, selecciona «Crea» (5). Captura amb indicadors afegits mitjançant IA.</figcaption></figure>
+</div>
 <h2>Pas 3. Copia les instruccions de la skill</h2>
 <div class="note">
 <p><strong>Rol i finalitat</strong></p>
@@ -89,7 +97,7 @@ html[data-theme=dark] .skills-sharing figcaption{color:#c3d6e5}
 <p>Al final, ofereix la possibilitat de preparar materials complementaris llestos per adaptar a l’aula, com ara fitxes, guions, tiquets de sortida o graelles d’observació. Si es demana un document editable, prepara’l o indica com traslladar-hi el contingut segons les eines disponibles.</p>
 </div>
 <h2>Pas 4. Afegeix documents de referència</h2>
-<div class="skills-reference-layout">
+<div class="skills-step-layout">
   <div>
 <p>Per donar més context a la skill, selecciona <strong>Afegeix fitxers</strong>, a la part superior de la pantalla de creació. S’obrirà una finestra des de la qual podràs seleccionar documents del dispositiu o triar una de les altres fonts disponibles.</p>
 
