@@ -8,6 +8,10 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Carreguem fonts modernes i tècniques (Inter i Orbitron / JetBrains Mono) -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+        const vistaCompacta = new URLSearchParams(location.search).get('vista') === 'compacta';
+        if (vistaCompacta) document.documentElement.classList.add('gasos-compacte');
+    </script>
     <style>
         /* Estils personalitzats per aconseguir l'estètica metàl·lica, industrial i amb relleu 3D */
         body {
@@ -87,6 +91,140 @@
             width: 100%;
             height: 100%;
         }
+
+        /* Vista compacta per a la comparació al costat de la infografia fixa. */
+        .gasos-compacte body {
+            box-sizing: border-box;
+            display: block;
+            margin: 0;
+            padding: 2vw;
+        }
+        .gasos-compacte main {
+            display: grid;
+            max-width: none;
+            height: calc(100dvh - 4vw);
+            gap: 1.5vw;
+            grid-template-rows: auto repeat(3, minmax(0, 1fr));
+        }
+        .gasos-compacte main.space-y-6 > .metal-panel {
+            margin: 0;
+            border-radius: 2vw;
+        }
+        .gasos-compacte main > header,
+        .gasos-compacte main > section {
+            padding: 1.8vw;
+        }
+        .gasos-compacte .rivet,
+        .gasos-compacte header > .inline-flex,
+        .gasos-compacte header > p,
+        .gasos-compacte main > footer,
+        .gasos-compacte .gasos-dades > .animate-loop-badge,
+        .gasos-compacte .gasos-dades > p {
+            display: none;
+        }
+        .gasos-compacte h1 {
+            margin: 0;
+            font-size: 5.3vw;
+            line-height: 1.1;
+        }
+        .gasos-compacte .gasos-controls {
+            margin-top: 1.5vw;
+            flex-flow: row wrap;
+            gap: 1vw;
+        }
+        .gasos-compacte .gasos-controls > div {
+            gap: 1vw;
+            padding: 0.6vw 1.2vw;
+            border-radius: 1.3vw;
+        }
+        .gasos-compacte .gasos-controls span,
+        .gasos-compacte .gasos-controls label {
+            font-size: max(9px, 2vw);
+            line-height: 1.2;
+        }
+        .gasos-compacte .gasos-controls .font-mono-tech {
+            font-size: max(10px, 2.4vw);
+        }
+        .gasos-compacte #togglePlayBtn {
+            padding: 0.8vw 1vw;
+        }
+        .gasos-compacte #speedRange {
+            width: 12vw;
+        }
+        .gasos-compacte main > section {
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr);
+        }
+        .gasos-compacte .gasos-titol-llei {
+            flex-wrap: nowrap;
+            gap: 1vw;
+            margin-bottom: 1vw;
+            padding-bottom: 1vw;
+        }
+        .gasos-compacte .gasos-titol-llei > div {
+            gap: 1vw;
+        }
+        .gasos-compacte .gasos-titol-llei > div > span {
+            width: 4.5vw;
+            height: 4.5vw;
+            font-size: max(10px, 2.3vw);
+        }
+        .gasos-compacte h2 {
+            font-size: max(11px, 3.1vw);
+            line-height: 1.15;
+        }
+        .gasos-compacte .gasos-titol-llei > span {
+            padding: 0.5vw 0.8vw;
+            font-size: max(8px, 1.8vw);
+            line-height: 1.15;
+            text-align: right;
+        }
+        .gasos-compacte .gasos-llei {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.2fr);
+            gap: 1vw;
+        }
+        .gasos-compacte .gasos-llei > .crt-screen {
+            grid-column: auto;
+            height: 100%;
+            min-width: 0;
+            padding: 0;
+            border-width: 1px;
+            border-radius: 1.5vw;
+        }
+        .gasos-compacte .gasos-dades {
+            grid-column: auto;
+            gap: 1vw;
+            min-width: 0;
+            padding: 0;
+        }
+        .gasos-compacte .gasos-dades.space-y-4 > :nth-child(n) {
+            margin: 0;
+        }
+        .gasos-compacte .gasos-dades > .crt-screen {
+            padding: 1vw 0.3vw;
+            border-radius: 1.5vw;
+        }
+        .gasos-compacte .gasos-dades .crt-screen > div:first-child {
+            font-size: max(9px, 2.6vw);
+            line-height: 1.2;
+            letter-spacing: normal;
+        }
+        .gasos-compacte .gasos-dades .crt-screen > div:last-child {
+            font-size: max(7px, 1.6vw);
+            line-height: 1.2;
+            letter-spacing: normal;
+        }
+        .gasos-compacte .gasos-dades > .grid {
+            gap: 0.5vw;
+        }
+        .gasos-compacte .gasos-dades > .grid > div {
+            padding: 0.6vw 0;
+            border-radius: 0.8vw;
+        }
+        .gasos-compacte .gasos-dades > .grid div {
+            font-size: max(7px, 1.65vw);
+            line-height: 1.2;
+        }
     </style>
 </head>
 <body class="p-3 sm:p-6 lg:p-8 flex flex-col items-center">
@@ -119,7 +257,7 @@
             </p>
 
             <!-- Barra d'Equació d'Estat i Controls de Simulació -->
-            <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div class="gasos-controls mt-5 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <div class="crt-screen rounded-xl px-5 py-2.5 flex items-center gap-3">
                     <span class="text-xs text-slate-400 uppercase font-semibold">Equació d'Estat:</span>
                     <span class="font-mono-tech text-lg sm:text-xl font-bold text-cyan-300 tracking-wider">
@@ -153,7 +291,7 @@
             <div class="rivet bottom-3 right-3"></div>
 
             <!-- Títol de la Secció -->
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80 pb-3 mb-5">
+            <div class="gasos-titol-llei flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80 pb-3 mb-5">
                 <div class="flex items-center gap-3">
                     <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-700 flex items-center justify-center font-bold text-white shadow-lg">1</span>
                     <h2 class="text-xl sm:text-2xl font-bold text-white tracking-wide">LLEI DE BOYLE</h2>
@@ -164,7 +302,7 @@
             </div>
 
             <!-- Graella de 3 columnes: Simulació Pistó | Dades i Fórmula | Gràfica Animada -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div class="gasos-llei grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
                 
                 <!-- Columna Esquerra: Canvas Cilindre 3D i Manòmetre -->
                 <div class="lg:col-span-4 crt-screen rounded-xl h-72 sm:h-80 p-2 relative">
@@ -172,7 +310,7 @@
                 </div>
 
                 <!-- Columna Central: Fórmula i Explicació Dinàmica -->
-                <div class="lg:col-span-4 flex flex-col items-center text-center space-y-4 px-2">
+                <div class="gasos-dades lg:col-span-4 flex flex-col items-center text-center space-y-4 px-2">
                     <div class="animate-loop-badge w-12 h-12 rounded-full bg-cyan-500/10 border border-cyan-400/40 flex items-center justify-center text-cyan-300 text-2xl font-bold shadow-[0_0_15px_rgba(56,189,248,0.3)]">
                         ∞
                     </div>
@@ -222,7 +360,7 @@
             <div class="rivet bottom-3 right-3"></div>
 
             <!-- Títol de la Secció -->
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80 pb-3 mb-5">
+            <div class="gasos-titol-llei flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80 pb-3 mb-5">
                 <div class="flex items-center gap-3">
                     <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-700 flex items-center justify-center font-bold text-white shadow-lg">2</span>
                     <h2 class="text-xl sm:text-2xl font-bold text-white tracking-wide">LLEI DE CHARLES</h2>
@@ -233,7 +371,7 @@
             </div>
 
             <!-- Graella de 3 columnes -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div class="gasos-llei grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
                 
                 <!-- Columna Esquerra: Canvas Cilindre amb Cremador i Pistó Lliure -->
                 <div class="lg:col-span-4 crt-screen rounded-xl h-72 sm:h-80 p-2 relative">
@@ -241,7 +379,7 @@
                 </div>
 
                 <!-- Columna Central: Fórmula i Explicació Dinàmica -->
-                <div class="lg:col-span-4 flex flex-col items-center text-center space-y-4 px-2">
+                <div class="gasos-dades lg:col-span-4 flex flex-col items-center text-center space-y-4 px-2">
                     <div class="animate-loop-badge w-12 h-12 rounded-full bg-amber-500/10 border border-amber-400/40 flex items-center justify-center text-amber-300 text-2xl font-bold shadow-[0_0_15px_rgba(251,191,36,0.3)]">
                         ∞
                     </div>
@@ -291,7 +429,7 @@
             <div class="rivet bottom-3 right-3"></div>
 
             <!-- Títol de la Secció -->
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80 pb-3 mb-5">
+            <div class="gasos-titol-llei flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80 pb-3 mb-5">
                 <div class="flex items-center gap-3">
                     <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-rose-500 to-red-700 flex items-center justify-center font-bold text-white shadow-lg">3</span>
                     <h2 class="text-xl sm:text-2xl font-bold text-white tracking-wide">LLEI DE GAY-LUSSAC</h2>
@@ -302,7 +440,7 @@
             </div>
 
             <!-- Graella de 3 columnes -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div class="gasos-llei grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
                 
                 <!-- Columna Esquerra: Canvas Cilindre Bloquejat amb Cremador i Manòmetre -->
                 <div class="lg:col-span-4 crt-screen rounded-xl h-72 sm:h-80 p-2 relative">
@@ -310,7 +448,7 @@
                 </div>
 
                 <!-- Columna Central: Fórmula i Explicació Dinàmica -->
-                <div class="lg:col-span-4 flex flex-col items-center text-center space-y-4 px-2">
+                <div class="gasos-dades lg:col-span-4 flex flex-col items-center text-center space-y-4 px-2">
                     <div class="animate-loop-badge w-12 h-12 rounded-full bg-rose-500/10 border border-rose-400/40 flex items-center justify-center text-rose-300 text-2xl font-bold shadow-[0_0_15px_rgba(244,63,94,0.3)]">
                         ∞
                     </div>
@@ -439,9 +577,10 @@
                 const rect = el.parentElement.getBoundingClientRect();
                 el.width = rect.width * dpr;
                 el.height = rect.height * dpr;
+                const scale = vistaCompacta ? Math.min(1, rect.width / 185, rect.height / 175) : 1;
                 const ctx = el.getContext('2d');
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                canvases[id] = { el, ctx, w: rect.width, h: rect.height };
+                ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
+                canvases[id] = { el, ctx, w: rect.width / scale, h: rect.height / scale };
             });
         }
 

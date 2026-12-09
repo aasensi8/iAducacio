@@ -74,7 +74,8 @@ html[data-theme="dark"] a.miscellania-download:hover {
   height: auto;
 }
 .miscellania-comparison-grid iframe {
-  height: clamp(29rem, 75vh, 42rem);
+  height: auto;
+  aspect-ratio: 3 / 4;
   border: 0;
 }
 .miscellania-comparison-grid figure > p {
@@ -91,9 +92,5 @@ html[data-theme="dark"] a.miscellania-download:hover {
 @media (min-width: 850px) {
   .miscellania-comparison-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .miscellania-comparison-grid iframe {
-    height: auto;
-    aspect-ratio: 3 / 4;
   }
 }
