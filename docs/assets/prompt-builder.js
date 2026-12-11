@@ -10,6 +10,7 @@
   const locale = document.documentElement.lang.split('-')[0];
   const strings = {
     ca: {
+      academicAudience: "Destinataris de la gestió acadèmica",
       audience: 'Audiència', optional: 'opcional', context: 'Context',
       role: 'Rol', instruction: 'Instrucció', tone: 'To', action: 'Acció', result: 'Resultat', example: 'Exemple',
       task: 'Tasca', format: 'Format', structure: 'Estructura i extensió (opcional)',
@@ -40,6 +41,7 @@
       },
     },
     es: {
+      academicAudience: "Destinatarios de la gestión académica",
       audience: 'Audiencia', optional: 'opcional', context: 'Contexto',
       role: 'Rol', instruction: 'Instrucción', tone: 'Tono', action: 'Acción', result: 'Resultado', example: 'Ejemplo',
       task: 'Tarea', format: 'Formato', structure: 'Estructura y extensión (opcional)',
@@ -70,6 +72,7 @@
       },
     },
     en: {
+      academicAudience: "Academic administration audience",
       audience: 'Audience', optional: 'optional', context: 'Context',
       role: 'Role', instruction: 'Instruction', tone: 'Tone', action: 'Action', result: 'Result', example: 'Example',
       task: 'Task', format: 'Format', structure: 'Structure and length (optional)',
@@ -114,9 +117,14 @@
   const selectedLabel = select => select.selectedOptions[0].textContent;
   const line = (label, content) => label + ': ' + content;
 
+  const courseLabel = labels('level').textContent;
+
   function updateLevels() {
     level.replaceChildren(...groups.get(stage.value));
     level.selectedIndex = 0;
+    const academic = stage.value === 'academic-management';
+    labels('level').textContent = academic ? strings.academicAudience : courseLabel;
+    field('academic-management-note').hidden = !academic;
   }
   function updateModel() {
     const model = models[framework.value];
@@ -137,7 +145,8 @@
   function build(announce = true) {
     const model = models[framework.value];
     const group = framework.value === 'rita' ? value('audience-detail') : '';
-    const audience = [selectedLabel(level), group].filter(Boolean).join(' · ');
+    const area = stage.value === 'academic-management' ? selectedLabel(stage) : '';
+    const audience = [area, selectedLabel(level), group].filter(Boolean).join(' · ');
     const rows = model.fields.map(([label, id]) => line(strings[label], id === 'audience' ? audience : value(id) || strings.missing));
     if (framework.value !== 'rita') rows.push(line(strings.audience, audience));
     if (framework.value !== 'care' && value('topic')) rows.push(line(strings.context, value('topic')));

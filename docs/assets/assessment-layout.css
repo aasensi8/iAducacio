@@ -107,3 +107,16 @@ html[data-theme="dark"] .fp-evidence-steps li:not(:last-child)::after {
     transform: rotate(135deg);
   }
 }
+
+.assessment-panel .fp-cycle-examples {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+}
+
+.fp-cycle-examples ol {
+  margin: 0;
+  padding-inline-start: 1.35em;
+}
+
+.fp-cycle-examples li + li {
+  margin-top: 8px;
+}
