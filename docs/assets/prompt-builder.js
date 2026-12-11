@@ -7,9 +7,53 @@
   const file = field('output-format');
   const output = field('prompt-output');
   const status = field('copy-status');
+  const defaultStatus = status.textContent;
   const locale = document.documentElement.lang.split('-')[0];
   const strings = {
     ca: {
+      academic: {
+        "role": "Personal de secretaria d’un centre educatiu",
+        "tone": "Clar, respectuós i accessible",
+        "source": "Informació oficial vigent i instruccions del centre que adjuntaré, sense dades personals",
+        "review": "Fes servir la informació oficial i les instruccions del centre que adjunti. No inventis dates, requisits ni canals de contacte. Marca la informació que falti com a [pendent de confirmar]. No incloguis dades personals. Presenta un esborrany perquè el centre el revisi abans de difondre’l.",
+        "examples": {
+          "infographic": [
+            "Explicar a les persones destinatàries com iniciar un tràmit del centre.",
+            "Dissenya una infografia que resumeixi els passos, la documentació i el canal de consulta.",
+            "Títol clar, blocs breus en ordre, icones de suport i text alternatiu.",
+            "Pas 1: consulta les instruccions oficials abans de preparar la documentació.",
+            "png"
+          ],
+          "enrolment": [
+            "Les persones destinatàries necessiten saber com formalitzar la matrícula.",
+            "Redacta una guia pràctica que expliqui els passos de la matrícula, què cal aportar, on es fa i com resoldre dubtes.",
+            "Document amb una guia pas a pas, una llista de comprovació i un apartat de contacte.",
+            "Documentació necessària: indica què cal presentar segons la font oficial.",
+            "docs"
+          ],
+          "calendar": [
+            "Cal comunicar els terminis del procés per a l’ensenyament i el curs indicats a la font.",
+            "Organitza en ordre cronològic les fases de preinscripció i matrícula. Distingeix els dos processos i associa cada termini amb l’acció corresponent.",
+            "Taula amb fase, data o període, acció i font oficial.",
+            "Fase: presentació de sol·licituds. Període: [pendent de confirmar].",
+            "xlsx"
+          ],
+          "procedure": [
+            "L’equip necessita seguir un procediment coherent per gestionar un tràmit intern del centre.",
+            "Redacta un PNT a partir del protocol que adjuntaré. Especifica qui fa cada pas, amb quin registre i què cal fer si hi ha una incidència.",
+            "Document amb objectiu, abast, responsables, passos, registres i data de revisió.",
+            "Pas: comprovar que la sol·licitud és completa. Responsable i registre: segons el protocol adjunt.",
+            "docs"
+          ],
+          "email": [
+            "El centre ha de comunicar una novetat o demanar una acció a les persones destinatàries seleccionades.",
+            "Redacta un correu adaptat als destinataris. Explica el motiu, què han de fer, el termini si consta i com poden resoldre dubtes.",
+            "Assumpte breu, salutació, missatge concís, acció destacada i signatura institucional.",
+            "Assumpte: Informació sobre [tràmit o activitat].",
+            "chat"
+          ]
+        }
+      },
       academicAudience: "Destinataris de la gestió acadèmica",
       audience: 'Audiència', optional: 'opcional', context: 'Context',
       role: 'Rol', instruction: 'Instrucció', tone: 'To', action: 'Acció', result: 'Resultat', example: 'Exemple',
@@ -41,6 +85,49 @@
       },
     },
     es: {
+      academic: {
+        "role": "Personal de secretaría de un centro educativo",
+        "tone": "Claro, respetuoso y accesible",
+        "source": "Información oficial vigente e instrucciones del centro que adjuntaré, sin datos personales",
+        "review": "Usa la información oficial y las instrucciones del centro que adjunte. No inventes fechas, requisitos ni canales de contacto. Marca los datos que falten como [pendiente de confirmar]. No incluyas datos personales. Presenta un borrador para que el centro lo revise antes de difundirlo.",
+        "examples": {
+          "infographic": [
+            "Las personas destinatarias necesitan saber cómo iniciar un trámite del centro.",
+            "Diseña una infografía que resuma los pasos, la documentación y el canal de consulta.",
+            "Título claro, bloques breves en orden, iconos de apoyo y texto alternativo.",
+            "Paso 1: consulta las instrucciones oficiales antes de preparar la documentación.",
+            "png"
+          ],
+          "enrolment": [
+            "Las personas destinatarias necesitan saber cómo formalizar la matrícula.",
+            "Redacta una guía práctica que explique los pasos de la matrícula, qué hay que aportar, dónde se realiza y cómo resolver dudas.",
+            "Documento con una guía paso a paso, una lista de comprobación y un apartado de contacto.",
+            "Documentación necesaria: indica qué hay que presentar según la fuente oficial.",
+            "docs"
+          ],
+          "calendar": [
+            "Hay que comunicar los plazos del proceso para la enseñanza y el curso que indica la fuente.",
+            "Ordena cronológicamente las fases de preinscripción y matrícula. Distingue los dos procesos y asocia cada plazo con su acción.",
+            "Tabla con fase, fecha o periodo, acción y fuente oficial.",
+            "Fase: presentación de solicitudes. Periodo: [pendiente de confirmar].",
+            "xlsx"
+          ],
+          "procedure": [
+            "El equipo necesita seguir un procedimiento coherente para gestionar un trámite interno del centro.",
+            "Redacta un PNT a partir del protocolo que adjuntaré. Especifica quién realiza cada paso, en qué registro y qué hacer si hay una incidencia.",
+            "Documento con objetivo, alcance, responsables, pasos, registros y fecha de revisión.",
+            "Paso: comprobar que la solicitud está completa. Responsable y registro: según el protocolo adjunto.",
+            "docs"
+          ],
+          "email": [
+            "El centro debe comunicar una novedad o pedir una acción a las personas destinatarias seleccionadas.",
+            "Redacta un correo adaptado a los destinatarios. Explica el motivo, qué deben hacer, el plazo si consta y cómo resolver dudas.",
+            "Asunto breve, saludo, mensaje conciso, acción destacada y firma institucional.",
+            "Asunto: Información sobre [trámite o actividad].",
+            "chat"
+          ]
+        }
+      },
       academicAudience: "Destinatarios de la gestión académica",
       audience: 'Audiencia', optional: 'opcional', context: 'Contexto',
       role: 'Rol', instruction: 'Instrucción', tone: 'Tono', action: 'Acción', result: 'Resultado', example: 'Ejemplo',
@@ -72,6 +159,49 @@
       },
     },
     en: {
+      academic: {
+        "role": "School administration staff member",
+        "tone": "Clear, respectful and accessible",
+        "source": "Current official information and school instructions I will attach, without personal data",
+        "review": "Use the official information and school instructions I attach. Do not invent dates, requirements or contact channels. Mark missing information as [to be confirmed]. Do not include personal data. Provide a draft for the school to review before sharing it.",
+        "examples": {
+          "infographic": [
+            "The audience needs to know how to start a school procedure.",
+            "Design an infographic summarising the steps, required documents and where to ask questions.",
+            "Clear title, short sections in order, supporting icons and alternative text.",
+            "Step 1: check the official instructions before preparing your documents.",
+            "png"
+          ],
+          "enrolment": [
+            "The audience needs to know how to complete enrolment.",
+            "Write a practical guide covering enrolment steps, required documents, where to submit them and how to get help.",
+            "Document with a step-by-step guide, a checklist and a contact section.",
+            "Required documents: list what the official source asks applicants to submit.",
+            "docs"
+          ],
+          "calendar": [
+            "The school needs to communicate deadlines for the programme and school year specified in the source.",
+            "Put the pre-enrolment and enrolment stages in chronological order. Distinguish the two processes and link each deadline to its action.",
+            "Table with stage, date or period, action and official source.",
+            "Stage: submitting applications. Period: [to be confirmed].",
+            "xlsx"
+          ],
+          "procedure": [
+            "Staff need a consistent process for handling an internal school procedure.",
+            "Draft an SOP based on the protocol I attach. Specify who carries out each step, where to record it and what to do if a problem arises.",
+            "Document with purpose, scope, responsibilities, steps, records and review date.",
+            "Step: check that the application is complete. Responsibility and record: as stated in the attached protocol.",
+            "docs"
+          ],
+          "email": [
+            "The school needs to share an update or request action from the selected recipients.",
+            "Draft an email tailored to the audience. Explain the reason, the required action, the deadline if known and how to get help.",
+            "Short subject line, greeting, concise message, clear action and school sign-off.",
+            "Subject: Information about [procedure or activity].",
+            "chat"
+          ]
+        }
+      },
       academicAudience: "Academic administration audience",
       audience: 'Audience', optional: 'optional', context: 'Context',
       role: 'Role', instruction: 'Instruction', tone: 'Tone', action: 'Action', result: 'Result', example: 'Example',
@@ -119,12 +249,33 @@
 
   const courseLabel = labels('level').textContent;
 
+  const draftFields = ['role', 'topic', 'task', 'tone', 'format', 'model-example', 'source',
+    'audience-detail', 'output-format', 'custom-output', 'prompt-output'];
+  const drafts = new Map();
+  let activeArea = 'teaching';
+
+  function updateDraft(area) {
+    if (area === activeArea) return;
+    drafts.set(activeArea, Object.fromEntries(draftFields.map(id => [id, field(id).value])));
+    const draft = drafts.get(area);
+    for (const id of draftFields) field(id).value = draft?.[id] ?? '';
+    if (!draft) {
+      field('role').value = strings.academic.role;
+      file.value = 'chat';
+    }
+    activeArea = area;
+    status.textContent = defaultStatus;
+    updateFile();
+  }
+
   function updateLevels() {
     level.replaceChildren(...groups.get(stage.value));
     level.selectedIndex = 0;
     const academic = stage.value === 'academic-management';
     labels('level').textContent = academic ? strings.academicAudience : courseLabel;
-    field('academic-management-note').hidden = !academic;
+    field('academic-management-panel').hidden = !academic;
+    field('fp-example-panel').hidden = academic;
+    updateDraft(academic ? 'academic' : 'teaching');
   }
   function updateModel() {
     const model = models[framework.value];
@@ -154,7 +305,7 @@
     const fileFormat = file.value === 'other' ? value('custom-output') || strings.missing : selectedLabel(file);
     rows.push(line(labels('output-format').textContent, fileFormat));
     if (value('source')) rows.push(line(strings.sources, value('source')));
-    rows.push(strings.review);
+    rows.push(area ? strings.academic.review : strings.review);
     output.value = rows.join('\n');
     if (announce) status.textContent = strings.ready;
   }
@@ -171,6 +322,17 @@
     });
     field('audience-detail').value = '';
     file.value = ['lab', 'administration'].includes(cycle) ? 'xlsx' : 'pdf';
+    updateFile();
+    build();
+  }
+  function loadAcademicExample() {
+    const {role, tone, source, examples} = strings.academic;
+    const [topic, task, format, example, outputFormat] = examples[value('academic-example')];
+    const fields = {role, topic, task, tone, format, 'model-example': example, source};
+    Object.entries(fields).forEach(([id, content]) => {
+      field(id).value = content;
+    });
+    file.value = outputFormat;
     updateFile();
     build();
   }
@@ -193,6 +355,7 @@
   file.addEventListener('change', updateFile);
   field('build').addEventListener('click', () => build());
   field('fp').addEventListener('click', loadExample);
+  field('load-academic-example').addEventListener('click', loadAcademicExample);
   field('copy').addEventListener('click', copyPrompt);
   updateLevels();
   updateModel();
