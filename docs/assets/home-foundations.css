@@ -1,0 +1,27 @@
+#principis .foundation-question {
+  max-width: none;
+  margin: clamp(16px, 2.5vw, 28px) 0 18px;
+  padding: clamp(18px, 4vw, 38px) clamp(18px, 5vw, 56px);
+  border: 0;
+  border-top: 5px solid #edb546;
+  border-radius: 16px;
+  background: linear-gradient(125deg, #0b3855, #0d5178);
+  color: #fff;
+  font-size: clamp(23px, 4vw, 44px);
+  font-weight: 850;
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+#principis .foundation-statement {
+  border-inline-start: 3px solid #6dabc9;
+  background: #e7f2f9;
+  color: #103b57;
+}
+
+html[data-theme="dark"] #principis .foundation-statement {
+  background: #21475e;
+  color: #edf6fd;
+}
