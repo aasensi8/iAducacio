@@ -720,7 +720,7 @@
   "Exemple fictici": "Fictional example",
   "Exemple fictici d’iAducació. La relació és cost = 5 + 3 × peces; no són dades d’una empresa.": "A fictional example of iAducació. The relation is cost = 5 + 3 × pieces; they are not data from a company.",
   "Exemple fictici: el cost augmenta linealment amb el nombre de peces.": "The cost increases linearly with the number of pieces.",
-  "Exemple per al curs": "Example for the course",
+  "Exemple per al curs": "Example for the year group",
   "Exemple propi": "Example of its own",
   "Exemple propi inspirat en les tres dimensions del DUA de CAST. Les opcions s’ajusten a l’objectiu; no són etiquetes d’“estils d’aprenentatge”.": "Own example inspired by the three dimensions of CAST's UDL. Options fit to the target; they are not \"learning styles\" labels.",
   "Exemple propi · contrast d’un dossier": "Own example · contrast of a dossier",
@@ -2319,5 +2319,12 @@
   "Guia del procés de matrícula": "Enrolment guide",
   "Calendari de preinscripció i matrícula": "Pre-enrolment and enrolment calendar",
   "Procediment normalitzat de treball (PNT)": "Standard operating procedure (SOP)",
-  "Correu a la comunitat educativa": "Email to the school community"
+  "Correu a la comunitat educativa": "Email to the school community",
+  "Carrega l’exemple": "Load example",
+  "3r de primària · El cicle de l’aigua": "Primary year 3 · The water cycle",
+  "5è de primària · Fraccions equivalents": "Primary year 5 · Equivalent fractions",
+  "2n d’ESO · Densitat i dades": "ESO year 2 · Density and data",
+  "4t d’ESO · Contrast de fonts": "ESO year 4 · Comparing sources",
+  "1r de Batxillerat · Interpretar gràfics": "Baccalaureate year 1 · Interpreting graphs",
+  "2n de Batxillerat · Argumentar amb evidències": "Baccalaureate year 2 · Arguing from evidence"
 }

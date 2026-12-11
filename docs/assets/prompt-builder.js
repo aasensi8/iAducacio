@@ -11,6 +11,68 @@
   const locale = document.documentElement.lang.split('-')[0];
   const strings = {
     ca: {
+      selectSchoolExample: "Tria l’exemple que vols carregar.",
+      school: {
+        "role": "Docent del curs seleccionat",
+        "tone": "Clar i adaptat al nivell",
+        "source": "Material de classe revisat que adjuntaré, sense dades personals",
+        "presets": {
+          "primary": {
+            "water": [
+              "primary-3",
+              "El cicle de l’aigua en situacions quotidianes.",
+              "Prepara una fitxa per identificar evaporació, condensació i precipitació amb exemples quotidians.",
+              "Una pàgina amb tres dibuixos descrits, tres preguntes i una pauta breu de correcció.",
+              "Una gota que es forma al vidre fred és un exemple de condensació.",
+              "pdf"
+            ],
+            "fractions": [
+              "primary-5",
+              "Comparació de fraccions amb tires de paper.",
+              "Crea una activitat manipulativa perquè l’alumnat descobreixi i expliqui dues fraccions equivalents.",
+              "Instruccions en quatre passos, dos reptes i una pregunta de justificació.",
+              "Compara una meitat amb dos quarts plegant dues tires iguals.",
+              "docs"
+            ]
+          },
+          "secondary": {
+            "density": [
+              "eso-2",
+              "Interpretació de dades simulades de massa i volum.",
+              "Prepara una activitat per calcular la densitat, comparar mostres i justificar la conclusió.",
+              "Taula de dades amb unitats, tres preguntes i una pauta de revisió.",
+              "Una fila ha d’incloure massa, volum i densitat calculada.",
+              "xlsx"
+            ],
+            "claims": [
+              "eso-4",
+              "Comparació de dues fonts sobre un mateix tema.",
+              "Dissenya una tasca per identificar una afirmació de cada font i valorar quina evidència l’avala.",
+              "Fitxa amb una taula de contrast i una pregunta de reflexió final.",
+              "Afirmació → evidència → valoració de la font.",
+              "docs"
+            ]
+          },
+          "baccalaureate": {
+            "graphs": [
+              "batx-1",
+              "Lectura de dos gràfics amb escales diferents.",
+              "Crea una activitat per comparar els gràfics i explicar com l’escala influeix en la interpretació.",
+              "Enunciat breu, tres preguntes guiades i criteris de resposta.",
+              "Identifica l’interval i les unitats de l’eix abans de comparar la tendència.",
+              "pdf"
+            ],
+            "argument": [
+              "batx-2",
+              "Preparació d’un text argumentatiu a partir d’un dossier.",
+              "Proposa una activitat per formular una tesi, contrastar fonts i respondre a un contraargument.",
+              "Guió de treball, pauta d’autorevisió i una pregunta de defensa oral.",
+              "Tesi → evidència del dossier → explicació de com sosté la tesi.",
+              "docs"
+            ]
+          }
+        }
+      },
       selectFramework: "Tria un marc de prompting per preparar el prompt.",
       selectAcademicExample: "Tria la plantilla de gestió acadèmica que vols carregar.",
       selectFpExample: "Tria l’exemple de cicle formatiu que vols carregar.",
@@ -88,6 +150,68 @@
       },
     },
     es: {
+      selectSchoolExample: "Elige el ejemplo que quieres cargar.",
+      school: {
+        "role": "Docente del curso seleccionado",
+        "tone": "Claro y adaptado al nivel",
+        "source": "Material de clase revisado que adjuntaré, sin datos personales",
+        "presets": {
+          "primary": {
+            "water": [
+              "primary-3",
+              "El ciclo del agua en situaciones cotidianas.",
+              "Prepara una ficha para identificar evaporación, condensación y precipitación con ejemplos cotidianos.",
+              "Una página con tres dibujos descritos, tres preguntas y una pauta breve de corrección.",
+              "Una gota que se forma en el cristal frío es un ejemplo de condensación.",
+              "pdf"
+            ],
+            "fractions": [
+              "primary-5",
+              "Comparación de fracciones con tiras de papel.",
+              "Crea una actividad manipulativa para descubrir y explicar dos fracciones equivalentes.",
+              "Instrucciones en cuatro pasos, dos retos y una pregunta de justificación.",
+              "Compara un medio con dos cuartos doblando dos tiras iguales.",
+              "docs"
+            ]
+          },
+          "secondary": {
+            "density": [
+              "eso-2",
+              "Interpretación de datos simulados de masa y volumen.",
+              "Prepara una actividad para calcular la densidad, comparar muestras y justificar la conclusión.",
+              "Tabla de datos con unidades, tres preguntas y una pauta de revisión.",
+              "Una fila debe incluir masa, volumen y densidad calculada.",
+              "xlsx"
+            ],
+            "claims": [
+              "eso-4",
+              "Comparación de dos fuentes sobre un mismo tema.",
+              "Diseña una tarea para identificar una afirmación de cada fuente y valorar qué evidencia la respalda.",
+              "Ficha con una tabla de contraste y una pregunta de reflexión final.",
+              "Afirmación → evidencia → valoración de la fuente.",
+              "docs"
+            ]
+          },
+          "baccalaureate": {
+            "graphs": [
+              "batx-1",
+              "Lectura de dos gráficos con escalas distintas.",
+              "Crea una actividad para comparar los gráficos y explicar cómo la escala influye en la interpretación.",
+              "Enunciado breve, tres preguntas guiadas y criterios de respuesta.",
+              "Identifica el intervalo y las unidades del eje antes de comparar la tendencia.",
+              "pdf"
+            ],
+            "argument": [
+              "batx-2",
+              "Preparación de un texto argumentativo a partir de un dosier.",
+              "Propón una actividad para formular una tesis, contrastar fuentes y responder a un contraargumento.",
+              "Guion de trabajo, pauta de autorrevisión y una pregunta de defensa oral.",
+              "Tesis → evidencia del dosier → explicación de cómo respalda la tesis.",
+              "docs"
+            ]
+          }
+        }
+      },
       selectFramework: "Elige un marco de prompting para preparar el prompt.",
       selectAcademicExample: "Elige la plantilla de gestión académica que quieres cargar.",
       selectFpExample: "Elige el ejemplo de ciclo formativo que quieres cargar.",
@@ -165,6 +289,68 @@
       },
     },
     en: {
+      selectSchoolExample: "Choose the example to load.",
+      school: {
+        "role": "Teacher of the selected year group",
+        "tone": "Clear and suited to the level",
+        "source": "Reviewed class material I will attach, without personal data",
+        "presets": {
+          "primary": {
+            "water": [
+              "primary-3",
+              "The water cycle in everyday situations.",
+              "Prepare a worksheet to identify evaporation, condensation and precipitation using everyday examples.",
+              "One page with three described drawings, three questions and a short answer guide.",
+              "A drop forming on cold glass is an example of condensation.",
+              "pdf"
+            ],
+            "fractions": [
+              "primary-5",
+              "Comparing fractions with paper strips.",
+              "Create a hands-on activity for learners to discover and explain two equivalent fractions.",
+              "Four steps, two challenges and one question asking learners to explain their reasoning.",
+              "Compare one half and two quarters by folding two equal strips.",
+              "docs"
+            ]
+          },
+          "secondary": {
+            "density": [
+              "eso-2",
+              "Interpreting simulated mass and volume data.",
+              "Prepare an activity to calculate density, compare samples and justify a conclusion.",
+              "Data table with units, three questions and a review guide.",
+              "A row should show mass, volume and the calculated density.",
+              "xlsx"
+            ],
+            "claims": [
+              "eso-4",
+              "Comparing two sources on the same topic.",
+              "Design an activity to identify a claim from each source and evaluate the evidence behind it.",
+              "Worksheet with a comparison table and a final reflection question.",
+              "Claim → evidence → evaluation of the source.",
+              "docs"
+            ]
+          },
+          "baccalaureate": {
+            "graphs": [
+              "batx-1",
+              "Reading two graphs with different scales.",
+              "Create an activity to compare the graphs and explain how scale affects interpretation.",
+              "Short brief, three guiding questions and response criteria.",
+              "Identify the axis interval and units before comparing the trend.",
+              "pdf"
+            ],
+            "argument": [
+              "batx-2",
+              "Preparing an argument from a source pack.",
+              "Design an activity to formulate a thesis, compare sources and address a counterargument.",
+              "Work plan, self-review checklist and an oral defence question.",
+              "Thesis → evidence from the source pack → how it supports the thesis.",
+              "docs"
+            ]
+          }
+        }
+      },
       selectFramework: "Choose a prompt framework to prepare your prompt.",
       selectAcademicExample: "Choose the academic administration template to load.",
       selectFpExample: "Choose the vocational programme example to load.",
@@ -247,6 +433,11 @@
   const groups = new Map(Array.from(level.querySelectorAll('optgroup'), group => [
     group.dataset.stage, Array.from(group.children)
   ]));
+  const schoolExample = field('school-example');
+  const emptySchoolExample = schoolExample.options[0];
+  const schoolExamplesByStage = new Map(Array.from(schoolExample.querySelectorAll('optgroup'), group => [
+    group.dataset.stage, Array.from(group.children)
+  ]));
   const models = {
     rita: { task: 'instruction', layout: 'structure', fields: [['role','role'], ['instruction','task'], ['tone','tone'], ['audience','audience']] },
     care: { task: 'action', layout: 'result', fields: [['context','topic'], ['action','task'], ['result','format'], ['example','model-example']] },
@@ -281,7 +472,13 @@
     const academic = stage.value === 'academic-management';
     labels('level').textContent = academic ? strings.academicAudience : courseLabel;
     field('academic-management-panel').hidden = !academic;
-    field('fp-example-panel').hidden = academic;
+    field('fp-example-panel').hidden = stage.value !== 'vocational';
+    const schoolExamples = schoolExamplesByStage.get(stage.value);
+    field('school-example-panel').hidden = !schoolExamples;
+    schoolExample.replaceChildren(emptySchoolExample, ...(schoolExamples || []));
+    schoolExample.value = '';
+    field('vocational-example').value = '';
+    field('academic-example').value = '';
     updateDraft(academic ? 'academic' : 'teaching');
   }
   function updateModel() {
@@ -326,10 +523,8 @@
     status.textContent = strings.ready;
   }
   function loadExample() {
-    if (!requireChoice('fp-example', strings.selectFpExample)) return;
-    stage.value = 'vocational';
-    updateLevels();
-    const cycle = field('fp-example').value;
+    if (stage.value !== 'vocational' || !requireChoice('vocational-example', strings.selectFpExample)) return;
+    const cycle = value('vocational-example');
     level.value = cycle;
     const [role, labTopic, labTask, tone, labFormat, labExample, source] = strings.fp;
     const [topic, task, format, example] = strings.fpExamples[cycle] || [labTopic, labTask, labFormat, labExample];
@@ -343,13 +538,28 @@
     build();
   }
   function loadAcademicExample() {
-    if (!requireChoice('academic-example', strings.selectAcademicExample)) return;
+    if (stage.value !== 'academic-management' || !requireChoice('academic-example', strings.selectAcademicExample)) return;
     const {role, tone, source, examples} = strings.academic;
     const [topic, task, format, example, outputFormat] = examples[value('academic-example')];
     const fields = {role, topic, task, tone, format, 'model-example': example, source};
     Object.entries(fields).forEach(([id, content]) => {
       field(id).value = content;
     });
+    file.value = outputFormat;
+    updateFile();
+    build();
+  }
+  function loadSchoolExample() {
+    const {role, tone, source, presets} = strings.school;
+    const stagePresets = presets[stage.value];
+    if (!stagePresets || !requireChoice('school-example', strings.selectSchoolExample)) return;
+    const [course, topic, task, format, example, outputFormat] = stagePresets[schoolExample.value];
+    const fields = {role, topic, task, tone, format, 'model-example': example, source};
+    Object.entries(fields).forEach(([id, content]) => {
+      field(id).value = content;
+    });
+    level.value = course;
+    field('audience-detail').value = '';
     file.value = outputFormat;
     updateFile();
     build();
@@ -373,6 +583,7 @@
   file.addEventListener('change', updateFile);
   field('build').addEventListener('click', () => build());
   field('fp').addEventListener('click', loadExample);
+  field('load-school-example').addEventListener('click', loadSchoolExample);
   field('load-academic-example').addEventListener('click', loadAcademicExample);
   field('copy').addEventListener('click', copyPrompt);
   updateLevels();
