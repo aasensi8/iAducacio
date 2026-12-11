@@ -2235,5 +2235,22 @@
   "Gestió administrativa": "Gestión administrativa",
   "1r de batxillerat": "1.º de bachillerato",
   "2n de batxillerat": "2.º de bachillerato",
-  "Comprensió d’un manual de laboratori": "Comprensión de un manual de laboratorio"
+  "Comprensió d’un manual de laboratori": "Comprensión de un manual de laboratorio",
+  "Marc de prompting": "Marco de prompting",
+  "Instrucció": "Instrucción",
+  "To": "Tono",
+  "Perfil del grup (opcional)": "Perfil del grupo (opcional)",
+  "Context (opcional)": "Contexto (opcional)",
+  "Estructura i extensió (opcional)": "Estructura y extensión (opcional)",
+  "Exemple de la resposta esperada": "Ejemplo de la respuesta esperada",
+  "Format de sortida": "Formato de salida",
+  "Altre format de sortida": "Otro formato de salida",
+  "Docent de ciències": "Docente de ciencias",
+  "Clar i divulgatiu": "Claro y divulgativo",
+  "Text al xat": "Texto en el chat",
+  "Presentació PowerPoint (.pptx)": "Presentación PowerPoint (.pptx)",
+  "Imatge JPG (.jpg)": "Imagen JPG (.jpg)",
+  "Imatge PNG (.png)": "Imagen PNG (.png)",
+  "Altre format": "Otro formato",
+  "El format de sortida s’afegeix com a instrucció al prompt. El taller genera el text de la petició.": "El formato de salida se añade como instrucción al prompt. El taller genera el texto de la petición."
 }
