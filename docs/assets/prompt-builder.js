@@ -11,6 +11,7 @@
   const locale = document.documentElement.lang.split('-')[0];
   const strings = {
     ca: {
+      resetDone: "Taller reiniciat.",
       selectSchoolExample: "Tria l’exemple que vols carregar.",
       school: {
         "role": "Docent del curs seleccionat",
@@ -150,6 +151,7 @@
       },
     },
     es: {
+      resetDone: "Taller reiniciado.",
       selectSchoolExample: "Elige el ejemplo que quieres cargar.",
       school: {
         "role": "Docente del curso seleccionado",
@@ -289,6 +291,7 @@
       },
     },
     en: {
+      resetDone: "Workshop reset.",
       selectSchoolExample: "Choose the example to load.",
       school: {
         "role": "Teacher of the selected year group",
@@ -564,6 +567,19 @@
     updateFile();
     build();
   }
+  function resetWorkshop() {
+    drafts.clear();
+    activeArea = 'teaching';
+    builder.querySelectorAll('input, select, textarea').forEach(control => {
+      control.value = '';
+    });
+    updateLevels();
+    updateModel();
+    updateFile();
+    status.textContent = strings.resetDone;
+    framework.focus();
+  }
+
   async function copyPrompt() {
     try {
       await Promise.race([
@@ -581,7 +597,8 @@
   stage.addEventListener('change', updateLevels);
   framework.addEventListener('change', updateModel);
   file.addEventListener('change', updateFile);
-  field('build').addEventListener('click', () => build());
+  field('build').addEventListener('click', build);
+  field('reset-prompt').addEventListener('click', resetWorkshop);
   field('fp').addEventListener('click', loadExample);
   field('load-school-example').addEventListener('click', loadSchoolExample);
   field('load-academic-example').addEventListener('click', loadAcademicExample);
