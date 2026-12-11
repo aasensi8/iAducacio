@@ -11,6 +11,9 @@
   const locale = document.documentElement.lang.split('-')[0];
   const strings = {
     ca: {
+      selectFramework: "Tria un marc de prompting per preparar el prompt.",
+      selectAcademicExample: "Tria la plantilla de gestió acadèmica que vols carregar.",
+      selectFpExample: "Tria l’exemple de cicle formatiu que vols carregar.",
       academic: {
         "role": "Personal de secretaria d’un centre educatiu",
         "tone": "Clar, respectuós i accessible",
@@ -85,6 +88,9 @@
       },
     },
     es: {
+      selectFramework: "Elige un marco de prompting para preparar el prompt.",
+      selectAcademicExample: "Elige la plantilla de gestión académica que quieres cargar.",
+      selectFpExample: "Elige el ejemplo de ciclo formativo que quieres cargar.",
       academic: {
         "role": "Personal de secretaría de un centro educativo",
         "tone": "Claro, respetuoso y accesible",
@@ -159,6 +165,9 @@
       },
     },
     en: {
+      selectFramework: "Choose a prompt framework to prepare your prompt.",
+      selectAcademicExample: "Choose the academic administration template to load.",
+      selectFpExample: "Choose the vocational programme example to load.",
       academic: {
         "role": "School administration staff member",
         "tone": "Clear, respectful and accessible",
@@ -234,6 +243,7 @@
     },
   }[locale];
 
+  const emptyLevel = level.options[0];
   const groups = new Map(Array.from(level.querySelectorAll('optgroup'), group => [
     group.dataset.stage, Array.from(group.children)
   ]));
@@ -244,7 +254,7 @@
   };
   const labels = id => builder.querySelector('label[for="' + id + '"]');
   const value = id => field(id).value.trim();
-  const selectedLabel = select => select.selectedOptions[0].textContent;
+  const selectedLabel = select => select.selectedOptions[0]?.textContent || '';
   const line = (label, content) => label + ': ' + content;
 
   const courseLabel = labels('level').textContent;
@@ -259,17 +269,14 @@
     drafts.set(activeArea, Object.fromEntries(draftFields.map(id => [id, field(id).value])));
     const draft = drafts.get(area);
     for (const id of draftFields) field(id).value = draft?.[id] ?? '';
-    if (!draft) {
-      field('role').value = strings.academic.role;
-      file.value = 'chat';
-    }
     activeArea = area;
     status.textContent = defaultStatus;
     updateFile();
   }
 
   function updateLevels() {
-    level.replaceChildren(...groups.get(stage.value));
+    level.replaceChildren(emptyLevel, ...(groups.get(stage.value) || []));
+    level.disabled = !stage.value;
     level.selectedIndex = 0;
     const academic = stage.value === 'academic-management';
     labels('level').textContent = academic ? strings.academicAudience : courseLabel;
@@ -278,7 +285,7 @@
     updateDraft(academic ? 'academic' : 'teaching');
   }
   function updateModel() {
-    const model = models[framework.value];
+    const model = models[framework.value] || models.rtf;
     builder.querySelectorAll('[data-models]').forEach(wrapper => {
       wrapper.hidden = !wrapper.dataset.models.split(' ').includes(framework.value);
     });
@@ -293,23 +300,33 @@
     field('custom-output').parentElement.hidden = file.value !== 'other';
   }
 
-  function build(announce = true) {
+  function requireChoice(id, message) {
+    const select = field(id);
+    if (select.value) return true;
+    status.textContent = message;
+    select.focus();
+    return false;
+  }
+
+  function build() {
+    if (!requireChoice('prompt-framework', strings.selectFramework)) return;
     const model = models[framework.value];
     const group = framework.value === 'rita' ? value('audience-detail') : '';
     const area = stage.value === 'academic-management' ? selectedLabel(stage) : '';
-    const audience = [area, selectedLabel(level), group].filter(Boolean).join(' · ');
+    const audience = [area, selectedLabel(level) || strings.missing, group].filter(Boolean).join(' · ');
     const rows = model.fields.map(([label, id]) => line(strings[label], id === 'audience' ? audience : value(id) || strings.missing));
     if (framework.value !== 'rita') rows.push(line(strings.audience, audience));
     if (framework.value !== 'care' && value('topic')) rows.push(line(strings.context, value('topic')));
     if (framework.value === 'rita' && value('format')) rows.push(line(strings.structure, value('format')));
     const fileFormat = file.value === 'other' ? value('custom-output') || strings.missing : selectedLabel(file);
-    rows.push(line(labels('output-format').textContent, fileFormat));
+    rows.push(line(labels('output-format').textContent, fileFormat || strings.missing));
     if (value('source')) rows.push(line(strings.sources, value('source')));
     rows.push(area ? strings.academic.review : strings.review);
     output.value = rows.join('\n');
-    if (announce) status.textContent = strings.ready;
+    status.textContent = strings.ready;
   }
   function loadExample() {
+    if (!requireChoice('fp-example', strings.selectFpExample)) return;
     stage.value = 'vocational';
     updateLevels();
     const cycle = field('fp-example').value;
@@ -326,6 +343,7 @@
     build();
   }
   function loadAcademicExample() {
+    if (!requireChoice('academic-example', strings.selectAcademicExample)) return;
     const {role, tone, source, examples} = strings.academic;
     const [topic, task, format, example, outputFormat] = examples[value('academic-example')];
     const fields = {role, topic, task, tone, format, 'model-example': example, source};
@@ -360,5 +378,4 @@
   updateLevels();
   updateModel();
   updateFile();
-  build(false);
 })();
