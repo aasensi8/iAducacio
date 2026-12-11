@@ -2252,5 +2252,16 @@
   "Imatge JPG (.jpg)": "Imagen JPG (.jpg)",
   "Imatge PNG (.png)": "Imagen PNG (.png)",
   "Altre format": "Otro formato",
-  "El format de sortida s’afegeix com a instrucció al prompt. El taller genera el text de la petició.": "El formato de salida se añade como instrucción al prompt. El taller genera el texto de la petición."
+  "El format de sortida s’afegeix com a instrucció al prompt. El taller genera el text de la petició.": "El formato de salida se añade como instrucción al prompt. El taller genera el texto de la petición.",
+  "Prova els exemples de FP al taller de prompts": "Prueba los ejemplos de FP en el taller de prompts",
+  "Exemple de cicle formatiu": "Ejemplo de ciclo formativo",
+  "Materials per a pràctiques de cicles formatius": "Materiales para prácticas de ciclos formativos",
+  "A FP, un material de referència revisat es pot convertir en una fitxa per preparar una simulació, un guió per practicar o una pauta d’observació. Pren com a punt de partida els resultats d’aprenentatge del mòdul.": "En FP, un material de referencia revisado puede convertirse en una ficha para preparar una simulación, un guion para practicar o una pauta de observación. Parte de los resultados de aprendizaje del módulo.",
+  "Prepara una fitxa de traspàs de torn amb un cas fictici i una pauta per revisar si s’ha comunicat la informació de manera ordenada.": "Prepara una ficha de cambio de turno con un caso ficticio y una pauta para revisar si la información se ha comunicado de forma ordenada.",
+  "Higiene bucodental": "Higiene bucodental",
+  "Crea un joc de rol d’acollida en una visita simulada i una pauta per observar l’escolta, la claredat i l’adaptació del llenguatge.": "Crea un juego de rol de acogida en una visita simulada y una pauta para observar la escucha, la claridad y la adaptación del lenguaje.",
+  "Evidències d’aprenentatge als cicles formatius": "Evidencias de aprendizaje en los ciclos formativos",
+  "Vincula la tasca amb els resultats d’aprenentatge del mòdul. En una pràctica, combina el resultat final amb una evidència del procés i una explicació breu de les decisions de l’alumnat.": "Vincula la tarea con los resultados de aprendizaje del módulo. En una práctica, combina el resultado final con una evidencia del proceso y una explicación breve de las decisiones del alumnado.",
+  "Amb dades simulades, demana una taula de resultats i que l’alumnat expliqui quina dada revisaria i com la contrastaria amb el manual.": "Con datos simulados, pide una tabla de resultados y que el alumnado explique qué dato revisaría y cómo lo contrastaría con el manual.",
+  "Proposa un registre de factures fictícies i demana que l’alumnat justifiqui com ha detectat i resolt una duplicitat.": "Propón un registro de facturas ficticias y pide que el alumnado justifique cómo ha detectado y resuelto una duplicidad."
 }

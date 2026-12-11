@@ -18,6 +18,26 @@
       ready: 'Prompt preparat. Revisa’l i edita’l abans d’utilitzar-lo.',
       copied: 'Prompt copiat.', copyFallback: 'Text seleccionat. Prem Ctrl+C o ⌘C per copiar-lo.',
       fp: ['Docent de formació professional', 'Comprensió d’un manual de laboratori', 'Proposa cinc preguntes per comprovar la comprensió del manual', 'Clar i pràctic', 'Taula amb pregunta, resposta orientativa i pàgina de suport', 'Quin material cal preparar abans de començar? Respon amb el nom i la pàgina del manual.', 'Manual de referència que adjuntaré, sense dades personals'],
+      fpExamples: {
+        "nursing": [
+          "Traspàs de torn en una simulació d’aula",
+          "Prepara un exercici per ordenar i comunicar la informació d’un cas fictici al canvi de torn",
+          "Fitxa de pràctica amb un cas, preguntes i una pauta de revisió",
+          "Exemple de dada a comunicar: hora de l’observació simulada."
+        ],
+        "dental": [
+          "Comunicació en una visita bucodental simulada",
+          "Escriu un joc de rol perquè l’alumnat practiqui com acollir i explicar la visita a una persona amb dubtes",
+          "Guió breu amb els dos papers i una pauta d’observació",
+          "Exemple: la persona pregunta què passarà a la visita i l’alumne ho explica amb llenguatge planer."
+        ],
+        "administration": [
+          "Registre de factures fictícies",
+          "Prepara una pràctica per registrar tres factures simulades i detectar incoherències en les dades",
+          "Taula amb número, data, import i incidència, amb una solució orientativa",
+          "Exemple d’incidència: dos documents tenen el mateix número de factura."
+        ]
+      },
     },
     es: {
       audience: 'Audiencia', optional: 'opcional', context: 'Contexto',
@@ -28,6 +48,26 @@
       ready: 'Prompt preparado. Revísalo y edítalo antes de utilizarlo.',
       copied: 'Prompt copiado.', copyFallback: 'Texto seleccionado. Pulsa Ctrl+C o ⌘C para copiarlo.',
       fp: ['Docente de formación profesional', 'Comprensión de un manual de laboratorio', 'Propón cinco preguntas para comprobar la comprensión del manual', 'Claro y práctico', 'Tabla con pregunta, respuesta orientativa y página de apoyo', '¿Qué material hay que preparar antes de empezar? Responde con el nombre y la página del manual.', 'Manual de referencia que adjuntaré, sin datos personales'],
+      fpExamples: {
+        "nursing": [
+          "Cambio de turno en una simulación de aula",
+          "Prepara un ejercicio para ordenar y comunicar la información de un caso ficticio durante el cambio de turno",
+          "Ficha con un caso, preguntas y una pauta de revisión",
+          "Ejemplo de dato que se debe comunicar: hora de la observación simulada."
+        ],
+        "dental": [
+          "Comunicación en una visita bucodental simulada",
+          "Escribe un juego de rol para practicar cómo recibir y explicar la visita a una persona con dudas",
+          "Guion breve con los dos papeles y una pauta de observación",
+          "Ejemplo: la persona pregunta qué ocurrirá en la visita y el estudiante se lo explica con lenguaje claro."
+        ],
+        "administration": [
+          "Registro de facturas ficticias",
+          "Prepara una práctica para registrar tres facturas simuladas y detectar incoherencias en los datos",
+          "Tabla con número, fecha, importe e incidencia, con una solución orientativa",
+          "Ejemplo de incidencia: dos documentos tienen el mismo número de factura."
+        ]
+      },
     },
     en: {
       audience: 'Audience', optional: 'optional', context: 'Context',
@@ -38,6 +78,26 @@
       ready: 'Prompt ready. Review and edit it before using it.',
       copied: 'Prompt copied.', copyFallback: 'Text selected. Press Ctrl+C or ⌘C to copy it.',
       fp: ['Vocational training teacher', 'Understanding a laboratory manual', 'Suggest five questions to check understanding of the manual', 'Clear and practical', 'Table with each question, a suggested answer and a supporting page', 'What equipment should be prepared before starting? Give its name and the page in the manual.', 'Reference manual that I will attach, without personal data'],
+      fpExamples: {
+        "nursing": [
+          "Shift handover in a classroom simulation",
+          "Prepare an exercise on organising and communicating information from a fictional case at shift handover",
+          "Practice sheet with a case, questions and a review guide",
+          "Example information to share: the time of a simulated observation."
+        ],
+        "dental": [
+          "Communication in a simulated dental visit",
+          "Write a role-play to practise welcoming someone and explaining the visit when they have questions",
+          "Short script with two roles and an observation guide",
+          "Example: the person asks what will happen during the visit and the student explains in plain language."
+        ],
+        "administration": [
+          "Recording fictional invoices",
+          "Prepare an exercise on recording three simulated invoices and spotting inconsistencies in the data",
+          "Table with number, date, amount and issue, with a suggested solution",
+          "Example issue: two documents have the same invoice number."
+        ]
+      },
     },
   }[locale];
 
@@ -92,12 +152,16 @@
   function loadExample() {
     stage.value = 'vocational';
     updateLevels();
-    level.value = 'lab';
-    ['role','topic','task','tone','format','model-example','source'].forEach((id, index) => {
-      field(id).value = strings.fp[index];
+    const cycle = field('fp-example').value;
+    level.value = cycle;
+    const [role, labTopic, labTask, tone, labFormat, labExample, source] = strings.fp;
+    const [topic, task, format, example] = strings.fpExamples[cycle] || [labTopic, labTask, labFormat, labExample];
+    const fields = {role, topic, task, tone, format, 'model-example': example, source};
+    Object.entries(fields).forEach(([id, content]) => {
+      field(id).value = content;
     });
     field('audience-detail').value = '';
-    file.value = 'xlsx';
+    file.value = ['lab', 'administration'].includes(cycle) ? 'xlsx' : 'pdf';
     updateFile();
     build();
   }
