@@ -1,0 +1,68 @@
+/* iAducació: Gemini Notebook, DUA. Scoped to the article, including the news dialog. */
+.dua-article{--dua-ink:#183347;--dua-blue:#126398;--dua-line:#cbdde8;--dua-panel:#f3f8fc;--dua-purple:#6254ae;--dua-gold:#a56b10;--dua-green:#287b66}
+.dua-article .dua-visual,.dua-article .dua-prompt,.dua-article .dua-checks{border:1px solid var(--dua-line);border-radius:14px;padding:clamp(14px,3vw,26px);background:#fff;margin:24px 0;color:var(--dua-ink)}
+.dua-article .dua-visual figcaption{margin-top:16px}
+.dua-article .dua-node{border:1px solid #aac9dd;background:#e6f3ff;border-radius:12px;padding:14px;text-align:center;font-weight:700;max-width:330px;margin:auto;color:#184d73;line-height:1.35}
+.dua-article .dua-node small,.dua-article .dua-step small{display:block;font-weight:400;margin-top:5px;font-size:.84em}
+.dua-article .dua-node.dua-ai{background:linear-gradient(135deg,#126398,#6656ab);color:white;border-color:transparent;box-shadow:0 6px 12px #163c7020}
+.dua-article .dua-node.green,.dua-article .dua-tile.green{background:#e8f7ef;border-color:#a5d7c3;color:#235e50}
+.dua-article .dua-arrow{text-align:center;color:#648aa4;font-size:26px;line-height:1.2}
+.dua-article .dua-branch{height:28px;position:relative;background:linear-gradient(#7294ae,#7294ae) center/2px 100% no-repeat}
+.dua-article .dua-branch:before{content:"";position:absolute;left:16.5%;right:16.5%;top:50%;height:50%;border:solid #7294ae;border-width:2px 2px 0;border-radius:5px 5px 0 0}
+.dua-article .dua-branch.reverse{transform:rotate(180deg)}
+.dua-article .dua-grid{display:grid;gap:12px;min-width:0}
+.dua-article .dua-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dua-article .dua-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dua-article .dua-tile{min-width:0;padding:16px;border:1px solid var(--dua-line);border-radius:10px;background:var(--dua-panel);line-height:1.45}
+.dua-article .dua-tile strong{display:block;margin:7px 0 5px}
+.dua-article .dua-tile p{margin:0;font-size:15px}
+.dua-article .dua-icon{width:30px;height:30px;margin:0;color:var(--dua-blue);flex:none;background:none!important}
+.dua-article .dua-tile.blue{background:#e7f2ff;border-color:#a8cdf1;color:#154f83}
+.dua-article .dua-tile.gold{background:#fff5da;border-color:#e5ca86;color:#74510c}
+.dua-article .dua-tile.gold .dua-icon{color:#a56b10}
+.dua-article .dua-tile.green .dua-icon{color:#287b66}
+.dua-article .dua-tile.focus{background:#f1edff;border:2px solid #8979cc;color:#45357c}
+.dua-article .dua-tile.focus .dua-icon{color:#6254ae}
+.dua-article .dua-list{display:grid;gap:10px}
+.dua-article .dua-list .dua-tile{display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:start}
+.dua-article .dua-list .dua-tile .dua-icon{grid-row:1/3;margin-top:3px}
+.dua-article .dua-list .dua-tile strong{margin:0 0 3px}
+.dua-article .dua-list .dua-tile p{grid-column:2}
+.dua-article .dua-wave{margin:14px 0!important;width:100%;height:auto}
+.dua-article .dua-mini span{padding:10px;border-radius:7px;background:#edf5fa;font-size:15px;font-weight:600}
+.dua-article .dua-config{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.dua-article .dua-config svg{width:100%;max-width:250px;box-shadow:0 7px 20px #163c7020;border-radius:10px}
+.dua-article .dua-field{margin:0 0 12px;font-size:15px}
+.dua-article .dua-field strong{display:block;margin-bottom:4px}
+.dua-article .dua-field>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;background:#f4f8fc;border:1px solid #c5d6e0;border-radius:7px}
+.dua-article .dua-field>span>span{color:#66849b}
+.dua-article .dua-table{overflow:auto;max-width:100%;margin:16px 0}
+.dua-article .dua-table table{display:table;width:100%;min-width:360px;background:#fff;color:var(--dua-ink);border:1px solid #cbdde8;border-radius:8px;border-collapse:separate;border-spacing:0;font-size:15px}
+.dua-article .dua-table thead th{background:#e5eff7;color:#103b57}
+.dua-article .dua-table tbody tr:nth-child(even){background:#f5f8fa}
+.dua-article .dua-table th,.dua-article .dua-table td{padding:10px 12px;vertical-align:top}
+.dua-article .dua-table tbody th{font-weight:600}
+.dua-article .dua-prompt-head{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.dua-article .dua-prompt-head strong{flex:1}
+.dua-article button[data-dua-copy],.dua-article button[data-dua-reset]{font:600 14px/1.35 Arial,sans-serif;cursor:pointer;background:#103b57;color:#fff;border:1px solid #103b57;border-radius:7px;min-height:44px;padding:9px 14px}
+.dua-article button:hover{filter:brightness(1.13)}
+.dua-article [data-dua-copy-status]{display:block;font-size:14px;color:#287b66;min-height:1.3em}
+.dua-article .dua-cycle{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);grid-template-rows:auto 38px auto;align-items:center;text-align:center;gap:8px}
+.dua-article .dua-step{border-radius:10px;padding:16px 9px;background:#eaf4fb;border:1px solid #b7d4e7;color:#174968;line-height:1.35}
+.dua-article .dua-cycle>span{font-size:27px;color:#608aa8}
+.dua-article .dua-center{font-size:12px;color:#6254ae}
+.dua-article .dua-checks progress{display:block;width:100%;height:12px;border:0;border-radius:8px;accent-color:#287b66;margin:16px 0}
+.dua-article .dua-checks label{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #dfe9ef;cursor:pointer;line-height:1.5}
+.dua-article .dua-checks input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:#126398}
+.dua-article .dua-checks label:has(input:checked) span{text-decoration:line-through;color:#4f7167}
+.dua-article .dua-checks button{margin-top:16px}
+html[data-theme=dark] .dua-article :is(.dua-visual,.dua-prompt,.dua-checks){background:#1b3447;color:#e4edf4;border-color:#53768e}
+html[data-theme=dark] .dua-article .dua-tile:not(.blue,.gold,.green,.focus){background:#263f53;color:#e4edf4;border-color:#53768e}
+html[data-theme=dark] .dua-article .dua-icon{color:#75b9ee}
+html[data-theme=dark] .dua-article .dua-tile:is(.blue,.gold,.green,.focus) .dua-icon{color:#344c73}
+html[data-theme=dark] .dua-article .dua-mini span,html[data-theme=dark] .dua-article .dua-field>span{background:#243e52;color:#e4edf4}
+html[data-theme=dark] .dua-article .dua-checks label:has(input:checked) span{color:#a5d7c3}
+html[data-theme=dark] .dua-article [data-dua-copy-status]{color:#a5d7c3}
+html[data-theme=dark] .dua-article .dua-table table{background:#1b3447;color:#e4edf4;border-color:#53768e}
+html[data-theme=dark] .dua-article .dua-table thead th,html[data-theme=dark] .dua-article .dua-table tbody tr:nth-child(even){background:#263f53;color:#e4edf4}
+@media(max-width:520px){.dua-article .dua-grid.three{grid-template-columns:1fr}.dua-article .dua-branch{background:linear-gradient(#7294ae,#7294ae) center/2px 100% no-repeat;height:20px}.dua-article .dua-branch:before{display:none}.dua-article .dua-grid.two{grid-template-columns:1fr}.dua-article .dua-config{grid-template-columns:1fr}.dua-article .dua-cycle{grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr);gap:4px}.dua-article .dua-step{padding:12px 5px;font-size:14px}.dua-article .dua-visual,.dua-article .dua-prompt,.dua-article .dua-checks{padding:12px}}
