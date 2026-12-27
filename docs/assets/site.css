@@ -16,3 +16,33 @@
 @media (prefers-reduced-motion:reduce){
  body > .site-nav .site-links a:is(:link,:hover,:focus-visible,:active){transition:none;transform:none}
 }
+
+/* Navegació lateral dels blocs */
+@media screen {
+ aside:is(#page-menu,#index,.side-nav) nav :is(a,summary){
+  position:relative;border-radius:8px;
+  transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease
+ }
+ aside:is(#page-menu,#index,.side-nav) nav :is(a,summary):focus-visible{
+  z-index:1;outline:2px solid #ffde8c;outline-offset:1px;
+  background:#24648a;box-shadow:0 3px #eeb951,0 6px 12px #001c3080;transform:translateY(-3px)
+ }
+}
+@media (hover:hover) and (pointer:fine){
+ aside:is(#page-menu,#index,.side-nav) nav :is(a,summary):hover{
+  z-index:2;background:linear-gradient(#32749a,#1a5579);color:white;
+  box-shadow:inset 0 1px 1px #ffffff66,0 3px 0 #eeb951,0 8px 13px #00172899;
+  transform:perspective(450px) translateY(-4px) rotateX(7deg) scale(1.035)
+ }
+ aside:is(#page-menu,#index,.side-nav) nav :is(a,summary):hover::after{
+  content:"";position:absolute;inset:100% 0 auto;height:5px
+ }
+ aside:is(#page-menu,#index,.side-nav) nav :is(a,summary):active{
+  transform:translateY(0);box-shadow:inset 0 2px 4px #001c3070
+ }
+}
+@media (prefers-reduced-motion:reduce){
+ aside:is(#page-menu,#index,.side-nav) nav :is(a,summary):is(:any-link,:hover,:focus-visible,:active,summary){
+  transition:none;transform:none
+ }
+}
