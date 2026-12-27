@@ -2,7 +2,7 @@
 [data-theme=dark] .ig{--ink:#f3f8ff;--wash:#153146;--line:#537487;--teal:#81e4d8}
 .ig *{box-sizing:border-box}
 .ig [hidden]{display:none!important}
-.ig .cover{width:100%;border-radius:20px;margin-block:22px}
+
 .ig :is(button,summary,label){cursor:pointer;font:inherit}
 .ig :is(button,.links a){display:inline-block;background:var(--wash);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 15px;font-weight:700;font-size:16px;text-decoration:none}
 .ig button:is(:hover,[aria-pressed=true]),.ig .links a:hover,.ig .primary{background:#103b57;color:white;border-color:#edb546;box-shadow:inset 0 -3px #edb546}
@@ -17,9 +17,21 @@
 .ig .map b{display:block;color:var(--teal);font-size:20px}
 .ig .map button:is(:hover,[aria-pressed=true]) b{color:#ffd172}
 .ig .map strong{display:none}
+.ig .map svg.flow{display:none}
+.ig .step-nav{display:flex;align-items:center;justify-content:space-between;gap:6px;max-width:620px;margin:12px auto}
+.ig .step-nav button{display:flex;align-items:center;gap:8px;min-height:44px;line-height:1.2}
+.ig .step-nav button span{font-size:23px;line-height:1}
+.ig .step-count{font-size:15px;white-space:nowrap;font-weight:bold;color:var(--teal)}
+@container(max-width:410px){.ig .step-nav button{font-size:14px;padding:8px;gap:4px}.ig .step-count{font-size:13px}}
 @container(min-width:575px){
 .ig .map{max-width:620px;margin:25px auto;position:relative;grid-template-rows:repeat(5,68px);grid-template-columns:repeat(3,1fr)}
-.ig .map:before{content:"";position:absolute;inset:8% 15%;border-radius:50%;border:5px solid var(--gold);z-index:-1}
+.ig .map svg.flow{display:block;position:absolute;width:14%;height:38px;pointer-events:none;color:var(--teal)}
+.ig .f0{top:30px;right:16%}
+.ig .f1{top:calc(50% - 19px);right:9.5%}
+.ig .f2{bottom:30px;right:16%}
+.ig .f3{bottom:30px;left:16%;transform:rotate(180deg)}
+.ig .f4{top:calc(50% - 19px);left:9.5%;transform:rotate(180deg)}
+.ig .f5{top:30px;left:16%;transform:rotate(180deg)}
 .ig .map strong{display:block;grid-area:3/2;text-align:center;color:var(--ink);font-size:21px}
 .ig .map button{grid-area:var(--pos);box-shadow:0 6px 12px #103b5714;border-radius:22px}
 }

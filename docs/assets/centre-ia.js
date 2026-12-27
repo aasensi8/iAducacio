@@ -3,10 +3,18 @@ const root=document.querySelector('.ig');
 if(!root)return;
 const all=s=>Array.from(root.querySelectorAll(s)), one=s=>root.querySelector(s);
 const steps=all('.map button'), panels=all('.stage');
+let active=0;
 function show(n){
+ active=n;
+ one('.step-count').textContent=(n+1)+' / '+steps.length;
  steps.forEach((b,i)=>{b.setAttribute('aria-pressed',i===n);panels[i].hidden=i!==n});
 }
-steps.forEach((b,i)=>b.onclick=()=>show(i));show(0);
+steps.forEach((b,i)=>b.onclick=()=>show(i));
+const move=delta=>show((active+delta+steps.length)%steps.length);
+one('.prev').onclick=()=>move(-1);
+one('.next').onclick=()=>move(1);
+one('.step-nav').hidden=false;
+show(0);
 const rows=all('.branch'),finish=one('.finish'),reset=one('.reset');
 function advance(n,yes){
  rows.forEach((row,i)=>{
