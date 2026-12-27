@@ -40,6 +40,7 @@
   let opener;
   cards.forEach(link => {
     link.addEventListener('click', async event => {
+      if (link.hasAttribute('data-standalone')) return;
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
       if (opening) return;

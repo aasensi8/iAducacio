@@ -1,0 +1,52 @@
+.ig{--ink:#103b57;--gold:#edb546;--wash:#eff7f7;--line:#b3cbd2;--teal:#08665f;container-type:inline-size}
+[data-theme=dark] .ig{--ink:#f3f8ff;--wash:#153146;--line:#537487;--teal:#81e4d8}
+.ig *{box-sizing:border-box}
+.ig [hidden]{display:none!important}
+.ig .cover{width:100%;border-radius:20px;margin-block:22px}
+.ig :is(button,summary,label){cursor:pointer;font:inherit}
+.ig :is(button,.links a){display:inline-block;background:var(--wash);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 15px;font-weight:700;font-size:16px;text-decoration:none}
+.ig button:is(:hover,[aria-pressed=true]),.ig .links a:hover,.ig .primary{background:#103b57;color:white;border-color:#edb546;box-shadow:inset 0 -3px #edb546}
+.ig :focus-visible{outline:3px solid #ce8223;outline-offset:3px}
+.ig .links{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.ig h2{scroll-margin:90px;line-height:1.18}
+.ig .box,.ig details,.ig .branch{padding:clamp(16px,3cqw,26px);background:var(--wash);border-radius:18px;margin-block:12px;color:var(--ink)}
+.ig .box p,.ig details p,.ig .branch p{color:inherit;font-size:17px;margin:10px 0}
+.ig summary,.ig .tag{font-weight:bold;color:var(--teal)}
+.ig .map{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:center;margin:20px 0}
+.ig .map button{padding:10px 4px;line-height:1.25}
+.ig .map b{display:block;color:var(--teal);font-size:20px}
+.ig .map button:is(:hover,[aria-pressed=true]) b{color:#ffd172}
+.ig .map strong{display:none}
+@container(min-width:575px){
+.ig .map{max-width:620px;margin:25px auto;position:relative;grid-template-rows:repeat(5,68px);grid-template-columns:repeat(3,1fr)}
+.ig .map:before{content:"";position:absolute;inset:8% 15%;border-radius:50%;border:5px solid var(--gold);z-index:-1}
+.ig .map strong{display:block;grid-area:3/2;text-align:center;color:var(--ink);font-size:21px}
+.ig .map button{grid-area:var(--pos);box-shadow:0 6px 12px #103b5714;border-radius:22px}
+}
+.ig .tree{text-align:center;margin:22px auto}
+.ig .tree>strong,.ig .tree>div span{display:block;border:1px solid var(--line);background:var(--wash);color:var(--ink);border-radius:14px;padding:14px}
+.ig .tree>strong:first-child{background:#103b57;color:white}
+.ig .tree>strong+strong,.ig .tree>div{margin-top:24px;position:relative}
+.ig .tree>strong+strong:before,.ig .tree>div:before{content:"↓";position:absolute;top:-26px;left:49%;line-height:24px;color:var(--teal)}
+.ig .tree small{display:block;font-weight:400;font-size:16px}
+.ig .tree>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:16px}
+.ig .branch{border-left:5px solid var(--gold)}
+.ig .branch button{margin:4px}
+.ig .audit label{display:flex;gap:10px;padding:8px 0;align-items:baseline;border-bottom:1px solid var(--line);line-height:1.45;font-size:17px}
+.ig input{flex:none;width:18px;height:18px;accent-color:#08756d}
+.ig progress{width:78%;margin-right:3%;accent-color:#08756d}
+.ig .audit textarea{display:block;width:100%;min-height:90px;padding:10px;font:inherit;margin:10px 0 16px}
+.ig .audit ul{font-size:16px;padding-left:22px}
+.ig .paper{display:none}
+.ig .annex a{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.ig .annex b{white-space:nowrap;color:var(--teal)}
+@container(max-width:574px){.ig .map{grid-template-columns:1fr 1fr}.ig .tree>div{grid-template-columns:1fr}}
+@media print{
+body.audit-print :is(nav,.site-license,.back-link),body.audit-print .news-article>:not(.ig),body.audit-print .ig>:not(.audit),body.audit-print .audit :is(button,textarea,progress){display:none!important}
+body.audit-print,body.audit-print .article-shell,body.audit-print .ig .audit{margin:0!important;padding:0!important;max-width:none!important;background:white!important;color:black!important;box-shadow:none!important}
+body.audit-print .ig .audit *{font:11pt/1.28 Arial!important;color:black!important;background:white!important;margin:3pt 0!important;padding:1pt!important}
+body.audit-print .ig .audit h2{font-size:18pt!important}
+body.audit-print .audit .paper{display:block;white-space:pre-wrap;min-height:55pt;border:1px solid #999}
+body.audit-print .audit label{break-inside:avoid}
+body.audit-print .audit input{appearance:auto;width:12pt;height:12pt}
+}
