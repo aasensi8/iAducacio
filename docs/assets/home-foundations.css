@@ -118,9 +118,27 @@ html[data-theme=dark] main.infografia > section.map {
 @media screen and (max-width:600px) {
   .infografia .map {grid-template-columns:1fr}
 }
-@media screen and (min-width:1024px) {
-  .infografia .credentials {grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .infografia .credentials .credential-card {flex-direction:column;text-align:center;padding:18px 15px;gap:12px}
-  .credentials .credential-details {display:flex;flex-direction:column;flex:1}
-  .credentials .credential-details p:last-child {margin-top:auto;padding-top:8px}
+/* Formació: la imatge i el títol comparteixen la primera fila. */
+@media screen and (min-width:701px) {
+  .infografia .credentials {gap:10px 12px}
+  .infografia .credentials .credential-card {
+    display:grid;grid-template-columns:100px minmax(0,1fr);
+    grid-template-rows:auto auto 1fr auto;
+    align-items:start;gap:4px 10px;padding:10px 12px;
+  }
+  .credentials .credential-details {display:contents}
+  .credentials .credential-badge {align-self:center}
+  .credentials .credential-details h3 {
+    align-self:center;margin:0;font-size:15px;line-height:1.24;overflow-wrap:anywhere;
+  }
+  .credentials .credential-details p {
+    grid-column:1/-1;margin:0;font-size:13px;line-height:1.32;
+  }
+  .credentials .credential-details p:last-child {grid-row:4;padding-top:2px}
+}
+@media screen and (min-width:880px) {
+  .infografia .credentials {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media screen and (min-width:1080px) {
+  .infografia .credentials {grid-template-columns:repeat(4,minmax(0,1fr))}
 }
