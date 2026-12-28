@@ -91,33 +91,47 @@ html[data-theme=dark] #tipus .concept-map .concept-layer .concept-layer .concept
  #tipus .concept-map .concept-layer p{font-size:15px}
 }
 </style><style>
-/* Un concepte per filera, amb la font sota l’explicació. */
-#tipus .ia-blocs{grid-template-columns:minmax(0,1fr);gap:18px}
-#tipus .ia-targeta{display:grid;grid-template-columns:80px minmax(0,1fr);gap:10px 20px;align-items:start;padding:20px}
-#tipus .ia-visual{grid-row:1/3;flex-direction:column;justify-content:flex-start;gap:14px}
-#tipus .ia-targeta h3{margin:0 0 8px}
-#tipus .ia-etiqueta{margin-bottom:10px}
-#tipus .ia-text{margin:0 0 7px}
-#tipus .ia-exemples{margin:4px 0 8px}
-#tipus .ia-exemples li+li{margin-top:3px}
-#tipus .ia-targeta>div:nth-child(2)>:last-child{margin-bottom:0}
-#tipus .ia-card-source{grid-column:2;margin:0;padding-top:7px}
-@media(max-width:620px){
- #tipus .ia-targeta{grid-template-columns:minmax(0,1fr);padding:16px;gap:12px}
- #tipus .ia-visual{grid-row:auto;flex-direction:row}
- #tipus .ia-card-source{grid-column:1}
- #tipus .ia-targeta h3{font-size:21px}
+#tipus .ia-classification{margin:18px 0 28px;container-type:inline-size}
+#tipus .ia-class-title{margin:0 0 15px;font-size:23px}
+#tipus .ia-blocs{grid-template-columns:minmax(0,1fr);gap:15px}
+#tipus .ia-targeta{display:grid;grid-template-columns: minmax(0, 42fr) minmax(0,58fr);align-items:center;gap:18px;padding:15px 18px;border-radius:16px}
+#tipus .ia-summary{min-width:0}
+#tipus .ia-head{display:flex;align-items:center;gap:12px;margin-bottom:9px}
+#tipus .ia-visual{position:relative;flex:none;padding:0 0 4px 4px}
+#tipus .ia-icona{width:48px;height:48px;border-radius:12px}
+#tipus .ia-numero{position:absolute;bottom:0;left:-4px;width:23px;height:23px;font-size:12px;border:1px solid #fff;box-shadow:0 2px 3px #0f395640}
+#tipus .ia-head h3{margin:0;font-size:20px;line-height:1.15;text-wrap:balance}
+#tipus .ia-etiqueta{margin:0 0 7px;padding:4px 8px;font-size:13px}
+#tipus .ia-text,#tipus .ia-exemples{font-size:15px;line-height:1.38;margin:0}
+#tipus .ia-card-source{margin:9px 0 0;padding-top:6px;line-height:1.4}
+#tipus .ia-uses{border-inline-start:1px solid #88b2cc90;padding-left:17px}
+#tipus .ia-exemples{padding-left:17px;margin:5px 0 0}
+#tipus .ia-exemples li+li{margin-top:4px}
+#tipus .ia-exemples li::marker{color:#3186b6}
+#tipus .ia-exemples+.ia-text{margin-top:7px;font-weight:600}
+#tipus .ia-targeta:last-child .ia-head{margin:0}
+#tipus .ia-targeta:last-child .ia-etiqueta{margin:8px 0 0}
+@container(max-width:670px){
+ #tipus .ia-targeta{grid-template-columns:minmax(0,1fr);padding:14px;gap:10px}
+ #tipus .ia-uses{border:0;border-top:1px solid #88b2cc90;padding:10px 0 0}
+}
+#tipus .concept-map .concept-layer{position:relative;box-shadow:inset 0 1px #ffffff55,0 3px #7faccd77,0 6px 12px -6px #062d5050}
+#tipus .concept-map .concept-layer .concept-layer{margin-top:14px}
+#tipus .concept-map .concept-note{margin-top:20px}
+@media(hover:hover) and (pointer:fine){
+ #tipus .concept-map .concept-layer:hover:not(:has(.concept-layer:hover)){
+ box-shadow:inset 0 1px #ffffff70,0 4px #edb546,0 13px 20px -7px #062b5180}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #tipus .concept-map .concept-layer{transition:transform .2s ease,box-shadow .2s ease}
+ #tipus .concept-map .concept-layer:hover:not(:has(.concept-layer:hover)){
+ transform:perspective(1200px) translateY(-4px) rotateX(1.2deg) scale(1.012)}
 }
 </style></head><body><nav class="site-nav" aria-label="iAducació sections"><a class="site-brand" href="../index.html"><img src="../../assets/iaducacio.webp" alt="Official iAducació logo">iAducació</a><div class="site-links"><a href="../index.html">Home</a><a href="index.html" aria-current="page">AI basics</a><a href="../comprendre-ia/index.html">Understanding AI</a><a href="../ia-educacio/index.html">AI in education</a><a href="../fonts.html">Sources</a><a href="../noticies.html">News and updates</a></div><form class="site-search" role="search" action="../cerca.html" method="get"><label class="search-sr" for="site-query">Search this site</label><input id="site-query" name="q" type="search" placeholder="Search this site…" required maxlength="150"><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2"/></svg></button></form><div class="site-controls"><div class="site-languages" role="group" aria-label="Language"><a data-language="ca" href="../../ia-general/tipus.html" lang="ca" hreflang="ca">CA</a><a data-language="es" href="../../es/ia-general/tipus.html" lang="es" hreflang="es">ES</a><a data-language="en" href="tipus.html" lang="en" hreflang="en" aria-current="page">EN</a></div><button type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">☾ Dark</button></div></nav><a class="skip" href="#contingut">Skip to content</a><button id="menu" aria-expanded="false" aria-controls="index">Contents</button><div class="layout"><aside id="index"><p class="eyebrow">AI</p><nav aria-label="Blog Navigation"><a href="index.html#definicio"><span>00</span>What is AI?</a><a class="active" aria-current="page" href="#tipus"><span>01</span>Type of AI</a><a href="funciona.html#funciona"><span>02</span>How does it work?</a><a href="entrenament.html#entrenament"><span>03</span>How do you train?</a><a href="models.html#models"><span>04</span>Most Known LLM</a><a href="comparativa.html#comparativa"><span>05</span>Free or paid?</a><a href="gemini-comptes.html#gemini-comptes"><span>06</span>Gemini: personal or academic?</a><a href="fonts.html#fonts"><span>F</span>Sources and credits</a></nav><div class="side-note"><strong>Review · 10/10/2026</strong><p>Founding concepts.<br>Plans subject to change.</p><a href="fonts.html#fonts">See references</a></div></aside><main id="contingut">
-<section id="tipus"><div class="section-heading"><span class="number">01</span><div><p class="eyebrow">DIFFERENT WAYS OF CLASSIFICATION</p><h1 class="subpage-title">Type of AI</h1></div></div><div class="ia-classification"><h3 class="ia-class-title">Three key concepts: what do you do each?</h3><div class="ia-blocs"><article class="ia-targeta" aria-labelledby="ia-especialitzada">
-        <div class="ia-visual" aria-hidden="true">
+<section id="tipus"><div class="section-heading"><span class="number">01</span><div><p class="eyebrow">DIFFERENT WAYS OF CLASSIFICATION</p><h1 class="subpage-title">Type of AI</h1></div></div><div class="ia-classification"><h3 class="ia-class-title">Three key concepts: what do you do each?</h3><div class="ia-blocs"><article class="ia-targeta" aria-labelledby="ia-especialitzada"><div class="ia-summary"><div class="ia-head"><div class="ia-visual" aria-hidden="true">
           <span class="ia-numero">01</span>
           <svg class="ia-icona" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="35" width="94" height="66" rx="12" fill="#d1eaff"/><path d="m15 40 44 34 44-34M29 26h45M29 15h30"/><circle cx="93" cy="91" r="22" fill="#0965ce" stroke="#fff"/><path d="m83 91 7 7 14-16" stroke="#fff"/></svg>
-        </div>
-        <div>
-          <h3 id="ia-especialitzada">AI specialized</h3>
-          <p class="ia-etiqueta">A concrete task</p>
-          <p class="ia-text">It detects patterns to do a specific job.</p>
+        </div><h3 id="ia-especialitzada">AI specialized</h3></div><p class="ia-etiqueta">A concrete task</p><p class="ia-text">It detects patterns to do a specific job.</p><p class="ia-card-source">Adapted definition <a class="cite" href="fonts.html#font-19" aria-label="Source 19">[19]</a>. Teaching examples of iAducació.</p></div><div class="ia-uses">
           <p class="ia-text"><strong>Examples:</strong></p>
           <ul class="ia-exemples">
             <li>Identify spam.</li>
@@ -125,16 +139,10 @@ html[data-theme=dark] #tipus .concept-map .concept-layer .concept-layer .concept
             <li>Recognize text in a photograph of a document.</li>
             <li>Recommend readings according to user preferences.</li>
           </ul>
-        </div>
-      <p class="ia-card-source">Adapted definition <a class="cite" href="fonts.html#font-19" aria-label="Source 19">[19]</a>. Teaching examples of iAducació.</p></article><article class="ia-targeta" aria-labelledby="ia-proposit-general">
-        <div class="ia-visual" aria-hidden="true">
+        </div></article><article class="ia-targeta" aria-labelledby="ia-proposit-general"><div class="ia-summary"><div class="ia-head"><div class="ia-visual" aria-hidden="true">
           <span class="ia-numero">02</span>
           <svg class="ia-icona" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="23" y="9" width="75" height="70" rx="12" fill="#d1eaff"/><path d="M25 27h71M39 44h43M39 57h30"/><circle cx="23" cy="96" r="20" fill="#0965ce"/><circle cx="96" cy="96" r="20" fill="#0965ce"/><path d="m16 103 2-9 12-12 6 6-12 12-8 3m75-15-8 8 8 8m10-16 8 8-8 8" stroke="#fff" stroke-width="3"/></svg>
-        </div>
-        <div>
-          <h3 id="ia-proposit-general">General purpose AI</h3>
-          <p class="ia-etiqueta">Many tasks with the same model</p>
-          <p class="ia-text">A general-purpose model can make a wide range of tasks and integrate into different applications. For example, it can summarize, create activities or help program.</p>
+        </div><h3 id="ia-proposit-general">General purpose AI</h3></div><p class="ia-etiqueta">Many tasks with the same model</p><p class="ia-text">A general-purpose model can make a wide range of tasks and integrate into different applications. For example, it can summarize, create activities or help program.</p><p class="ia-card-source">Adapted definition <a class="cite" href="fonts.html#font-18" aria-label="Source 18">[18]</a>. Teaching examples of iAducació.</p></div><div class="ia-uses">
           <p class="ia-text"><strong>Examples with the same model:</strong></p>
           <ul class="ia-exemples">
             <li>To summarize a text and highlight the main ideas.</li>
@@ -144,18 +152,10 @@ html[data-theme=dark] #tipus .concept-map .concept-layer .concept-layer .concept
             <li>Help to understand and correct a code fragment.</li>
           </ul>
           <p class="ia-text">Your answers must be reviewed.</p>
-        </div>
-      <p class="ia-card-source">Adapted definition <a class="cite" href="fonts.html#font-18" aria-label="Source 18">[18]</a>. Teaching examples of iAducació.</p></article><article class="ia-targeta" aria-labelledby="ia-agi">
-        <div class="ia-visual" aria-hidden="true">
+        </div></article><article class="ia-targeta" aria-labelledby="ia-agi"><div class="ia-summary"><div class="ia-head"><div class="ia-visual" aria-hidden="true">
           <span class="ia-numero">03</span>
           <svg class="ia-icona" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m50 53-25 29m45-29 25 29M45 97h30" stroke-dasharray="4 8"/><circle cx="60" cy="31" r="27" fill="#d1eaff"/><path d="M51 39c0-6-6-6-6-14a15 15 0 0 1 30 0c0 8-6 8-6 14M52 46h16M56 51h8"/><circle cx="24" cy="94" r="21" fill="#d1eaff"/><path d="M24 84c-5-3-10-3-13-2v21c4-1 8-1 13 2 5-3 9-3 13-2V82c-3-1-8-1-13 2v21" stroke-width="3"/><circle cx="96" cy="94" r="21" fill="#d1eaff"/><path d="M89 81h14v6h6v14h-6v6H89v-6h-6V87h6z" fill="#0965ce" stroke-width="2"/></svg>
-        </div>
-        <div>
-          <h3 id="ia-agi">General AI (AGI)</h3>
-          <p class="ia-etiqueta">A capacity still in research</p>
-          <p class="ia-text">The objective is to learn and apply knowledge in very diverse areas, with a capacity comparable to human.</p>
-        </div>
-      <p class="ia-card-source">Concept of research; it is not a capacity that can be given to achieve by doing several tasks. <a class="cite" href="fonts.html#font-19" aria-label="Source 19">[19]</a></p></article></div><p class="ia-idea">Doing many tasks is not the same as having a general intelligence.</p><p class="source-note">Original vector drawings of iAducació, reused from the project classification. Conceptual sources: European Commission and IBM. <a class="cite" href="fonts.html#font-18">[18]</a> <a class="cite" href="fonts.html#font-19">[19]</a></p></div><h3 class="other-types-title">Other ways to classify AI</h3><p>The following categories answer different questions and can be combined. The same system can be generative, multimodal and based on deep learning. This organization is a didactic synthesis, consistent with the paradigms proposed to work XTEC. <a class="cite" href="fonts.html#font-8" aria-label="Source 8">[8]</a></p>
+        </div><h3 id="ia-agi">General AI (AGI)</h3></div><p class="ia-etiqueta">A capacity still in research</p></div><div class="ia-uses"><p class="ia-text">The objective is to learn and apply knowledge in very diverse areas, with a capacity comparable to human.</p><p class="ia-card-source">Concept of research; it is not a capacity that can be given to achieve by doing several tasks. <a class="cite" href="fonts.html#font-19" aria-label="Source 19">[19]</a></p></div></article></div><p class="ia-idea">Doing many tasks is not the same as having a general intelligence.</p><p class="source-note">Original vector drawings of iAducació, reused from the project classification. Conceptual sources: European Commission and IBM. <a class="cite" href="fonts.html#font-18">[18]</a> <a class="cite" href="fonts.html#font-19">[19]</a></p></div><h3 class="other-types-title">Other ways to classify AI</h3><p>The following categories answer different questions and can be combined. The same system can be generative, multimodal and based on deep learning. This organization is a didactic synthesis, consistent with the paradigms proposed to work XTEC. <a class="cite" href="fonts.html#font-8" aria-label="Source 8">[8]</a></p>
 <div class="type-grid"><article><span class="tag guide">According to the approach</span><h3>Rules or learning</h3><p><strong>Based on knowledge:</strong> It operates with explicit representations and rules. <strong>Machine learning:</strong> It obtains patterns from the data. The approaches can be combined. <a class="cite" href="fonts.html#font-1" aria-label="Source 1">[1]</a> <a class="cite" href="fonts.html#font-3" aria-label="Source 3">[3]</a></p></article><article><span class="tag guide">According to the purpose</span><h3>Predict or generate</h3><p><strong>Predictive or discriminative:</strong> loves values or distinguishes categories. <strong>Generative:</strong> produces new content such as text, images or audio. <a class="cite" href="fonts.html#font-3" aria-label="Source 3">[3]</a></p></article><article><span class="tag guide">According to data</span><h3>A modality or several</h3><p><strong>Unimodal:</strong> It works with a type, as text. <strong>Multimodal:</strong> It combines modalities, such as text and images; inputs and outputs are dependent on the model. <a class="cite" href="fonts.html#font-13" aria-label="Source 13">[13]</a></p></article><article><span class="tag guide">According to access</span><h3>Service or weights available</h3><p>We can use a hosted service or deploy models with available weights, depending on license and resources. Having available weights does not imply that everything is free or that all licenses are equivalent. <a class="cite" href="fonts.html#font-13" aria-label="Source 13">[13]</a></p></article></div>
 <figure class="visual-flow concept-map"><p class="eyebrow">HOW THE CONCEPTS RELATE</p><h3>How do AI, machine learning and deep learning fit together?</h3><div class="concept-layer"><h4>Artificial intelligence</h4><p>AI is the broadest field. It includes systems that follow explicit rules and others that learn from data. <a class="cite" href="fonts.html#font-3" aria-label="Source 3">[3]</a></p><div class="concept-layer"><h4>Machine learning</h4><p>In this branch of AI, a system fits a model to data to identify patterns, make predictions or reach decisions. <a class="cite" href="fonts.html#font-3" aria-label="Source 3">[3]</a></p><div class="concept-layer"><h4>Deep learning</h4><p>This type of machine learning uses neural networks with many layers to represent complex patterns. <a class="cite" href="fonts.html#font-3" aria-label="Source 3">[3]</a></p></div></div></div><p class="concept-note">Today’s LLMs use deep neural networks, but they are just one of many types of AI systems. <a class="cite" href="fonts.html#font-5" aria-label="Source 5">[5]</a></p><figcaption>Diagram by iAducació based on Google for Developers. Box sizes do not represent proportions.</figcaption></figure>
 <details><summary>Ways to learn: they are not brands or products.</summary><dl><dt>Supervised</dt><dd>Learn from examples with known results, such as tagged data. <a class="cite" href="fonts.html#font-3" aria-label="Source 3">[3]</a></dd><dt>Not supervised</dt><dd>Explore structures or clusters without a response labeled for each example. <a class="cite" href="fonts.html#font-3" aria-label="Source 3">[3]</a></dd><dt>Autosupervised</dt><dd>It builds the learning signal from the same data, as in token prediction. <a class="cite" href="fonts.html#font-5" aria-label="Source 5">[5]</a></dd><dt>For reinforcement</dt><dd>It adjusts behavior from reward signals linked to actions. <a class="cite" href="fonts.html#font-3" aria-label="Source 3">[3]</a></dd></dl></details></section>
