@@ -12,6 +12,12 @@
   const labels = {ca:['Activa el mode fosc','Activa el mode clar','Fosc','Clar'],es:['Activar el modo oscuro','Activar el modo claro','Oscuro','Claro'],en:['Switch to dark mode','Switch to light mode','Dark','Light']}[lang] || [];
   function ready(){
     const brand = document.querySelector('.site-nav .site-brand');
+    if (brand) {
+      const code = lang.split('-')[0];
+      const language = ['es', 'en'].includes(code) ? code : 'ca';
+      brand.href = new URL(language === 'ca' ? 'index.html' : language + '/index.html', siteRoot).href;
+      brand.setAttribute('aria-label', {ca:'iAducació · Ves a l’inici', es:'iAducació · Ir al inicio', en:'iAducació · Go to homepage'}[language]);
+    }
     if (brand && !brand.querySelector('.brand-copy')) {
       const nameNode = Array.from(brand.childNodes).find(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
       if (nameNode) {
