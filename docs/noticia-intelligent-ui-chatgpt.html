@@ -1,0 +1,95 @@
+<!doctype html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Intelligent UI: ChatGPT més enllà del xat · iAducació</title><meta name="description" content="El Sol es pon sempre pel mateix punt? Compara una explicació, un esquema i una simulació per descobrir què aporta la interacció a l’aprenentatge."><link rel="canonical" href="https://aasensi8.github.io/iAducacio/noticia-intelligent-ui-chatgpt.html"><meta property="og:title" content="Intelligent UI: ChatGPT més enllà del xat"><meta property="og:type" content="article"><meta property="og:url" content="https://aasensi8.github.io/iAducacio/noticia-intelligent-ui-chatgpt.html"><meta property="og:image" content="https://aasensi8.github.io/iAducacio/assets/intelligent-ui-ponent.svg"><meta property="article:published_time" content="2026-12-29"><link rel="icon" href="assets/iaducacio.webp"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/news.css?v=20261110-compact"><link rel="stylesheet" href="assets/preferences.css"><script src="assets/preferences.js"></script><script src="assets/news-speech.js?v=20261109" defer></script></head><body><nav class="site-nav" aria-label="Blocs d’iAducació"><a class="site-brand" href="index.html"><img src="assets/iaducacio.webp" alt="Logotip oficial d’iAducació">iAducació</a><div class="site-links"><a href="index.html">Inici</a><a href="ia-general/index.html">IA</a><a href="comprendre-ia/index.html">Comprendre la IA</a><a href="ia-educacio/index.html">IA i Educació</a><a href="fonts.html">Fonts</a><a href="noticies.html" aria-current="page">Notícies i novetats</a><a href="miscellania.html">Miscel·lània</a></div><form class="site-search" role="search" action="cerca.html" method="get"><label class="search-sr" for="site-query">Cerca al web</label><input id="site-query" name="q" type="search" placeholder="Cerca al web…" required maxlength="150"><button type="submit" aria-label="Cercar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2"/></svg></button></form><div class="site-controls"><div class="site-languages" role="group" aria-label="Idioma"><a data-language="ca" href="noticies.html" lang="ca" hreflang="ca" aria-current="page">CA</a><a data-language="es" href="es/noticies.html" lang="es" hreflang="es">ES</a><a data-language="en" href="en/noticies.html" lang="en" hreflang="en">EN</a></div><button type="button" data-theme-toggle aria-label="Activa el mode fosc" aria-pressed="false">☾ Fosc</button></div></nav><main class="article-shell"><a class="back-link" href="noticies.html">← Totes les notícies</a><article class="news-article" lang="ca" aria-labelledby="article-title"><div data-original-article><p class="eyebrow">OpenAI · Interacció i aprenentatge</p>
+<h1 id="article-title" tabindex="-1">Intelligent UI: ChatGPT més enllà del xat</h1>
+<p class="meta"><time datetime="2026-12-29">29 de desembre de 2026</time> · iAducació</p>
+
+<p class="lead">Una nova manera d’interactuar amb la intel·ligència artificial i un nou horitzó per a l’educació.</p>
+<p>El 18 de desembre de 2026, OpenAI va publicar l’article <a href="https://openai.com/index/how-we-built-intelligent-ui/">How we built Intelligent UI in ChatGPT</a>, signat pels enginyers Andrew Chen i Ethan Kay. L’article explica com ChatGPT està incorporant un sistema capaç de generar interfícies visuals i interactives adaptades a cada consulta, directament dins la conversa.</p>
+<p>Fins ara, una de les principals habilitats a l’hora d’utilitzar la IA generativa ha estat saber formular una bona pregunta. Però què passa quan la resposta deixa de ser només un text i es converteix en una eina amb què podem interactuar?</p>
+<h2>Què és Intelligent UI?</h2>
+<p>Intelligent UI és un sistema de generació d’interfícies d’usuari que permet al model decidir com presentar una resposta d’acord amb la tasca. Una explicació pot combinar text i imatges; una comparació, gràfics; i un fenomen que varia en funció d’altres magnituds, una simulació manipulable.</p>
+<p>Les respostes HTML generades i les targetes predissenyades ja permetien enriquir la conversa. El nou sistema combina elements visuals reutilitzables amb codi JavaScript per crear dissenys nous de manera més eficient. La interfície es mostra progressivament i els controls poden funcionar abans que la resposta s’hagi completat. El codi s’executa de manera aïllada i la presentació s’adapta al dispositiu.</p>
+<p>En una demostració de l’article, ChatGPT permet modificar la data amb un control lliscant i observar com canvia la direcció aparent de la posta de sol. L’usuari no ha de demanar una resposta nova cada vegada que vol explorar una altra situació.</p>
+<style>#ponent [hidden]{display:none!important} #ponent svg{height:auto} #ponent{margin:2rem 0;color-scheme:light} #ponent .line{line-height:1.5} #ponent input{padding:0}
+#ponent{font:16px/1.48 system-ui;color:#172e47;background:#f4f7fb;padding:clamp(12px,3vw,24px);border-radius:18px}
+#ponent h3{font-size:clamp(19px,4vw,25px);line-height:1.2;margin:5px 0 16px}
+#ponent small{font-size:13px;color:#425870;display:block}
+#ponent button{font:600 14px system-ui;color:#214569;border:1px solid #bbcbdc;border-radius:20px;padding:9px 13px;background:white;cursor:pointer}
+#ponent button[aria-pressed=true]{background:#174a77;color:white;border-color:#174a77}
+#ponent .formats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:15px}
+#ponent svg{display:block;width:100%;border-radius:12px}
+#ponent input{width:100%;margin:12px 0 0;accent-color:#194f87;cursor:pointer}
+#ponent .line{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+#ponent .ask{padding:10px 14px;border-left:3px solid #16766f;background:#e1f3ef;margin:14px 0}
+#ponent p{margin:12px 0}
+#ponent summary{cursor:pointer;color:#154e78;font-weight:600}
+#ponent :focus-visible{outline:3px solid #a04800;outline-offset:3px}
+</style>
+<section id="ponent" lang="ca">
+<small>iAducació · Una pregunta, tres maneres de respondre</small>
+<h3>El Sol es pon sempre pel mateix punt?</h3>
+<div class="formats" role="group" aria-label="Format de la resposta"><button aria-pressed="false">Text</button><button aria-pressed="false">Esquema</button><button aria-pressed="true">Simulació</button></div>
+<div hidden><p>A Girona, si mires cap a l’oest, veuràs que el Sol es pon a la teva esquerra al desembre i a la dreta al juny. Als equinoccis, al març i al setembre, es pon pràcticament davant teu.</p><p>Això passa perquè l’eix de la Terra està inclinat respecte de la perpendicular al pla de la seva òrbita. Al llarg de l’any, aquesta inclinació fa que canviï el recorregut aparent del Sol al cel.</p></div>
+<div class="scene">
+<svg viewBox="0 0 600 205" role="img" aria-label="Horitzó de Girona mirant a l’oest">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#657bad"/><stop offset=".58" stop-color="#ffc4a0"/><stop offset=".75" stop-color="#ffdf94"/></linearGradient><radialGradient id="halo"><stop stop-color="#fffad1"/><stop offset="1" stop-color="#ffdb74" stop-opacity="0"/></radialGradient><g id="sun"><circle r="65" fill="url(#halo)"/><circle r="23" fill="#fff9cd" stroke="#f59b43" stroke-width="2"/></g></defs>
+<rect width="600" height="205" fill="url(#sky)"/>
+<path d="M300 0V150" stroke="#364968" stroke-dasharray="4 5"/>
+<g class="static" visibility="hidden"><use href="#sun" x="106" y="146"/><use href="#sun" x="300" y="146"/><use href="#sun" x="494" y="146"/>
+<g text-anchor="middle" font-size="21" font-weight="600" fill="#182c46"><text x="106" y="82">Desembre</text><text x="300" y="82">Equinoccis</text><text x="494" y="82">Juny</text></g></g>
+<g class="live"><use href="#sun" x="0" y="146"/><path d="M0 65V115" stroke="#283552"/><rect x="-49" y="23" width="98" height="42" rx="21" fill="#172e47"/><text y="52" text-anchor="middle" fill="white" font-size="24"></text></g>
+<rect y="146" width="600" height="59" fill="#203d59"/>
+<g text-anchor="middle" font-size="22" fill="white"><text x="106" y="182">Sud-oest</text><text x="300" y="182">Oest</text><text x="494" y="182">Nord-oest</text></g>
+</svg>
+<p hidden class="caption">Des de Girona, mirant cap a l’oest, les postes de sol dels dos solsticis queden separades per uns 65°. Als equinoccis el Sol es pon a mig camí entre aquests dos extrems.</p>
+<div class="controls">
+<div class="ask">Abans de moure el control, prediu cap a quin costat es desplaçarà la posta de sol si passes del març al juny.</div>
+<div class="line"><label for="dia">Data a Girona</label><strong aria-live="polite" id="lectura"></strong></div>
+<input id="dia" type="range" min="1" max="365" value="80">
+<small class="line"><span>Gen.</span><span>Abr.</span><span>Jul.</span><span>Oct.</span><span>Des.</span></small>
+<p>Compara ara el març i el setembre. Què tenen en comú? Com ho explicaries?</p>
+<details><summary>Comprova el raonament</summary><p>Del març al juny, la posta es desplaça cap al nord, a la dreta si mires a l’oest. Després torna enrere. Als dos equinoccis, el Sol travessa l’equador celeste i es pon aproximadament a l’oest (270°).</p><b>Sense tocar el control, on situaries la posta de sol de novembre? Per què?</b></details>
+</div></div>
+<small style="margin-top:14px">Adaptació didàctica d’iAducació inspirada en OpenAI. Model aproximat per a 42° N amb horitzó pla, sense refracció. L’azimut es mesura des del nord en sentit horari.</small>
+</section>
+<script>
+(()=>{
+const root=document.getElementById('ponent'),q=s=>root.querySelector(s),r=q('#dia'),live=q('.live'),svg=q('svg'),buttons=root.querySelectorAll('button')
+function draw(){
+const n=+r.value,t=(n-1)*2*Math.PI/365,d=.006918-.399912*Math.cos(t)+.070257*Math.sin(t)-.006758*Math.cos(2*t)+.000907*Math.sin(2*t)-.002697*Math.cos(3*t)+.00148*Math.sin(3*t),a=360-Math.acos(Math.sin(d)/Math.cos(42*Math.PI/180))*180/Math.PI
+const date=new Intl.DateTimeFormat('ca-ES',{day:'numeric',month:'long',timeZone:'UTC'}).format(Date.UTC(2026,0,n)),desc=date+' · '+Math.round(a)+'° '+(Math.round(a)===270?'(oest)':a>270?'(al nord de l’oest)':'(al sud de l’oest)')
+live.setAttribute('transform','translate('+(300+6*(a-270))+' 0)')
+q('.live text').textContent=Math.round(a)+'°'
+q('#lectura').textContent=desc
+r.setAttribute('aria-valuetext',desc)
+svg.setAttribute('aria-label','Posta de sol a Girona, '+desc)
+}
+buttons.forEach((b,i)=>b.onclick=()=>{
+buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+q('.formats + div').hidden=i!==0;q('.scene').hidden=i===0;q('.controls').hidden=i!==2;q('.caption').hidden=i!==1
+live.setAttribute('visibility',i===2?'visible':'hidden');q('.static').setAttribute('visibility',i===1?'visible':'hidden')
+if(i===2)draw();else svg.setAttribute('aria-label','Desembre a l’esquerra, equinoccis al centre i juny a la dreta.')
+})
+r.oninput=draw;draw()
+})()
+</script>
+<h2>De llegir una resposta a interactuar-hi</h2>
+<p>En una conversa tradicional, si una explicació no ens resulta prou clara, acostumem a escriure una nova indicació. Amb una interfície interactiva, part d’aquest procés es pot produir directament a la mateixa resposta. Podem seleccionar opcions, modificar paràmetres, comparar escenaris o observar-ne les conseqüències.</p>
+<p>Aquesta evolució ens porta a reconsiderar què entenem per una resposta de qualitat. No es tracta només que sigui correcta, ben redactada o visualment atractiva, sinó que el format faciliti la comprensió i permeti actuar sobre la informació.</p>
+<h2>Quines possibilitats obre a l'educació?</h2>
+<p>El potencial educatiu no rau simplement en convertir els textos en infografies més vistoses. El canvi interessant és poder dissenyar experiències en què l’alumnat hagi de prendre decisions, formular hipòtesis i interpretar què passa.</p>
+<ul><li><strong>Ciències i matemàtiques:</strong> modificar variables en un model i predir el comportament del sistema abans de comprovar-lo.</li>
+<li><strong>Ciències socials:</strong> explorar un mapa amb un selector temporal, comparar dades de dos períodes i justificar els canvis observats.</li>
+<li><strong>Llengües:</strong> reorganitzar fragments d’un text, comparar dues versions i argumentar quina és més adequada al context.</li>
+<li><strong>Formació professional:</strong> simular una decisió en un cas pràctic, modificar-ne les condicions i analitzar els efectes de cada alternativa.</li></ul>
+<p>També pot facilitar el Disseny Universal per a l’Aprenentatge (DUA), oferint diferents formes de representació i interacció. Ara bé, una activitat no esdevé accessible pel simple fet de ser interactiva: cal revisar-ne la llegibilitat, la navegació, les alternatives textuals i l’adequació a les necessitats de l’alumnat.</p>
+<h2>El repte docent: dissenyar la interacció</h2>
+<p>Si canvia la manera com la IA ens respon, també ha de canviar la manera com li demanem que ens ajudi. Podem anar més enllà de sol·licitar continguts i començar a definir les decisions que volem que prengui l’aprenent, les ajudes que ha de tenir disponibles i les evidències que ens permetran valorar la comprensió.</p>
+<p>Per exemple, en comptes de demanar «Explica el funcionament d’un fenomen», podem proposar una indicació com aquesta:</p>
+<blockquote><p>Crea una explicació interactiva adaptada al nivell de l’alumnat. Permet modificar una variable cada vegada. Abans de mostrar el resultat, demana una predicció. Després, formula una pregunta que obligui a justificar la diferència entre el resultat i la predicció. Acaba amb una situació nova que es pugui resoldre sense l’ajuda de l’eina.</p></blockquote>
+<p>Una experiència d’aquest tipus caldria revisar-la abans de portar-la a l’aula: comprovar que les dades i les relacions són correctes, que les interaccions tenen sentit pedagògic i que no substitueixen el raonament de l’alumnat. La disponibilitat real de les funcions i les condicions d’accés dels comptes educatius també s’han de verificar.</p>
+<h2>Desapareixerà el xat?</h2>
+<p>OpenAI no anuncia en aquest article la desaparició de les converses ni un nou model. El que descriu és una evolució de la interfície i una visió de futur en què el programari s’adapta a les necessitats de l’usuari en cada moment.</p>
+<p>Per a l’educació, la pregunta potser no hauria de ser quin serà el pròxim model, sinó quines noves formes d’aprendre i de treballar ens permetrà construir. I, sobretot, quines decisions han de continuar en mans de les persones.</p>
+<p><strong>La innovació no és que la IA pugui fer una resposta interactiva, sinó que aquesta interacció ajudi l’alumnat a comprendre, raonar i explicar.</strong></p>
+<h2>Font</h2>
+<p>Chen, A. i Kay, E. (18 de desembre de 2026). <a href="https://openai.com/index/how-we-built-intelligent-ui/">How we built Intelligent UI in ChatGPT</a>. OpenAI. Article tècnic; les aplicacions educatives anteriors són propostes didàctiques, no resultats d’un estudi d’eficàcia.</p></div></article></main><footer class="site-license" aria-label="Llicència dels continguts"><a class="site-license-badge" rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/"><img src="assets/cc-by-sa.svg" alt="Creative Commons — CC BY-SA 4.0" width="88" height="31"></a><p>Els continguts educatius originals d’iAducació, llevat que s’hi indiqui una altra llicència, es publiquen sota <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 — Reconeixement-CompartirIgual 4.0 Internacional</a>.</p><p>Podeu compartir-los i adaptar-los, també amb finalitats comercials, citant iAducació, enllaçant la llicència, indicant els canvis i compartint les adaptacions amb la mateixa llicència.</p><p>En queden exclosos els continguts, les marques i els logotips de tercers, que mantenen els drets i les llicències dels seus titulars. Aquesta llicència no s’aplica al codi font.</p></footer></body></html>
