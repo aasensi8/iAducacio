@@ -1,0 +1,23 @@
+.ips-box{border:1px solid #93b3c5;border-top:5px solid #e8ad39;border-radius:16px;padding:clamp(14px,3vw,30px);background:#f3f8fa;margin:28px 0;font:17px/1.5 Arial,sans-serif}
+.news-article .ips-box h2{margin:8px 0 18px;font-size:clamp(23px,3vw,30px)}
+.ips-box summary{cursor:pointer;font-weight:bold}
+.ips-brand{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:bold;letter-spacing:.04em}
+.news-article .ips-brand img{margin:0;width:38px}
+.ips-pair{padding:14px 0;border-top:1px solid #9db8c6}
+.ips-row{display:grid;grid-template-columns:6em 1fr 3em;align-items:center;gap:8px;font-size:16px;margin:6px 0}
+.ips-row i{background:#d2e1e9;border-radius:9px;height:13px}
+.ips-row b{display:block;height:100%;border-radius:9px;background:linear-gradient(#2482aa,#05577d)}
+.ips-pair .ips-row:last-child b{background:linear-gradient(#f7c85a,#ca800c)}
+.ips-row strong{text-align:right}
+.ips-box button,.news-article a.ips-download{display:inline-block;background:#123d56;color:white;border:0;border-radius:9px;font:700 16px/1.4 Arial;padding:12px;cursor:pointer;margin:6px 0}
+.ips-box button.ips-row{display:grid;grid-template-columns:37% 1fr 3em;width:100%;text-align:left;color:inherit;background:transparent;padding:10px 6px}
+.ips-box button.ips-row:is([aria-pressed=true],:hover){box-shadow:inset 0 0 0 2px #db9818}
+.ips-box [role=status]:not(:empty){border-left:4px solid #e8ad39;padding:6px 14px;margin:18px 0}
+.ips-quiz label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0}
+.ips-quiz span{white-space:nowrap}
+.ips-quiz input{width:4.3em;padding:8px 3px;font-size:17px;border-radius:6px;border:1px solid #789}
+.ips-quiz input:focus{outline:3px solid #dd9714}
+.ips-answer:not(:empty){font-weight:bold;border-bottom:1px solid #83a2b3;padding-bottom:10px}
+html[data-theme=dark] .news-article a.ips-download{color:#103b57!important;background:#f8d47b}
+html[data-theme=dark] .ips-box{background:#173449;color:white}
+@media(max-width:480px){.ips-row,.ips-box button.ips-row{font-size:14px;gap:4px}.ips-box{font-size:16px}}
